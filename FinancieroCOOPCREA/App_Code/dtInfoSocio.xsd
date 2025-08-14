@@ -1,0 +1,254 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dtInfoSocio" targetNamespace="http://tempuri.org/dtInfoSocio.xsd" xmlns:mstns="http://tempuri.org/dtInfoSocio.xsd" xmlns="http://tempuri.org/dtInfoSocio.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dtInfoSocio" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="dtInfoSocio" msprop:Generator_DataSetName="dtInfoSocio">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="certificados" msprop:Generator_TableClassName="certificadosDataTable" msprop:Generator_TableVarName="tablecertificados" msprop:Generator_TablePropName="certificados" msprop:Generator_RowDeletingName="certificadosRowDeleting" msprop:Generator_RowChangingName="certificadosRowChanging" msprop:Generator_RowEvHandlerName="certificadosRowChangeEventHandler" msprop:Generator_RowDeletedName="certificadosRowDeleted" msprop:Generator_UserTableName="certificados" msprop:Generator_RowChangedName="certificadosRowChanged" msprop:Generator_RowEvArgName="certificadosRowChangeEvent" msprop:Generator_RowClassName="certificadosRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NUM_CERTIFICADO" msprop:Generator_ColumnVarNameInTable="columnNUM_CERTIFICADO" msprop:Generator_ColumnPropNameInRow="NUM_CERTIFICADO" msprop:Generator_ColumnPropNameInTable="NUM_CERTIFICADOColumn" msprop:Generator_UserColumnName="NUM_CERTIFICADO" type="xs:string" minOccurs="0" />
+              <xs:element name="FECHA_CERT" msprop:Generator_ColumnVarNameInTable="columnFECHA_CERT" msprop:Generator_ColumnPropNameInRow="FECHA_CERT" msprop:Generator_ColumnPropNameInTable="FECHA_CERTColumn" msprop:Generator_UserColumnName="FECHA_CERT" type="xs:string" minOccurs="0" />
+              <xs:element name="OBSERVA_CERT" msprop:Generator_ColumnVarNameInTable="columnOBSERVA_CERT" msprop:Generator_ColumnPropNameInRow="OBSERVA_CERT" msprop:Generator_ColumnPropNameInTable="OBSERVA_CERTColumn" msprop:Generator_UserColumnName="OBSERVA_CERT" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="celulares" msprop:Generator_TableClassName="celularesDataTable" msprop:Generator_TableVarName="tablecelulares" msprop:Generator_TablePropName="celulares" msprop:Generator_RowDeletingName="celularesRowDeleting" msprop:Generator_RowChangingName="celularesRowChanging" msprop:Generator_RowEvHandlerName="celularesRowChangeEventHandler" msprop:Generator_RowDeletedName="celularesRowDeleted" msprop:Generator_UserTableName="celulares" msprop:Generator_RowChangedName="celularesRowChanged" msprop:Generator_RowEvArgName="celularesRowChangeEvent" msprop:Generator_RowClassName="celularesRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NUMERO" msprop:Generator_ColumnVarNameInTable="columnNUMERO" msprop:Generator_ColumnPropNameInRow="NUMERO" msprop:Generator_ColumnPropNameInTable="NUMEROColumn" msprop:Generator_UserColumnName="NUMERO" type="xs:string" minOccurs="0" />
+              <xs:element name="COMPANIA" msprop:Generator_ColumnVarNameInTable="columnCOMPANIA" msprop:Generator_ColumnPropNameInRow="COMPANIA" msprop:Generator_ColumnPropNameInTable="COMPANIAColumn" msprop:Generator_UserColumnName="COMPANIA" type="xs:string" minOccurs="0" />
+              <xs:element name="OBSERVACIONES" msprop:Generator_ColumnVarNameInTable="columnOBSERVACIONES" msprop:Generator_ColumnPropNameInRow="OBSERVACIONES" msprop:Generator_ColumnPropNameInTable="OBSERVACIONESColumn" msprop:Generator_UserColumnName="OBSERVACIONES" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="cargasfamiliares" msprop:Generator_TableClassName="cargasfamiliaresDataTable" msprop:Generator_TableVarName="tablecargasfamiliares" msprop:Generator_TablePropName="cargasfamiliares" msprop:Generator_RowDeletingName="cargasfamiliaresRowDeleting" msprop:Generator_RowChangingName="cargasfamiliaresRowChanging" msprop:Generator_RowEvHandlerName="cargasfamiliaresRowChangeEventHandler" msprop:Generator_RowDeletedName="cargasfamiliaresRowDeleted" msprop:Generator_UserTableName="cargasfamiliares" msprop:Generator_RowChangedName="cargasfamiliaresRowChanged" msprop:Generator_RowEvArgName="cargasfamiliaresRowChangeEvent" msprop:Generator_RowClassName="cargasfamiliaresRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CODIGO_PARENTESCO" msprop:Generator_ColumnVarNameInTable="columnCODIGO_PARENTESCO" msprop:Generator_ColumnPropNameInRow="CODIGO_PARENTESCO" msprop:Generator_ColumnPropNameInTable="CODIGO_PARENTESCOColumn" msprop:Generator_UserColumnName="CODIGO_PARENTESCO" type="xs:string" minOccurs="0" />
+              <xs:element name="NOMBRE_PARENTESCO" msprop:Generator_ColumnVarNameInTable="columnNOMBRE_PARENTESCO" msprop:Generator_ColumnPropNameInRow="NOMBRE_PARENTESCO" msprop:Generator_ColumnPropNameInTable="NOMBRE_PARENTESCOColumn" msprop:Generator_UserColumnName="NOMBRE_PARENTESCO" type="xs:string" minOccurs="0" />
+              <xs:element name="FECHA_NACIMIENTO" msprop:Generator_ColumnVarNameInTable="columnFECHA_NACIMIENTO" msprop:Generator_ColumnPropNameInRow="FECHA_NACIMIENTO" msprop:Generator_ColumnPropNameInTable="FECHA_NACIMIENTOColumn" msprop:Generator_UserColumnName="FECHA_NACIMIENTO" type="xs:string" minOccurs="0" />
+              <xs:element name="GENERO" msprop:Generator_ColumnVarNameInTable="columnGENERO" msprop:Generator_ColumnPropNameInRow="GENERO" msprop:Generator_ColumnPropNameInTable="GENEROColumn" msprop:Generator_UserColumnName="GENERO" type="xs:string" minOccurs="0" />
+              <xs:element name="NOMBRES" msprop:Generator_ColumnVarNameInTable="columnNOMBRES" msprop:Generator_ColumnPropNameInRow="NOMBRES" msprop:Generator_ColumnPropNameInTable="NOMBRESColumn" msprop:Generator_UserColumnName="NOMBRES" type="xs:string" minOccurs="0" />
+              <xs:element name="ESCOLARIDAD" msprop:Generator_ColumnVarNameInTable="columnESCOLARIDAD" msprop:Generator_ColumnPropNameInRow="ESCOLARIDAD" msprop:Generator_ColumnPropNameInTable="ESCOLARIDADColumn" msprop:Generator_UserColumnName="ESCOLARIDAD" type="xs:string" minOccurs="0" />
+              <xs:element name="NOMBRE_ESCOLARIDAD" msprop:Generator_ColumnVarNameInTable="columnNOMBRE_ESCOLARIDAD" msprop:Generator_ColumnPropNameInRow="NOMBRE_ESCOLARIDAD" msprop:Generator_ColumnPropNameInTable="NOMBRE_ESCOLARIDADColumn" msprop:Generator_UserColumnName="NOMBRE_ESCOLARIDAD" type="xs:string" minOccurs="0" />
+              <xs:element name="NOMBRE_ESTAB_EDU" msprop:Generator_ColumnVarNameInTable="columnNOMBRE_ESTAB_EDU" msprop:Generator_ColumnPropNameInRow="NOMBRE_ESTAB_EDU" msprop:Generator_ColumnPropNameInTable="NOMBRE_ESTAB_EDUColumn" msprop:Generator_UserColumnName="NOMBRE_ESTAB_EDU" type="xs:string" minOccurs="0" />
+              <xs:element name="OBSER" msprop:Generator_ColumnVarNameInTable="columnOBSER" msprop:Generator_ColumnPropNameInRow="OBSER" msprop:Generator_ColumnPropNameInTable="OBSERColumn" msprop:Generator_UserColumnName="OBSER" type="xs:string" minOccurs="0" />
+              <xs:element name="CEDULA" msprop:Generator_ColumnVarNameInTable="columnCEDULA" msprop:Generator_ColumnPropNameInRow="CEDULA" msprop:Generator_ColumnPropNameInTable="CEDULAColumn" msprop:Generator_UserColumnName="CEDULA" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="trabajosec" msprop:Generator_TableClassName="trabajosecDataTable" msprop:Generator_TableVarName="tabletrabajosec" msprop:Generator_TablePropName="trabajosec" msprop:Generator_RowDeletingName="trabajosecRowDeleting" msprop:Generator_RowChangingName="trabajosecRowChanging" msprop:Generator_RowEvHandlerName="trabajosecRowChangeEventHandler" msprop:Generator_RowDeletedName="trabajosecRowDeleted" msprop:Generator_UserTableName="trabajosec" msprop:Generator_RowChangedName="trabajosecRowChanged" msprop:Generator_RowEvArgName="trabajosecRowChangeEvent" msprop:Generator_RowClassName="trabajosecRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="fecha_ingreso" msprop:Generator_ColumnVarNameInTable="columnfecha_ingreso" msprop:Generator_ColumnPropNameInRow="fecha_ingreso" msprop:Generator_ColumnPropNameInTable="fecha_ingresoColumn" msprop:Generator_UserColumnName="fecha_ingreso" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_sector" msprop:Generator_ColumnVarNameInTable="columncodigo_sector" msprop:Generator_ColumnPropNameInRow="codigo_sector" msprop:Generator_ColumnPropNameInTable="codigo_sectorColumn" msprop:Generator_UserColumnName="codigo_sector" type="xs:string" minOccurs="0" />
+              <xs:element name="nombre_sector" msprop:Generator_ColumnVarNameInTable="columnnombre_sector" msprop:Generator_ColumnPropNameInRow="nombre_sector" msprop:Generator_ColumnPropNameInTable="nombre_sectorColumn" msprop:Generator_UserColumnName="nombre_sector" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_subsector" msprop:Generator_ColumnVarNameInTable="columncodigo_subsector" msprop:Generator_ColumnPropNameInRow="codigo_subsector" msprop:Generator_ColumnPropNameInTable="codigo_subsectorColumn" msprop:Generator_UserColumnName="codigo_subsector" type="xs:string" minOccurs="0" />
+              <xs:element name="nombre_subsector" msprop:Generator_ColumnVarNameInTable="columnnombre_subsector" msprop:Generator_ColumnPropNameInRow="nombre_subsector" msprop:Generator_ColumnPropNameInTable="nombre_subsectorColumn" msprop:Generator_UserColumnName="nombre_subsector" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_INDUSTRIA_NIVEL1" msprop:Generator_ColumnVarNameInTable="columnCODIGO_INDUSTRIA_NIVEL1" msprop:Generator_ColumnPropNameInRow="CODIGO_INDUSTRIA_NIVEL1" msprop:Generator_ColumnPropNameInTable="CODIGO_INDUSTRIA_NIVEL1Column" msprop:Generator_UserColumnName="CODIGO_INDUSTRIA_NIVEL1" type="xs:string" minOccurs="0" />
+              <xs:element name="nombre_industria_nivel1" msprop:Generator_ColumnVarNameInTable="columnnombre_industria_nivel1" msprop:Generator_ColumnPropNameInRow="nombre_industria_nivel1" msprop:Generator_ColumnPropNameInTable="nombre_industria_nivel1Column" msprop:Generator_UserColumnName="nombre_industria_nivel1" type="xs:string" minOccurs="0" />
+              <xs:element name="cargo" msprop:Generator_ColumnVarNameInTable="columncargo" msprop:Generator_ColumnPropNameInRow="cargo" msprop:Generator_ColumnPropNameInTable="cargoColumn" msprop:Generator_UserColumnName="cargo" type="xs:string" minOccurs="0" />
+              <xs:element name="razon_social" msprop:Generator_ColumnVarNameInTable="columnrazon_social" msprop:Generator_ColumnPropNameInRow="razon_social" msprop:Generator_ColumnPropNameInTable="razon_socialColumn" msprop:Generator_UserColumnName="razon_social" type="xs:string" minOccurs="0" />
+              <xs:element name="direccion" msprop:Generator_ColumnVarNameInTable="columndireccion" msprop:Generator_ColumnPropNameInRow="direccion" msprop:Generator_ColumnPropNameInTable="direccionColumn" msprop:Generator_UserColumnName="direccion" type="xs:string" minOccurs="0" />
+              <xs:element name="telefono" msprop:Generator_ColumnVarNameInTable="columntelefono" msprop:Generator_ColumnPropNameInRow="telefono" msprop:Generator_ColumnPropNameInTable="telefonoColumn" msprop:Generator_UserColumnName="telefono" type="xs:string" minOccurs="0" />
+              <xs:element name="tiempo_act_sec" msprop:Generator_ColumnVarNameInTable="columntiempo_act_sec" msprop:Generator_ColumnPropNameInRow="tiempo_act_sec" msprop:Generator_ColumnPropNameInTable="tiempo_act_secColumn" msprop:Generator_UserColumnName="tiempo_act_sec" type="xs:string" minOccurs="0" />
+              <xs:element name="tipo_tiempo" msprop:Generator_ColumnVarNameInTable="columntipo_tiempo" msprop:Generator_ColumnPropNameInRow="tipo_tiempo" msprop:Generator_ColumnPropNameInTable="tipo_tiempoColumn" msprop:Generator_UserColumnName="tipo_tiempo" type="xs:string" minOccurs="0" />
+              <xs:element name="nomtipo_tiempo" msprop:Generator_ColumnVarNameInTable="columnnomtipo_tiempo" msprop:Generator_ColumnPropNameInRow="nomtipo_tiempo" msprop:Generator_ColumnPropNameInTable="nomtipo_tiempoColumn" msprop:Generator_UserColumnName="nomtipo_tiempo" type="xs:string" minOccurs="0" />
+              <xs:element name="observaciones" msprop:Generator_ColumnVarNameInTable="columnobservaciones" msprop:Generator_ColumnPropNameInRow="observaciones" msprop:Generator_ColumnPropNameInTable="observacionesColumn" msprop:Generator_UserColumnName="observaciones" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="trabajoprin" msprop:Generator_TableClassName="trabajoprinDataTable" msprop:Generator_TableVarName="tabletrabajoprin" msprop:Generator_TablePropName="trabajoprin" msprop:Generator_RowDeletingName="trabajoprinRowDeleting" msprop:Generator_RowChangingName="trabajoprinRowChanging" msprop:Generator_RowEvHandlerName="trabajoprinRowChangeEventHandler" msprop:Generator_RowDeletedName="trabajoprinRowDeleted" msprop:Generator_UserTableName="trabajoprin" msprop:Generator_RowChangedName="trabajoprinRowChanged" msprop:Generator_RowEvArgName="trabajoprinRowChangeEvent" msprop:Generator_RowClassName="trabajoprinRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="fecha_ingreso" msprop:Generator_ColumnVarNameInTable="columnfecha_ingreso" msprop:Generator_ColumnPropNameInRow="fecha_ingreso" msprop:Generator_ColumnPropNameInTable="fecha_ingresoColumn" msprop:Generator_UserColumnName="fecha_ingreso" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_sector" msprop:Generator_ColumnVarNameInTable="columncodigo_sector" msprop:Generator_ColumnPropNameInRow="codigo_sector" msprop:Generator_ColumnPropNameInTable="codigo_sectorColumn" msprop:Generator_UserColumnName="codigo_sector" type="xs:string" minOccurs="0" />
+              <xs:element name="nombre_sector" msprop:Generator_ColumnVarNameInTable="columnnombre_sector" msprop:Generator_ColumnPropNameInRow="nombre_sector" msprop:Generator_ColumnPropNameInTable="nombre_sectorColumn" msprop:Generator_UserColumnName="nombre_sector" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_subsector" msprop:Generator_ColumnVarNameInTable="columncodigo_subsector" msprop:Generator_ColumnPropNameInRow="codigo_subsector" msprop:Generator_ColumnPropNameInTable="codigo_subsectorColumn" msprop:Generator_UserColumnName="codigo_subsector" type="xs:string" minOccurs="0" />
+              <xs:element name="nombre_subsector" msprop:Generator_ColumnVarNameInTable="columnnombre_subsector" msprop:Generator_ColumnPropNameInRow="nombre_subsector" msprop:Generator_ColumnPropNameInTable="nombre_subsectorColumn" msprop:Generator_UserColumnName="nombre_subsector" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_industria_nivel1" msprop:Generator_ColumnVarNameInTable="columncodigo_industria_nivel1" msprop:Generator_ColumnPropNameInRow="codigo_industria_nivel1" msprop:Generator_ColumnPropNameInTable="codigo_industria_nivel1Column" msprop:Generator_UserColumnName="codigo_industria_nivel1" type="xs:string" minOccurs="0" />
+              <xs:element name="nombre_industria_nivel1" msprop:Generator_ColumnVarNameInTable="columnnombre_industria_nivel1" msprop:Generator_ColumnPropNameInRow="nombre_industria_nivel1" msprop:Generator_ColumnPropNameInTable="nombre_industria_nivel1Column" msprop:Generator_UserColumnName="nombre_industria_nivel1" type="xs:string" minOccurs="0" />
+              <xs:element name="cargo" msprop:Generator_ColumnVarNameInTable="columncargo" msprop:Generator_ColumnPropNameInRow="cargo" msprop:Generator_ColumnPropNameInTable="cargoColumn" msprop:Generator_UserColumnName="cargo" type="xs:string" minOccurs="0" />
+              <xs:element name="razon_social" msprop:Generator_ColumnVarNameInTable="columnrazon_social" msprop:Generator_ColumnPropNameInRow="razon_social" msprop:Generator_ColumnPropNameInTable="razon_socialColumn" msprop:Generator_UserColumnName="razon_social" type="xs:string" minOccurs="0" />
+              <xs:element name="direccion" msprop:Generator_ColumnVarNameInTable="columndireccion" msprop:Generator_ColumnPropNameInRow="direccion" msprop:Generator_ColumnPropNameInTable="direccionColumn" msprop:Generator_UserColumnName="direccion" type="xs:string" minOccurs="0" />
+              <xs:element name="telefono" msprop:Generator_ColumnVarNameInTable="columntelefono" msprop:Generator_ColumnPropNameInRow="telefono" msprop:Generator_ColumnPropNameInTable="telefonoColumn" msprop:Generator_UserColumnName="telefono" type="xs:string" minOccurs="0" />
+              <xs:element name="tiempo_act_principal" msprop:Generator_ColumnVarNameInTable="columntiempo_act_principal" msprop:Generator_ColumnPropNameInRow="tiempo_act_principal" msprop:Generator_ColumnPropNameInTable="tiempo_act_principalColumn" msprop:Generator_UserColumnName="tiempo_act_principal" type="xs:string" minOccurs="0" />
+              <xs:element name="tipo_tiempo" msprop:Generator_ColumnVarNameInTable="columntipo_tiempo" msprop:Generator_ColumnPropNameInRow="tipo_tiempo" msprop:Generator_ColumnPropNameInTable="tipo_tiempoColumn" msprop:Generator_UserColumnName="tipo_tiempo" type="xs:string" minOccurs="0" />
+              <xs:element name="nomtipo_tiempo" msprop:Generator_ColumnVarNameInTable="columnnomtipo_tiempo" msprop:Generator_ColumnPropNameInRow="nomtipo_tiempo" msprop:Generator_ColumnPropNameInTable="nomtipo_tiempoColumn" msprop:Generator_UserColumnName="nomtipo_tiempo" type="xs:string" minOccurs="0" />
+              <xs:element name="observaciones" msprop:Generator_ColumnVarNameInTable="columnobservaciones" msprop:Generator_ColumnPropNameInRow="observaciones" msprop:Generator_ColumnPropNameInTable="observacionesColumn" msprop:Generator_UserColumnName="observaciones" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="direccionsocio" msprop:Generator_TableClassName="direccionsocioDataTable" msprop:Generator_TableVarName="tabledireccionsocio" msprop:Generator_TablePropName="direccionsocio" msprop:Generator_RowDeletingName="direccionsocioRowDeleting" msprop:Generator_RowChangingName="direccionsocioRowChanging" msprop:Generator_RowEvHandlerName="direccionsocioRowChangeEventHandler" msprop:Generator_RowDeletedName="direccionsocioRowDeleted" msprop:Generator_UserTableName="direccionsocio" msprop:Generator_RowChangedName="direccionsocioRowChanged" msprop:Generator_RowEvArgName="direccionsocioRowChangeEvent" msprop:Generator_RowClassName="direccionsocioRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="fecha_ingreso" msprop:Generator_ColumnVarNameInTable="columnfecha_ingreso" msprop:Generator_ColumnPropNameInRow="fecha_ingreso" msprop:Generator_ColumnPropNameInTable="fecha_ingresoColumn" msprop:Generator_UserColumnName="fecha_ingreso" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_lugar_dir" msprop:Generator_ColumnVarNameInTable="columnmcli_lugar_dir" msprop:Generator_ColumnPropNameInRow="mcli_lugar_dir" msprop:Generator_ColumnPropNameInTable="mcli_lugar_dirColumn" msprop:Generator_UserColumnName="mcli_lugar_dir" type="xs:string" minOccurs="0" />
+              <xs:element name="NOMBRE_LUGAR_DIR" msprop:Generator_ColumnVarNameInTable="columnNOMBRE_LUGAR_DIR" msprop:Generator_ColumnPropNameInRow="NOMBRE_LUGAR_DIR" msprop:Generator_ColumnPropNameInTable="NOMBRE_LUGAR_DIRColumn" msprop:Generator_UserColumnName="NOMBRE_LUGAR_DIR" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_barrio" msprop:Generator_ColumnVarNameInTable="columnmcli_barrio" msprop:Generator_ColumnPropNameInRow="mcli_barrio" msprop:Generator_ColumnPropNameInTable="mcli_barrioColumn" msprop:Generator_UserColumnName="mcli_barrio" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_calle_prin" msprop:Generator_ColumnVarNameInTable="columnmcli_calle_prin" msprop:Generator_ColumnPropNameInRow="mcli_calle_prin" msprop:Generator_ColumnPropNameInTable="mcli_calle_prinColumn" msprop:Generator_UserColumnName="mcli_calle_prin" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_numerocasa" msprop:Generator_ColumnVarNameInTable="columnmcli_numerocasa" msprop:Generator_ColumnPropNameInRow="mcli_numerocasa" msprop:Generator_ColumnPropNameInTable="mcli_numerocasaColumn" msprop:Generator_UserColumnName="mcli_numerocasa" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_calle_secu" msprop:Generator_ColumnVarNameInTable="columnmcli_calle_secu" msprop:Generator_ColumnPropNameInRow="mcli_calle_secu" msprop:Generator_ColumnPropNameInTable="mcli_calle_secuColumn" msprop:Generator_UserColumnName="mcli_calle_secu" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_sector" msprop:Generator_ColumnVarNameInTable="columnmcli_sector" msprop:Generator_ColumnPropNameInRow="mcli_sector" msprop:Generator_ColumnPropNameInTable="mcli_sectorColumn" msprop:Generator_UserColumnName="mcli_sector" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_telefonos" msprop:Generator_ColumnVarNameInTable="columnmcli_telefonos" msprop:Generator_ColumnPropNameInRow="mcli_telefonos" msprop:Generator_ColumnPropNameInTable="mcli_telefonosColumn" msprop:Generator_UserColumnName="mcli_telefonos" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_residencia" msprop:Generator_ColumnVarNameInTable="columncodigo_residencia" msprop:Generator_ColumnPropNameInRow="codigo_residencia" msprop:Generator_ColumnPropNameInTable="codigo_residenciaColumn" msprop:Generator_UserColumnName="codigo_residencia" type="xs:string" minOccurs="0" />
+              <xs:element name="Nombre_residencia" msprop:Generator_ColumnVarNameInTable="columnNombre_residencia" msprop:Generator_ColumnPropNameInRow="Nombre_residencia" msprop:Generator_ColumnPropNameInTable="Nombre_residenciaColumn" msprop:Generator_UserColumnName="Nombre_residencia" type="xs:string" minOccurs="0" />
+              <xs:element name="tiempo_residencia" msprop:Generator_ColumnVarNameInTable="columntiempo_residencia" msprop:Generator_ColumnPropNameInRow="tiempo_residencia" msprop:Generator_ColumnPropNameInTable="tiempo_residenciaColumn" msprop:Generator_UserColumnName="tiempo_residencia" type="xs:string" minOccurs="0" />
+              <xs:element name="tipo_tiempo" msprop:Generator_ColumnVarNameInTable="columntipo_tiempo" msprop:Generator_ColumnPropNameInRow="tipo_tiempo" msprop:Generator_ColumnPropNameInTable="tipo_tiempoColumn" msprop:Generator_UserColumnName="tipo_tiempo" type="xs:string" minOccurs="0" />
+              <xs:element name="nomtipo_tiempo" msprop:Generator_ColumnVarNameInTable="columnnomtipo_tiempo" msprop:Generator_ColumnPropNameInRow="nomtipo_tiempo" msprop:Generator_ColumnPropNameInTable="nomtipo_tiempoColumn" msprop:Generator_UserColumnName="nomtipo_tiempo" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_lat" msprop:Generator_ColumnVarNameInTable="columnmcli_lat" msprop:Generator_ColumnPropNameInRow="mcli_lat" msprop:Generator_ColumnPropNameInTable="mcli_latColumn" msprop:Generator_UserColumnName="mcli_lat" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_long" msprop:Generator_ColumnVarNameInTable="columnmcli_long" msprop:Generator_ColumnPropNameInRow="mcli_long" msprop:Generator_ColumnPropNameInTable="mcli_longColumn" msprop:Generator_UserColumnName="mcli_long" type="xs:string" minOccurs="0" />
+              <xs:element name="tipo_sector" msprop:Generator_ColumnVarNameInTable="columntipo_sector" msprop:Generator_ColumnPropNameInRow="tipo_sector" msprop:Generator_ColumnPropNameInTable="tipo_sectorColumn" msprop:Generator_UserColumnName="tipo_sector" type="xs:string" minOccurs="0" />
+              <xs:element name="marginal" msprop:Generator_ColumnVarNameInTable="columnmarginal" msprop:Generator_ColumnPropNameInRow="marginal" msprop:Generator_ColumnPropNameInTable="marginalColumn" msprop:Generator_UserColumnName="marginal" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_postal" msprop:Generator_ColumnVarNameInTable="columncodigo_postal" msprop:Generator_ColumnPropNameInRow="codigo_postal" msprop:Generator_ColumnPropNameInTable="codigo_postalColumn" msprop:Generator_UserColumnName="codigo_postal" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="refbancarias" msprop:Generator_TableClassName="refbancariasDataTable" msprop:Generator_TableVarName="tablerefbancarias" msprop:Generator_TablePropName="refbancarias" msprop:Generator_RowDeletingName="refbancariasRowDeleting" msprop:Generator_RowChangingName="refbancariasRowChanging" msprop:Generator_RowEvHandlerName="refbancariasRowChangeEventHandler" msprop:Generator_RowDeletedName="refbancariasRowDeleted" msprop:Generator_UserTableName="refbancarias" msprop:Generator_RowChangedName="refbancariasRowChanged" msprop:Generator_RowEvArgName="refbancariasRowChangeEvent" msprop:Generator_RowClassName="refbancariasRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="refb_tipo_cta" msprop:Generator_ColumnVarNameInTable="columnrefb_tipo_cta" msprop:Generator_ColumnPropNameInRow="refb_tipo_cta" msprop:Generator_ColumnPropNameInTable="refb_tipo_ctaColumn" msprop:Generator_UserColumnName="refb_tipo_cta" type="xs:string" minOccurs="0" />
+              <xs:element name="refb_num_cta" msprop:Generator_ColumnVarNameInTable="columnrefb_num_cta" msprop:Generator_ColumnPropNameInRow="refb_num_cta" msprop:Generator_ColumnPropNameInTable="refb_num_ctaColumn" msprop:Generator_UserColumnName="refb_num_cta" type="xs:string" minOccurs="0" />
+              <xs:element name="refb_nom_inst" msprop:Generator_ColumnVarNameInTable="columnrefb_nom_inst" msprop:Generator_ColumnPropNameInRow="refb_nom_inst" msprop:Generator_ColumnPropNameInTable="refb_nom_instColumn" msprop:Generator_UserColumnName="refb_nom_inst" type="xs:string" minOccurs="0" />
+              <xs:element name="refb_cifras" msprop:Generator_ColumnVarNameInTable="columnrefb_cifras" msprop:Generator_ColumnPropNameInRow="refb_cifras" msprop:Generator_ColumnPropNameInTable="refb_cifrasColumn" msprop:Generator_UserColumnName="refb_cifras" type="xs:string" minOccurs="0" />
+              <xs:element name="refb_observac" msprop:Generator_ColumnVarNameInTable="columnrefb_observac" msprop:Generator_ColumnPropNameInRow="refb_observac" msprop:Generator_ColumnPropNameInTable="refb_observacColumn" msprop:Generator_UserColumnName="refb_observac" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="refpersonales" msprop:Generator_TableClassName="refpersonalesDataTable" msprop:Generator_TableVarName="tablerefpersonales" msprop:Generator_TablePropName="refpersonales" msprop:Generator_RowDeletingName="refpersonalesRowDeleting" msprop:Generator_RowChangingName="refpersonalesRowChanging" msprop:Generator_RowEvHandlerName="refpersonalesRowChangeEventHandler" msprop:Generator_RowDeletedName="refpersonalesRowDeleted" msprop:Generator_UserTableName="refpersonales" msprop:Generator_RowChangedName="refpersonalesRowChanged" msprop:Generator_RowEvArgName="refpersonalesRowChangeEvent" msprop:Generator_RowClassName="refpersonalesRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="rper_nombre" msprop:Generator_ColumnVarNameInTable="columnrper_nombre" msprop:Generator_ColumnPropNameInRow="rper_nombre" msprop:Generator_ColumnPropNameInTable="rper_nombreColumn" msprop:Generator_UserColumnName="rper_nombre" type="xs:string" minOccurs="0" />
+              <xs:element name="rper_direccion" msprop:Generator_ColumnVarNameInTable="columnrper_direccion" msprop:Generator_ColumnPropNameInRow="rper_direccion" msprop:Generator_ColumnPropNameInTable="rper_direccionColumn" msprop:Generator_UserColumnName="rper_direccion" type="xs:string" minOccurs="0" />
+              <xs:element name="rper_telefono" msprop:Generator_ColumnVarNameInTable="columnrper_telefono" msprop:Generator_ColumnPropNameInRow="rper_telefono" msprop:Generator_ColumnPropNameInTable="rper_telefonoColumn" msprop:Generator_UserColumnName="rper_telefono" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="refcomerciales" msprop:Generator_TableClassName="refcomercialesDataTable" msprop:Generator_TableVarName="tablerefcomerciales" msprop:Generator_TablePropName="refcomerciales" msprop:Generator_RowDeletingName="refcomercialesRowDeleting" msprop:Generator_RowChangingName="refcomercialesRowChanging" msprop:Generator_RowEvHandlerName="refcomercialesRowChangeEventHandler" msprop:Generator_RowDeletedName="refcomercialesRowDeleted" msprop:Generator_UserTableName="refcomerciales" msprop:Generator_RowChangedName="refcomercialesRowChanged" msprop:Generator_RowEvArgName="refcomercialesRowChangeEvent" msprop:Generator_RowClassName="refcomercialesRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="reco_estableci" msprop:Generator_ColumnVarNameInTable="columnreco_estableci" msprop:Generator_ColumnPropNameInRow="reco_estableci" msprop:Generator_ColumnPropNameInTable="reco_estableciColumn" msprop:Generator_UserColumnName="reco_estableci" type="xs:string" minOccurs="0" />
+              <xs:element name="reco_deuda" msprop:Generator_ColumnVarNameInTable="columnreco_deuda" msprop:Generator_ColumnPropNameInRow="reco_deuda" msprop:Generator_ColumnPropNameInTable="reco_deudaColumn" msprop:Generator_UserColumnName="reco_deuda" type="xs:string" minOccurs="0" />
+              <xs:element name="reco_plazo" msprop:Generator_ColumnVarNameInTable="columnreco_plazo" msprop:Generator_ColumnPropNameInRow="reco_plazo" msprop:Generator_ColumnPropNameInTable="reco_plazoColumn" msprop:Generator_UserColumnName="reco_plazo" type="xs:string" minOccurs="0" />
+              <xs:element name="reco_per_plazo" msprop:Generator_ColumnVarNameInTable="columnreco_per_plazo" msprop:Generator_ColumnPropNameInRow="reco_per_plazo" msprop:Generator_ColumnPropNameInTable="reco_per_plazoColumn" msprop:Generator_UserColumnName="reco_per_plazo" type="xs:string" minOccurs="0" />
+              <xs:element name="nombre_per_plazo" msprop:Generator_ColumnVarNameInTable="columnnombre_per_plazo" msprop:Generator_ColumnPropNameInRow="nombre_per_plazo" msprop:Generator_ColumnPropNameInTable="nombre_per_plazoColumn" msprop:Generator_UserColumnName="nombre_per_plazo" type="xs:string" minOccurs="0" />
+              <xs:element name="reco_telefono" msprop:Generator_ColumnVarNameInTable="columnreco_telefono" msprop:Generator_ColumnPropNameInRow="reco_telefono" msprop:Generator_ColumnPropNameInTable="reco_telefonoColumn" msprop:Generator_UserColumnName="reco_telefono" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="refredrelacion" msprop:Generator_TableClassName="refredrelacionDataTable" msprop:Generator_TableVarName="tablerefredrelacion" msprop:Generator_TablePropName="refredrelacion" msprop:Generator_RowDeletingName="refredrelacionRowDeleting" msprop:Generator_RowChangingName="refredrelacionRowChanging" msprop:Generator_RowEvHandlerName="refredrelacionRowChangeEventHandler" msprop:Generator_RowDeletedName="refredrelacionRowDeleted" msprop:Generator_UserTableName="refredrelacion" msprop:Generator_RowChangedName="refredrelacionRowChanged" msprop:Generator_RowEvArgName="refredrelacionRowChangeEvent" msprop:Generator_RowClassName="refredrelacionRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="mcli_parentesco" msprop:Generator_ColumnVarNameInTable="columnmcli_parentesco" msprop:Generator_ColumnPropNameInRow="mcli_parentesco" msprop:Generator_ColumnPropNameInTable="mcli_parentescoColumn" msprop:Generator_UserColumnName="mcli_parentesco" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_fami_o_socio" msprop:Generator_ColumnVarNameInTable="columnmcli_fami_o_socio" msprop:Generator_ColumnPropNameInRow="mcli_fami_o_socio" msprop:Generator_ColumnPropNameInTable="mcli_fami_o_socioColumn" msprop:Generator_UserColumnName="mcli_fami_o_socio" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_direc_fami" msprop:Generator_ColumnVarNameInTable="columnmcli_direc_fami" msprop:Generator_ColumnPropNameInRow="mcli_direc_fami" msprop:Generator_ColumnPropNameInTable="mcli_direc_famiColumn" msprop:Generator_UserColumnName="mcli_direc_fami" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_telef_fami" msprop:Generator_ColumnVarNameInTable="columnmcli_telef_fami" msprop:Generator_ColumnPropNameInRow="mcli_telef_fami" msprop:Generator_ColumnPropNameInTable="mcli_telef_famiColumn" msprop:Generator_UserColumnName="mcli_telef_fami" type="xs:string" minOccurs="0" />
+              <xs:element name="socio_si_no" msprop:Generator_ColumnVarNameInTable="columnsocio_si_no" msprop:Generator_ColumnPropNameInRow="socio_si_no" msprop:Generator_ColumnPropNameInTable="socio_si_noColumn" msprop:Generator_UserColumnName="socio_si_no" type="xs:string" minOccurs="0" />
+              <xs:element name="nom_socio_si_no" msprop:Generator_ColumnVarNameInTable="columnnom_socio_si_no" msprop:Generator_ColumnPropNameInRow="nom_socio_si_no" msprop:Generator_ColumnPropNameInTable="nom_socio_si_noColumn" msprop:Generator_UserColumnName="nom_socio_si_no" type="xs:string" minOccurs="0" />
+              <xs:element name="tipo_relacion" msprop:Generator_ColumnVarNameInTable="columntipo_relacion" msprop:Generator_ColumnPropNameInRow="tipo_relacion" msprop:Generator_ColumnPropNameInTable="tipo_relacionColumn" msprop:Generator_UserColumnName="tipo_relacion" type="xs:string" minOccurs="0" />
+              <xs:element name="nom_tipo_relacion" msprop:Generator_ColumnVarNameInTable="columnnom_tipo_relacion" msprop:Generator_ColumnPropNameInRow="nom_tipo_relacion" msprop:Generator_ColumnPropNameInTable="nom_tipo_relacionColumn" msprop:Generator_UserColumnName="nom_tipo_relacion" type="xs:string" minOccurs="0" />
+              <xs:element name="conocido_por" msprop:Generator_ColumnVarNameInTable="columnconocido_por" msprop:Generator_ColumnPropNameInRow="conocido_por" msprop:Generator_ColumnPropNameInTable="conocido_porColumn" msprop:Generator_UserColumnName="conocido_por" type="xs:string" minOccurs="0" />
+              <xs:element name="calificacion" msprop:Generator_ColumnVarNameInTable="columncalificacion" msprop:Generator_ColumnPropNameInRow="calificacion" msprop:Generator_ColumnPropNameInTable="calificacionColumn" msprop:Generator_UserColumnName="calificacion" type="xs:string" minOccurs="0" />
+              <xs:element name="nom_calificacion" msprop:Generator_ColumnVarNameInTable="columnnom_calificacion" msprop:Generator_ColumnPropNameInRow="nom_calificacion" msprop:Generator_ColumnPropNameInTable="nom_calificacionColumn" msprop:Generator_UserColumnName="nom_calificacion" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="direccionconyu" msprop:Generator_TableClassName="direccionconyuDataTable" msprop:Generator_TableVarName="tabledireccionconyu" msprop:Generator_RowChangedName="direccionconyuRowChanged" msprop:Generator_TablePropName="direccionconyu" msprop:Generator_RowDeletingName="direccionconyuRowDeleting" msprop:Generator_RowChangingName="direccionconyuRowChanging" msprop:Generator_RowEvHandlerName="direccionconyuRowChangeEventHandler" msprop:Generator_RowDeletedName="direccionconyuRowDeleted" msprop:Generator_RowClassName="direccionconyuRow" msprop:Generator_UserTableName="direccionconyu" msprop:Generator_RowEvArgName="direccionconyuRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Fecha_Ingreso" msprop:Generator_ColumnVarNameInTable="columnFecha_Ingreso" msprop:Generator_ColumnPropNameInRow="Fecha_Ingreso" msprop:Generator_ColumnPropNameInTable="Fecha_IngresoColumn" msprop:Generator_UserColumnName="Fecha_Ingreso" type="xs:string" minOccurs="0" />
+              <xs:element name="Mcli_Lugar_Dir" msprop:Generator_ColumnVarNameInTable="columnMcli_Lugar_Dir" msprop:Generator_ColumnPropNameInRow="Mcli_Lugar_Dir" msprop:Generator_ColumnPropNameInTable="Mcli_Lugar_DirColumn" msprop:Generator_UserColumnName="Mcli_Lugar_Dir" type="xs:string" minOccurs="0" />
+              <xs:element name="NOMBRE_LUGAR_DIR" msprop:Generator_ColumnVarNameInTable="columnNOMBRE_LUGAR_DIR" msprop:Generator_ColumnPropNameInRow="NOMBRE_LUGAR_DIR" msprop:Generator_ColumnPropNameInTable="NOMBRE_LUGAR_DIRColumn" msprop:Generator_UserColumnName="NOMBRE_LUGAR_DIR" type="xs:string" minOccurs="0" />
+              <xs:element name="MCLI_BARRIO" msprop:Generator_ColumnVarNameInTable="columnMCLI_BARRIO" msprop:Generator_ColumnPropNameInRow="MCLI_BARRIO" msprop:Generator_ColumnPropNameInTable="MCLI_BARRIOColumn" msprop:Generator_UserColumnName="MCLI_BARRIO" type="xs:string" minOccurs="0" />
+              <xs:element name="Mcli_Calle_Prin" msprop:Generator_ColumnVarNameInTable="columnMcli_Calle_Prin" msprop:Generator_ColumnPropNameInRow="Mcli_Calle_Prin" msprop:Generator_ColumnPropNameInTable="Mcli_Calle_PrinColumn" msprop:Generator_UserColumnName="Mcli_Calle_Prin" type="xs:string" minOccurs="0" />
+              <xs:element name="Mcli_Numerocasa" msprop:Generator_ColumnVarNameInTable="columnMcli_Numerocasa" msprop:Generator_ColumnPropNameInRow="Mcli_Numerocasa" msprop:Generator_ColumnPropNameInTable="Mcli_NumerocasaColumn" msprop:Generator_UserColumnName="Mcli_Numerocasa" type="xs:string" minOccurs="0" />
+              <xs:element name="Mcli_Calle_Secu" msprop:Generator_ColumnVarNameInTable="columnMcli_Calle_Secu" msprop:Generator_ColumnPropNameInRow="Mcli_Calle_Secu" msprop:Generator_ColumnPropNameInTable="Mcli_Calle_SecuColumn" msprop:Generator_UserColumnName="Mcli_Calle_Secu" type="xs:string" minOccurs="0" />
+              <xs:element name="Mcli_Sector" msprop:Generator_ColumnVarNameInTable="columnMcli_Sector" msprop:Generator_ColumnPropNameInRow="Mcli_Sector" msprop:Generator_ColumnPropNameInTable="Mcli_SectorColumn" msprop:Generator_UserColumnName="Mcli_Sector" type="xs:string" minOccurs="0" />
+              <xs:element name="Mcli_Telefonos" msprop:Generator_ColumnVarNameInTable="columnMcli_Telefonos" msprop:Generator_ColumnPropNameInRow="Mcli_Telefonos" msprop:Generator_ColumnPropNameInTable="Mcli_TelefonosColumn" msprop:Generator_UserColumnName="Mcli_Telefonos" type="xs:string" minOccurs="0" />
+              <xs:element name="Codigo_Residencia" msprop:Generator_ColumnVarNameInTable="columnCodigo_Residencia" msprop:Generator_ColumnPropNameInRow="Codigo_Residencia" msprop:Generator_ColumnPropNameInTable="Codigo_ResidenciaColumn" msprop:Generator_UserColumnName="Codigo_Residencia" type="xs:string" minOccurs="0" />
+              <xs:element name="Nombre_residencia" msprop:Generator_ColumnVarNameInTable="columnNombre_residencia" msprop:Generator_ColumnPropNameInRow="Nombre_residencia" msprop:Generator_ColumnPropNameInTable="Nombre_residenciaColumn" msprop:Generator_UserColumnName="Nombre_residencia" type="xs:string" minOccurs="0" />
+              <xs:element name="Tiempo_Residencia" msprop:Generator_ColumnVarNameInTable="columnTiempo_Residencia" msprop:Generator_ColumnPropNameInRow="Tiempo_Residencia" msprop:Generator_ColumnPropNameInTable="Tiempo_ResidenciaColumn" msprop:Generator_UserColumnName="Tiempo_Residencia" type="xs:string" minOccurs="0" />
+              <xs:element name="Tipo_Tiempo" msprop:Generator_ColumnVarNameInTable="columnTipo_Tiempo" msprop:Generator_ColumnPropNameInRow="Tipo_Tiempo" msprop:Generator_ColumnPropNameInTable="Tipo_TiempoColumn" msprop:Generator_UserColumnName="Tipo_Tiempo" type="xs:string" minOccurs="0" />
+              <xs:element name="nomtipo_tiempo" msprop:Generator_ColumnVarNameInTable="columnnomtipo_tiempo" msprop:Generator_ColumnPropNameInRow="nomtipo_tiempo" msprop:Generator_ColumnPropNameInTable="nomtipo_tiempoColumn" msprop:Generator_UserColumnName="nomtipo_tiempo" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="vinculados" msprop:Generator_TableClassName="vinculadosDataTable" msprop:Generator_TableVarName="tablevinculados" msprop:Generator_RowChangedName="vinculadosRowChanged" msprop:Generator_TablePropName="vinculados" msprop:Generator_RowDeletingName="vinculadosRowDeleting" msprop:Generator_RowChangingName="vinculadosRowChanging" msprop:Generator_RowEvHandlerName="vinculadosRowChangeEventHandler" msprop:Generator_RowDeletedName="vinculadosRowDeleted" msprop:Generator_RowClassName="vinculadosRow" msprop:Generator_UserTableName="vinculados" msprop:Generator_RowEvArgName="vinculadosRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="codigo_socio_v" msprop:Generator_ColumnVarNameInTable="columncodigo_socio_v" msprop:Generator_ColumnPropNameInRow="codigo_socio_v" msprop:Generator_ColumnPropNameInTable="codigo_socio_vColumn" msprop:Generator_UserColumnName="codigo_socio_v" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_numero_id" msprop:Generator_ColumnVarNameInTable="columnmcli_numero_id" msprop:Generator_ColumnPropNameInRow="mcli_numero_id" msprop:Generator_ColumnPropNameInTable="mcli_numero_idColumn" msprop:Generator_UserColumnName="mcli_numero_id" type="xs:string" minOccurs="0" />
+              <xs:element name="nombre_socio_vincula" msprop:Generator_ColumnVarNameInTable="columnnombre_socio_vincula" msprop:Generator_ColumnPropNameInRow="nombre_socio_vincula" msprop:Generator_ColumnPropNameInTable="nombre_socio_vinculaColumn" msprop:Generator_UserColumnName="nombre_socio_vincula" type="xs:string" minOccurs="0" />
+              <xs:element name="cod_parentesco" msprop:Generator_ColumnVarNameInTable="columncod_parentesco" msprop:Generator_ColumnPropNameInRow="cod_parentesco" msprop:Generator_ColumnPropNameInTable="cod_parentescoColumn" msprop:Generator_UserColumnName="cod_parentesco" type="xs:string" minOccurs="0" />
+              <xs:element name="nombre_parentesco" msprop:Generator_ColumnVarNameInTable="columnnombre_parentesco" msprop:Generator_ColumnPropNameInRow="nombre_parentesco" msprop:Generator_ColumnPropNameInTable="nombre_parentescoColumn" msprop:Generator_UserColumnName="nombre_parentesco" type="xs:string" minOccurs="0" />
+              <xs:element name="telefono" msprop:Generator_ColumnVarNameInTable="columntelefono" msprop:Generator_ColumnPropNameInRow="telefono" msprop:Generator_ColumnPropNameInTable="telefonoColumn" msprop:Generator_UserColumnName="telefono" type="xs:string" minOccurs="0" />
+              <xs:element name="observacion" msprop:Generator_ColumnVarNameInTable="columnobservacion" msprop:Generator_ColumnPropNameInRow="observacion" msprop:Generator_ColumnPropNameInTable="observacionColumn" msprop:Generator_UserColumnName="observacion" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="beneficiarios" msprop:Generator_TableClassName="beneficiariosDataTable" msprop:Generator_TableVarName="tablebeneficiarios" msprop:Generator_TablePropName="beneficiarios" msprop:Generator_RowDeletingName="beneficiariosRowDeleting" msprop:Generator_RowChangingName="beneficiariosRowChanging" msprop:Generator_RowEvHandlerName="beneficiariosRowChangeEventHandler" msprop:Generator_RowDeletedName="beneficiariosRowDeleted" msprop:Generator_UserTableName="beneficiarios" msprop:Generator_RowChangedName="beneficiariosRowChanged" msprop:Generator_RowEvArgName="beneficiariosRowChangeEvent" msprop:Generator_RowClassName="beneficiariosRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="nombres_apellidos" msprop:Generator_ColumnVarNameInTable="columnnombres_apellidos" msprop:Generator_ColumnPropNameInRow="nombres_apellidos" msprop:Generator_ColumnPropNameInTable="nombres_apellidosColumn" msprop:Generator_UserColumnName="nombres_apellidos" type="xs:string" minOccurs="0" />
+              <xs:element name="parentesco" msprop:Generator_ColumnVarNameInTable="columnparentesco" msprop:Generator_ColumnPropNameInRow="parentesco" msprop:Generator_ColumnPropNameInTable="parentescoColumn" msprop:Generator_UserColumnName="parentesco" type="xs:string" minOccurs="0" />
+              <xs:element name="porcentaje" msprop:Generator_ColumnVarNameInTable="columnporcentaje" msprop:Generator_ColumnPropNameInRow="porcentaje" msprop:Generator_ColumnPropNameInTable="porcentajeColumn" msprop:Generator_UserColumnName="porcentaje" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="PlazoFijoBeneficiarios" msprop:Generator_TableClassName="PlazoFijoBeneficiariosDataTable" msprop:Generator_TableVarName="tablePlazoFijoBeneficiarios" msprop:Generator_TablePropName="PlazoFijoBeneficiarios" msprop:Generator_RowDeletingName="PlazoFijoBeneficiariosRowDeleting" msprop:Generator_RowChangingName="PlazoFijoBeneficiariosRowChanging" msprop:Generator_RowEvHandlerName="PlazoFijoBeneficiariosRowChangeEventHandler" msprop:Generator_RowDeletedName="PlazoFijoBeneficiariosRowDeleted" msprop:Generator_UserTableName="PlazoFijoBeneficiarios" msprop:Generator_RowChangedName="PlazoFijoBeneficiariosRowChanged" msprop:Generator_RowEvArgName="PlazoFijoBeneficiariosRowChangeEvent" msprop:Generator_RowClassName="PlazoFijoBeneficiariosRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="cedula" msprop:Generator_ColumnVarNameInTable="columncedula" msprop:Generator_ColumnPropNameInRow="cedula" msprop:Generator_ColumnPropNameInTable="cedulaColumn" msprop:Generator_UserColumnName="cedula" type="xs:string" minOccurs="0" />
+              <xs:element name="nombres" msprop:Generator_ColumnVarNameInTable="columnnombres" msprop:Generator_ColumnPropNameInRow="nombres" msprop:Generator_ColumnPropNameInTable="nombresColumn" msprop:Generator_UserColumnName="nombres" type="xs:string" minOccurs="0" />
+              <xs:element name="parentesco" msprop:Generator_ColumnVarNameInTable="columnparentesco" msprop:Generator_ColumnPropNameInRow="parentesco" msprop:Generator_ColumnPropNameInTable="parentescoColumn" msprop:Generator_UserColumnName="parentesco" type="xs:string" minOccurs="0" />
+              <xs:element name="cod_parentesco" msprop:Generator_ColumnVarNameInTable="columncod_parentesco" msprop:Generator_ColumnPropNameInRow="cod_parentesco" msprop:Generator_ColumnPropNameInTable="cod_parentescoColumn" msprop:Generator_UserColumnName="cod_parentesco" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="tempCelulares">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NUMERO" type="xs:string" minOccurs="0" />
+              <xs:element name="COMPANIA" type="xs:string" minOccurs="0" />
+              <xs:element name="OBSERVACIONES" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="tempdireccionsocio">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="fecha_ingreso" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_lugar_dir" type="xs:string" minOccurs="0" />
+              <xs:element name="NOMBRE_LUGAR_DIR" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_barrio" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_calle_prin" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_numerocasa" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_calle_secu" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_sector" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_telefonos" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_residencia" type="xs:string" minOccurs="0" />
+              <xs:element name="Nombre_residencia" type="xs:string" minOccurs="0" />
+              <xs:element name="tiempo_residencia" type="xs:string" minOccurs="0" />
+              <xs:element name="tipo_tiempo" type="xs:string" minOccurs="0" />
+              <xs:element name="nomtipo_tiempo" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_lat" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_long" type="xs:string" minOccurs="0" />
+              <xs:element name="tipo_sector" type="xs:string" minOccurs="0" />
+              <xs:element name="marginal" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_postal" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,78 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterFormasPopup.master.cs" Inherits="MasterFormasPopup" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+    <%--<link href="Styles/EstilosFormasPopup.css" rel="stylesheet" />--%>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    <link href="Styles/superb.css" rel="stylesheet" />
+    <link href="Styles/font.css" rel="stylesheet" />
+    <link href="Styles/colors.css" rel="stylesheet" />
+    <link href="Styles/vima.css" rel="stylesheet" />
+
+    <script type="text/javascript">
+        //Acordeon
+        function acordeon() {
+            $(".acordeon-header").click(function () {
+                $('.acordeon-content').slideUp(300);
+
+                var contenido = $(this).next('.acordeon-content');
+
+                if (contenido.is(':visible')) {
+                    contenido.slideUp(300);
+                    var abierto = contenido.attr('Id');
+                } else {
+                    contenido.slideDown(300);
+                }
+            });
+        }
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            acordeon();
+
+            $('.close-preloader').click(function () {
+                var padrePreloader = $(this).parent('.modal');
+                padrePreloader.parent('div').hide();
+            });
+        });
+
+        function pageLoad() {
+            $('.close-preloader').click(function () {
+                var padrePreloader = $(this).parent('.modal');
+                padrePreloader.parent('div').hide();
+            });
+        }
+    </script>
+
+    <%--<script defer src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>--%>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+            <ContentTemplate>
+                <div id="contenedorEspecificoDos" class="col-10">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </ContentTemplate>
+        </asp:UpdatePanel>
+
+        <asp:UpdateProgress ID="UpdateProgress1" runat="server" ClientIDMode="AutoID" EnableViewState="false">
+            <ProgressTemplate>
+                <div class="modal">
+                    <p><i class="txt-big color-white">Cargando....</i></p>
+                    <span class="fa fa-times-circle close-preloader"></span>
+                </div>
+            </ProgressTemplate>
+        </asp:UpdateProgress>
+    </form>
+</body>
+</html>

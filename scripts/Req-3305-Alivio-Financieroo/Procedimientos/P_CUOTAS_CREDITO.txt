@@ -1,0 +1,245 @@
+PROCEDURE P_CUOTAS_CREDITO(Pn_Codigo_Empresa          in number,
+                             Pn_Codigo_Moneda           in number,
+                             Pn_COdigo_Socio            in number,
+                             Pn_Numero_credito          in number,
+                             Pv_Cuota_Pendiente         out varchar2,
+                             Pv_Cuotas_Total_Pendientes out varchar2,
+                             Pv_Fecha_Cuota_Pendiente   out varchar2,
+                             Pn_Capital_Pendiente       out number,  
+                             Pn_total_pendiente         out number,                           
+                             C_CUOTAS_TABLA_ORIGINAL    out ref_cursor,
+                             C_CUOTAS_TABLA_VARIABLE    out ref_cursor,
+                             C_CUOTAS_PAGADAS_CABECERA  out ref_cursor,
+                             C_TOTAL_CUOTA              OUT REF_CURSOR,
+                             C_TABLA_ORI_EMERGENCIA     OUT ref_cursor
+                             )
+  IS
+    Ln_CuotaPendiente        number:=0;
+    Ln_CuotasTotalPendientes number:=0;
+    Ld_FechaCuotaPendiente   date:=null;
+    LN_DEBEPAGARC            NUMBER(16,2);
+    LN_DEBEPAGARD            NUMBER(16,2);
+    LN_NOTIFICACIONES        NUMBER(16,2):=0;
+    LN_COSTO_JUDICIAL        NUMBER(16,2):=0;
+    LN_PAGO_TOTAL_CREDITO    NUMBER(16,2):=0;
+    LN_GESTION_COBRO         NUMBER(16,2):=0;
+    LV_ERROR                 VARCHAR2(500):=NULL;
+     ln_num_reprograma        number:=0;
+    ln_num_alivio_financiero  number:=0;
+    lv_tipo_tabla            varchar2(50):=null;
+    
+  BEGIN
+    OPEN C_CUOTAS_TABLA_VARIABLE FOR
+      SELECT ORDENCAL,ROUND(CAPITALCAL,2) CAPITALCAL,FECFINCAL,ROUND(INTERESCAL,2) INTERESCAL,ROUND(nvl(INTERES_1,0),2) INTERES_1, ROUND(MORACAL,2)MORACAL ,
+      ROUND(RUBROSCAL,2)RUBROSCAL,FECINICAL,ROUND(SALDOCAL,2)SALDOCAL,ESTADOCAL,ROUND(DIASMORACAL,2)DIASMORACAL,
+      ROUND(DIASINTCAL,2)DIASINTCAL,round(NVL(GESTION_COBRO,0),2) GESTION_COBRO,
+      ROUND(CAPITALCAL+INTERESCAL+NVL(INTERES_1,0)+MORACAL+RUBROSCAL+NVL(GESTION_COBRO,0),2) TOTAL
+      FROM CRED_TABLA_AMORTIZA_VARIABLE
+      WHERE NUMERO_CREDITO=Pn_Numero_credito
+      AND ESTADOCAL NOT IN ('A')
+      AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+      ORDER BY ORDENCAL,ESTADOCAL DESC;
+
+      OPEN C_CUOTAS_TABLA_ORIGINAL FOR
+      select orden, fecha, saldo, capital, case when diasi<0 then 0 else diasi end diasi, interes, pago, rubros, total
+      from (
+            SELECT ORDEN,FECHA,SALDO,CAPITAL,
+            TRUNC(FECHA)-
+            (SELECT MAX(TRUNC(FECINICAL)) FROM CRED_TABLA_AMORTIZA_VARIABLE WHERE NUMERO_CREDITO=A.NUMERO_CREDITO AND ORDENCAL=A.ORDEN AND CODIGO_EMPRESA=A.CODIGO_EMPRESA) DIASI,
+            INTERES,PAGO,RUBROS,TOTAL
+            FROM CRED_TABLA_AMORTIZA_CONTRATADA A
+            WHERE NUMERO_CREDITO=Pn_Numero_credito
+            AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+      ) order by orden;      
+
+
+    OPEN C_CUOTAS_PAGADAS_CABECERA FOR
+      SELECT pago_numero, fecha, valor, capital, interes, nvl(interes_1,0) interes_1, mora, rubros, notificaciones, costos_judiciales, gestion_cobro
+      FROM CRED_CABECERA_PAGOS_CREDITO
+      WHERE NUMERO_CREDITO=Pn_Numero_credito
+      AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+      order by FECHA,PAGO_NUMERO;
+    --
+    BEGIN
+      SELECT NOTIFICACIONES,COSTO_JUDICIAL,GESTION_COBRO
+      INTO LN_NOTIFICACIONES,LN_COSTO_JUDICIAL,LN_GESTION_COBRO
+      FROM CRED_CREDITOS A
+      where CODIGO_SOCIO=Pn_Codigo_Socio
+      and numero_credito=Pn_Numero_credito
+      and codigo_moneda=Pn_Codigo_Moneda
+      and codigo_empresa=Pn_Codigo_Empresa
+      and ESTADO_CRED in ('L','S');
+    EXCEPTION WHEN NO_DATA_FOUND THEN
+      LN_NOTIFICACIONES:=0;
+      LN_COSTO_JUDICIAL:=0;
+    END;
+    --
+    
+    SELECT nvl(MIN(ORDENCAL),0),nvl(MAX(ORDENCAL),0), nvl(sum(CAPITALCAL),0),nvl(MIN(FECFINCAL),NULL),
+    round(nvl(sum(capitalcal),0)+nvl(sum(interescal),0)+nvl(sum(interes_1),0)+nvl(sum(moracal),0)+
+    nvl(sum(ROUND(CASE WHEN trunc(fecinical)>trunc(sysdate) and DIASINTCAL > 0 THEN NVL(rubroscal,0) 
+    ELSE 0 END,2)),0)
+    +nvl(LN_NOTIFICACIONES,0)+nvl(LN_COSTO_JUDICIAL,0)+nvl(sum(gestion_cobro),0),2)
+    into Ln_CuotaPendiente,Ln_CuotasTotalPendientes,Pn_Capital_Pendiente,Ld_FechaCuotaPendiente,Pn_total_pendiente
+    FROM (
+        SELECT T.NUMERO_CREDITO,CODIGO_EMPRESA,ORDENCAL,FECINICAL,FECFINCAL,SALDOCAL,CAPITALCAL,INTERESCAL,INTERES_1,DIASINTCAL,FECHAINTCAL,MORACAL, 
+        DIASMORACAL,FECHAMORACAL,
+        /* 
+        CASE WHEN rubroscal>(select rubros from cred_tabla_amortiza_contratada where numero_credito=t.numero_credito and orden=t.ordencal) 
+        THEN (select rubros from cred_tabla_amortiza_contratada where numero_credito=t.numero_credito and orden=t.ordencal) ELSE rubroscal END RUBROSCAL,
+        */
+        F_VALOR_SEGURO_DESGRAVAMEN(t.numero_credito,t.ordencal,t.rubroscal) RUBROSCAL,
+        TOTALCAL, ESTADOCAL, ESTADO,GESTION_COBRO
+        from CRED_TABLA_AMORTIZA_VARIABLE T
+        WHERE NUMERO_CREDITO=Pn_Numero_credito
+        AND ESTADOCAL='P'
+        AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+    ) TAB;
+
+    Pv_Cuota_Pendiente:='Cuota a Cancelar '|| to_char(Ln_CuotaPendiente);
+    Pv_Cuotas_Total_Pendientes:=' ' || to_char(Ln_CuotasTotalPendientes-Ln_CuotaPendiente+1) || ' Cuotas Pendientes de ' || to_char(Ln_CuotasTotalPendientes);
+    Pv_Fecha_Cuota_Pendiente:='Primera Cuota Vence el : ' || TO_CHAR(Ld_FechaCuotaPendiente,'DD/MM/YYYY');
+
+    --=======================================================================
+    --=======================================================================
+    SELECT ROUND(NVL(COSTO_JUDICIAL,0),2)+ROUND(NVL(NOTIFICACIONES,0),2)--+ROUND(NVL(GESTION_COBRO,0),2)
+    INTO LN_DEBEPAGARC
+    FROM CRED_CREDITOS
+    where numero_credito=Pn_Numero_credito;
+
+    select SUM(ROUND(NVL(CAPITALCAL,0),2)+ROUND(NVL(INTERESCAL,0),2) + ROUND(NVL(INTERES_1,0),2) + ROUND(NVL(MORACAL,0),2) +
+    ROUND(NVL(GESTION_COBRO,0),2) + ROUND(CASE WHEN trunc(fecinical)>trunc(sysdate)  THEN 0 ELSE NVL(rubroscal,0) END,2))
+    INTO LN_DEBEPAGARD
+    from (
+        select T.NUMERO_CREDITO,CODIGO_EMPRESA,ORDENCAL,FECINICAL,FECFINCAL,SALDOCAL,CAPITALCAL,INTERESCAL,INTERES_1, DIASINTCAL,FECHAINTCAL,MORACAL, 
+        DIASMORACAL,FECHAMORACAL, 
+        F_VALOR_SEGURO_DESGRAVAMEN(t.numero_credito,t.ordencal,t.rubroscal) RUBROSCAL,
+        /*
+        CASE WHEN rubroscal>(select rubros from cred_tabla_amortiza_contratada where numero_credito=t.numero_credito and orden=t.ordencal) 
+        THEN (select rubros from cred_tabla_amortiza_contratada where numero_credito=t.numero_credito and orden=t.ordencal) ELSE rubroscal END RUBROSCAL,
+        */
+        TOTALCAL, ESTADOCAL, ESTADO,GESTION_COBRO
+        from CRED_TABLA_AMORTIZA_VARIABLE T
+        where numero_credito=Pn_Numero_credito
+        and estadocal='P'
+    ) tab;
+
+    LN_PAGO_TOTAL_CREDITO:=LN_DEBEPAGARC+LN_DEBEPAGARD;
+
+
+
+    OPEN C_TOTAL_CUOTA FOR
+      SELECT round(CAPITALCAL,2) CAPITAL,round(INTERESCAL,2) INTERES,round(NVL(INTERES_1,0),2) INTERES_1,round(MORACAL,2) MORA,round(RUBROSCAL,2) RUBROS,1 CUOTAS,
+      round(LN_NOTIFICACIONES,2) NOTIFICACION,round(LN_COSTO_JUDICIAL,2) COSTO_JUDICIAL,round(GESTION_COBRO,2) GESTION_COBRO,
+      round(NVL(CAPITALCAL,0),2)+round(NVL(INTERESCAL,0),2)+round(NVL(INTERES_1,0),2)+round(NVL(MORACAL,0),2)+round(NVL(RUBROSCAL,0),2)+
+      round(NVL(LN_NOTIFICACIONES,0),2)+round(NVL(LN_COSTO_JUDICIAL,0),2)+round(NVL(GESTION_COBRO,0),2) VALOR_CUOTA,
+      round(NVL(LN_PAGO_TOTAL_CREDITO,0),2) PAGO_TOTAL_CRED
+      FROM (
+          SELECT * FROM (      
+            select T.NUMERO_CREDITO,CODIGO_EMPRESA,ORDENCAL,FECINICAL,FECFINCAL,SALDOCAL,CAPITALCAL,INTERESCAL,INTERES_1,DIASINTCAL,FECHAINTCAL,MORACAL, 
+            DIASMORACAL,FECHAMORACAL, 
+            F_VALOR_SEGURO_DESGRAVAMEN(t.numero_credito,t.ordencal,t.rubroscal) RUBROSCAL,
+            /*
+            CASE WHEN rubroscal>(select rubros from cred_tabla_amortiza_contratada where numero_credito=t.numero_credito and orden=t.ordencal) 
+            THEN (select rubros from cred_tabla_amortiza_contratada where numero_credito=t.numero_credito and orden=t.ordencal) ELSE rubroscal END RUBROSCAL,
+            */
+            TOTALCAL, ESTADOCAL, ESTADO,GESTION_COBRO
+            FROM CRED_TABLA_AMORTIZA_VARIABLE T
+            WHERE NUMERO_CREDITO=Pn_Numero_credito
+            AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+            AND ESTADOCAL='P'
+            ORDER BY ORDENCAL
+          ) TAB
+          WHERE ROWNUM=1
+      ) TAB1;
+
+
+      
+      /*select max(nvl(num_actualiza,0))
+      into ln_num_reprograma 
+      from CRED_TABLA_REPROGRAMA
+      where numero_credito=Pn_Numero_credito;
+      
+      ln_num_reprograma:=nvl(ln_num_reprograma,0);
+      lv_tipo_tabla:=case when ln_num_reprograma=0 then 'DIFERIDA_EMERGENCIA'
+                          when ln_num_reprograma=1 then 'REPROGRAMADA'
+                          when ln_num_reprograma=2 then 'REPROG-DIFERIDO'
+                          else 'NINGUNO' end; 
+      
+      if ln_num_reprograma in (1,2) then
+        OPEN C_TABLA_ORI_EMERGENCIA FOR
+          select ordencal orden, fecha_nueva_pago fecha, 
+          saldo_capital_nuevo SALDO, CAPITAL_NUEVO CAPITAL, dias_nuevo DIASI, 
+          round(interes_nuevo,2) INTERES_CALCULA, interes_1_nuevo INT_DISTRIBUYE,
+          round(nvl(interes_nuevo,0) + nvl(interes_1_nuevo, 0),2) INTERES_X_PAGAR , 
+          round(nvl(interes_nuevo,0) + nvl(interes_1_nuevo, 0) + nvl(CAPITAL_NUEVO, 0),2) PAGO, 
+          rubros_nuevo  rubros,
+          round(capital_nuevo+interes_nuevo+nvl(interes_1_nuevo,0)+nvl(Mora_Nuevo,0)+rubros_nuevo+nvl(gestion_cobro_nuevo,0),2) TOTAL,
+          lv_tipo_tabla tipo_tabla
+          from cred_tabla_reprograma
+          where numero_credito=Pn_Numero_credito
+          and nvl(num_actualiza,0)=ln_num_reprograma;
+      else
+        --agregado el 27/03/2020
+        p_distribuye_interes(pn_numero_credito,
+                             99,
+                             LV_ERROR);
+
+        OPEN C_TABLA_ORI_EMERGENCIA FOR
+        select te.*, lv_tipo_tabla tipo_tabla
+        from cred_tabla_ori_emerg te 
+        where numero_credito=Pn_Numero_credito
+        order by numero_credito, cuota;
+        --fin 27/03/2020
+      end if;*/
+      
+      
+      
+      select max(nvl(num_actualiza,0))
+      into ln_num_alivio_financiero
+      from CRED_TABLA_REPROGRAMA
+      where numero_credito=Pn_Numero_credito
+      and num_actualiza=99;
+      
+      
+      select max(nvl(num_actualiza,0))
+      into ln_num_reprograma
+      from CRED_TABLA_REPROGRAMA
+      where numero_credito=Pn_Numero_credito
+      and num_actualiza not in (99);
+      
+      lv_tipo_tabla:=case when ln_num_reprograma=0 then 'DIFERIDA_EMERGENCIA'
+                          when ln_num_reprograma=1 then 'REPROGRAMADA'
+                          when ln_num_reprograma=2 then 'REPROG-DIFERIDO'
+                          when ln_num_reprograma=99 then 'ALIVIO FINANCIERO'
+                          else 'NINGUNO' end;
+
+ 
+      --agregado el 27/03/2020
+      if ln_num_alivio_financiero = 99 then-- alivio financiero 
+      
+      OPEN C_TABLA_ORI_EMERGENCIA FOR
+      SELECT 
+        3 CODIGO_USUARIO, NUMERO_CREDITO, ordencal CUOTA,ordencal as  ORDEN,FECFINCAL as  FECHA,SALDOCAL AS  SALDO, CAPITALCAL AS CAPITAL, 
+        TRUNC(R.FECFINCAL)- TRUNC(R.FECINICAL) DIASI, 
+        INTERESCAL AS INTERES_CALCULA, 
+        INTERES_1 AS INT_DISTRIBUYE, INTERESCAL AS INTERES_X_PAGAR, R.CAPITALCAL
+        + R.INTERESCAL PAGO, ROUND(R.RUBROSCAL,2) RUBROS,  ROUND(R.TOTALCAL,2) AS TOTAL, 
+        NVL(NUM_ACTUALIZA,0) AS NUM_CUOTAS, INTERES_1,'ALIVIO FINANCIERO' tipo_tabla
+      FROM CRED_TABLA_REPROGRAMA R
+      WHERE NUMERO_cREDITO =Pn_Numero_credito
+      and num_actualiza=99;
+      
+     else
+      p_distribuye_interes(pn_numero_credito,
+                             99,
+                             LV_ERROR);
+
+      OPEN C_TABLA_ORI_EMERGENCIA FOR
+       select te.*, lv_tipo_tabla tipo_tabla
+      from cred_tabla_ori_emerg te
+      where numero_credito=Pn_Numero_credito
+      order by numero_credito, cuota;
+  
+     end if;
+  END P_CUOTAS_CREDITO;

@@ -1,0 +1,59 @@
+---------CREACION DE TABLAS--------------
+
+create table CRED_CREDITOS_ALIVIO
+(
+  fecha_reprograma     DATE not null,
+  numero_credito       NUMBER(10) not null,
+  interes_actual       NUMBER(16,2) not null,
+  interes_cuota        NUMBER(16,2) not null,
+  interes_recalcula    NUMBER(18,6) not null,
+  valor_distribuye     NUMBER(16,2) not null,
+  cuotas_distribuye    NUMBER not null,
+  cuotas_difiere       NUMBER not null,
+  interes_pagado_cuota NUMBER,
+  codigo_usuario       NUMBER,
+  distribucion         VARCHAR2(2),
+  contabiliza          VARCHAR2(2)
+)
+
+
+
+create table CRED_AUD_HIST_TABLA_CUOTAS
+(
+  numero_credito   NUMBER(10) not null,
+  codigo_empresa   NUMBER(4) not null,
+  ordencal         NUMBER(4) not null,
+  fecinical        DATE not null,
+  fecfincal        DATE not null,
+  saldocal         NUMBER(16,2) not null,
+  capitalcal       NUMBER(16,2) not null,
+  interescal       NUMBER(16,8) not null,
+  diasintcal       NUMBER(6) not null,
+  fechaintcal      DATE,
+  moracal          NUMBER(16,8) not null,
+  diasmoracal      NUMBER(6) not null,
+  fechamoracal     DATE,
+  rubroscal        NUMBER(16,8) not null,
+  totalcal         NUMBER(16,8) not null,
+  estadocal        VARCHAR2(1) not null,
+  estado           VARCHAR2(1) not null,
+  gestion_cobro    NUMBER(16,2),
+  interes_1        NUMBER(16,2) not null,
+  fecha_reprograma DATE
+)
+
+insert into sifv_opciones_del_sistema 
+values 
+(
+'CRED_ALIVIO_FINANCIERO',
+'Alivio Financiero',
+'D',
+'251',
+'Credito/CredAplazamientoCuotas.aspx',
+null,
+null,
+null,
+'0'
+)
+
+commit

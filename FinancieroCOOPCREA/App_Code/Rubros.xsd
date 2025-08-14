@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Rubros" targetNamespace="http://tempuri.org/Rubros.xsd" xmlns:mstns="http://tempuri.org/Rubros.xsd" xmlns="http://tempuri.org/Rubros.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="Rubros" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="Rubros" msprop:Generator_UserDSName="Rubros">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtFormulas" msprop:Generator_TableClassName="dtFormulasDataTable" msprop:Generator_TableVarName="tabledtFormulas" msprop:Generator_TablePropName="dtFormulas" msprop:Generator_RowDeletingName="dtFormulasRowDeleting" msprop:Generator_RowChangingName="dtFormulasRowChanging" msprop:Generator_RowEvHandlerName="dtFormulasRowChangeEventHandler" msprop:Generator_RowDeletedName="dtFormulasRowDeleted" msprop:Generator_UserTableName="dtFormulas" msprop:Generator_RowChangedName="dtFormulasRowChanged" msprop:Generator_RowEvArgName="dtFormulasRowChangeEvent" msprop:Generator_RowClassName="dtFormulasRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="rub_codigo" msprop:Generator_ColumnVarNameInTable="columnrub_codigo" msprop:Generator_ColumnPropNameInRow="rub_codigo" msprop:Generator_ColumnPropNameInTable="rub_codigoColumn" msprop:Generator_UserColumnName="rub_codigo" type="xs:string" minOccurs="0" />
+              <xs:element name="form_orden" msprop:Generator_ColumnVarNameInTable="columnform_orden" msprop:Generator_ColumnPropNameInRow="form_orden" msprop:Generator_ColumnPropNameInTable="form_ordenColumn" msprop:Generator_UserColumnName="form_orden" type="xs:string" minOccurs="0" />
+              <xs:element name="form_operador1" msprop:Generator_ColumnVarNameInTable="columnform_operador1" msprop:Generator_ColumnPropNameInRow="form_operador1" msprop:Generator_ColumnPropNameInTable="form_operador1Column" msprop:Generator_UserColumnName="form_operador1" type="xs:string" minOccurs="0" />
+              <xs:element name="form_tipo_dato" msprop:Generator_ColumnVarNameInTable="columnform_tipo_dato" msprop:Generator_ColumnPropNameInRow="form_tipo_dato" msprop:Generator_ColumnPropNameInTable="form_tipo_datoColumn" msprop:Generator_UserColumnName="form_tipo_dato" type="xs:string" minOccurs="0" />
+              <xs:element name="form_nombre_dato" msprop:Generator_ColumnVarNameInTable="columnform_nombre_dato" msprop:Generator_ColumnPropNameInRow="form_nombre_dato" msprop:Generator_ColumnPropNameInTable="form_nombre_datoColumn" msprop:Generator_UserColumnName="form_nombre_dato" type="xs:string" minOccurs="0" />
+              <xs:element name="form_nombre_campo" msprop:Generator_ColumnVarNameInTable="columnform_nombre_campo" msprop:Generator_ColumnPropNameInRow="form_nombre_campo" msprop:Generator_ColumnPropNameInTable="form_nombre_campoColumn" msprop:Generator_UserColumnName="form_nombre_campo" type="xs:string" minOccurs="0" />
+              <xs:element name="form_operador2" msprop:Generator_ColumnVarNameInTable="columnform_operador2" msprop:Generator_ColumnPropNameInRow="form_operador2" msprop:Generator_ColumnPropNameInTable="form_operador2Column" msprop:Generator_UserColumnName="form_operador2" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_empresa" msprop:Generator_ColumnVarNameInTable="columncodigo_empresa" msprop:Generator_ColumnPropNameInRow="codigo_empresa" msprop:Generator_ColumnPropNameInTable="codigo_empresaColumn" msprop:Generator_UserColumnName="codigo_empresa" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtCondiciones" msprop:Generator_TableClassName="dtCondicionesDataTable" msprop:Generator_TableVarName="tabledtCondiciones" msprop:Generator_TablePropName="dtCondiciones" msprop:Generator_RowDeletingName="dtCondicionesRowDeleting" msprop:Generator_RowChangingName="dtCondicionesRowChanging" msprop:Generator_RowEvHandlerName="dtCondicionesRowChangeEventHandler" msprop:Generator_RowDeletedName="dtCondicionesRowDeleted" msprop:Generator_UserTableName="dtCondiciones" msprop:Generator_RowChangedName="dtCondicionesRowChanged" msprop:Generator_RowEvArgName="dtCondicionesRowChangeEvent" msprop:Generator_RowClassName="dtCondicionesRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="rub_codigo" msprop:Generator_ColumnVarNameInTable="columnrub_codigo" msprop:Generator_ColumnPropNameInRow="rub_codigo" msprop:Generator_ColumnPropNameInTable="rub_codigoColumn" msprop:Generator_UserColumnName="rub_codigo" type="xs:string" minOccurs="0" />
+              <xs:element name="cond_orden" msprop:Generator_ColumnVarNameInTable="columncond_orden" msprop:Generator_ColumnPropNameInRow="cond_orden" msprop:Generator_ColumnPropNameInTable="cond_ordenColumn" msprop:Generator_UserColumnName="cond_orden" type="xs:string" minOccurs="0" />
+              <xs:element name="cond_operador1" msprop:Generator_ColumnVarNameInTable="columncond_operador1" msprop:Generator_ColumnPropNameInRow="cond_operador1" msprop:Generator_ColumnPropNameInTable="cond_operador1Column" msprop:Generator_UserColumnName="cond_operador1" type="xs:string" minOccurs="0" />
+              <xs:element name="cond_tipo_dato1" msprop:Generator_ColumnVarNameInTable="columncond_tipo_dato1" msprop:Generator_ColumnPropNameInRow="cond_tipo_dato1" msprop:Generator_ColumnPropNameInTable="cond_tipo_dato1Column" msprop:Generator_UserColumnName="cond_tipo_dato1" type="xs:string" minOccurs="0" />
+              <xs:element name="cond_nombre_dato1" msprop:Generator_ColumnVarNameInTable="columncond_nombre_dato1" msprop:Generator_ColumnPropNameInRow="cond_nombre_dato1" msprop:Generator_ColumnPropNameInTable="cond_nombre_dato1Column" msprop:Generator_UserColumnName="cond_nombre_dato1" type="xs:string" minOccurs="0" />
+              <xs:element name="cond_nombre_campo1" msprop:Generator_ColumnVarNameInTable="columncond_nombre_campo1" msprop:Generator_ColumnPropNameInRow="cond_nombre_campo1" msprop:Generator_ColumnPropNameInTable="cond_nombre_campo1Column" msprop:Generator_UserColumnName="cond_nombre_campo1" type="xs:string" minOccurs="0" />
+              <xs:element name="cond_operador2" msprop:Generator_ColumnVarNameInTable="columncond_operador2" msprop:Generator_ColumnPropNameInRow="cond_operador2" msprop:Generator_ColumnPropNameInTable="cond_operador2Column" msprop:Generator_UserColumnName="cond_operador2" type="xs:string" minOccurs="0" />
+              <xs:element name="cond_tipo_dato2" msprop:Generator_ColumnVarNameInTable="columncond_tipo_dato2" msprop:Generator_ColumnPropNameInRow="cond_tipo_dato2" msprop:Generator_ColumnPropNameInTable="cond_tipo_dato2Column" msprop:Generator_UserColumnName="cond_tipo_dato2" type="xs:string" minOccurs="0" />
+              <xs:element name="cond_nombre_dato2" msprop:Generator_ColumnVarNameInTable="columncond_nombre_dato2" msprop:Generator_ColumnPropNameInRow="cond_nombre_dato2" msprop:Generator_ColumnPropNameInTable="cond_nombre_dato2Column" msprop:Generator_UserColumnName="cond_nombre_dato2" type="xs:string" minOccurs="0" />
+              <xs:element name="cond_nombre_campo2" msprop:Generator_ColumnVarNameInTable="columncond_nombre_campo2" msprop:Generator_ColumnPropNameInRow="cond_nombre_campo2" msprop:Generator_ColumnPropNameInTable="cond_nombre_campo2Column" msprop:Generator_UserColumnName="cond_nombre_campo2" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_empresa" msprop:Generator_ColumnVarNameInTable="columncodigo_empresa" msprop:Generator_ColumnPropNameInRow="codigo_empresa" msprop:Generator_ColumnPropNameInTable="codigo_empresaColumn" msprop:Generator_UserColumnName="codigo_empresa" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

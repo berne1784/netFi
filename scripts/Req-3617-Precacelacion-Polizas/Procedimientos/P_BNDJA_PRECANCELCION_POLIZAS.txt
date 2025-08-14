@@ -1,0 +1,87 @@
+PROCEDURE P_BNDJA_PRECANCELCION_POLIZAS ( Pv_Tipo_Busqueda       in varchar2,
+                                            Pn_Codigo_Empresa      in number,
+                                            Pn_codigo_sucursal     in number,
+                                            Pd_fecha_ini           in date,
+                                            Pd_fecha_fin           in date,
+                                            Pv_error               out varchar2,
+                                            C_BNDJA_PRECANCELACION out ref_cursor )
+  IS
+  BEGIN
+     
+      If (Pv_Tipo_Busqueda = 'F') Then 
+            OPEN C_BNDJA_PRECANCELACION FOR
+            select   
+                     bdpf.secuencia_bandeja as num_precancelacion, 
+                     bdpf.codigo_sucursal   as suc_elabora,
+                   
+                   ( select descripcion from sifv_sucursales 
+                     where codigo_sucursal = bdpf.codigo_sucursal
+                   ) as nombsuc_elabora,
+                   
+                     cd.codigo_plazo as cod_certificado,
+                     cd.codigo_socio, 
+                     f_nombre_socio(cd.codigo_socio) as nombres_socio,
+                     
+                     cd.capital                as monto,
+                     cd.tasa_interes           as tasa,
+                     cd.diasplazo              as dias_plazo,
+                     bdpf.fecha_bandeja        as fecha_solicitud, 
+                     bdpf.fecha_precancelacion as fecha_precancelacion, 
+                     bdpf.razon_precancela     as motivo_precancela,
+                     bdpf.codigo_usuario       as usuario_solicitud, 
+                   
+                   ( select usu_apellidos || ' ' || usu_nombres 
+                     from sifv_usuarios_sistema 
+                     where codigo_usuario = bdpf.codigo_usuario
+                   ) as nomb_usuario_solicitud,
+                   
+                     bdpf.estado_bandeja,
+                     bdpf.clase_poliza,
+                     bdpf.observaciones as observacion
+
+            from capta_certificados_deposito cd
+                 inner join capta_certdep_bandeja bdpf on bdpf.codigo_plazo = cd.codigo_plazo
+                       and bdpf.estado_bandeja = 'P' and bdpf.procesado='N'
+            where trunc(bdpf.fecha_bandeja) between trunc(pd_fecha_ini) and trunc(pd_fecha_fin)
+            order by bdpf.fecha_bandeja, bdpf.codigo_sucursal;
+      Else
+            OPEN C_BNDJA_PRECANCELACION FOR
+            select   
+                     bdpf.secuencia_bandeja as num_precancelacion, 
+                     bdpf.codigo_sucursal   as suc_elabora,
+                   
+                   ( select descripcion from sifv_sucursales 
+                     where codigo_sucursal = bdpf.codigo_sucursal
+                   ) as nombsuc_elabora,
+                   
+                     cd.codigo_plazo as cod_certificado,
+                     cd.codigo_socio, 
+                     f_nombre_socio(cd.codigo_socio) as nombres_socio,
+                     
+                     cd.capital                as monto,
+                     cd.tasa_interes           as tasa,
+                     cd.diasplazo              as dias_plazo,
+                     bdpf.fecha_bandeja        as fecha_solicitud, 
+                     bdpf.fecha_precancelacion as fecha_precancelacion, 
+                     bdpf.razon_precancela     as motivo_precancela,
+                     bdpf.codigo_usuario       as usuario_solicitud, 
+                   
+                   ( select usu_apellidos || ' ' || usu_nombres 
+                     from sifv_usuarios_sistema 
+                     where codigo_usuario = bdpf.codigo_usuario
+                   ) as nomb_usuario_solicitud,
+                   
+                     bdpf.estado_bandeja,
+                     bdpf.clase_poliza,
+                     bdpf.observaciones as observacion
+
+            from capta_certificados_deposito cd
+                 inner join capta_certdep_bandeja bdpf on bdpf.codigo_plazo = cd.codigo_plazo
+                       and bdpf.estado_bandeja = 'P' and bdpf.procesado='N'
+            order by bdpf.fecha_bandeja, bdpf.codigo_sucursal;
+                        
+      End IF;
+        
+  EXCEPTION WHEN OTHERS THEN 
+    pv_error:='Error: ' || sqlerrm ;
+  END P_BNDJA_PRECANCELCION_POLIZAS;

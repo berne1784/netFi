@@ -1,0 +1,21 @@
+Procedure P_HIST_AMONESTACIONES_EMPLEADO (Pn_Codigo_Empresa     in number,
+                                                Pn_Codigo_usuario     in number,
+                                                Pn_Codigo_Empleado    in number,
+                                                c_hist_amonestaciones out ref_cursor,
+                                                pv_error              out varchar)
+      is
+      begin
+        OPEN c_hist_amonestaciones FOR
+          select fecha_amonestacion, tipo_amonestacion, 
+                 decode(tipo_amonestacion,1,'Verbal',2,'Escrita',3,'Pecuniaria') Desc_amonestacion, 
+                 motivo,
+                 nvl(porcentaje_amonestacion,0) porcentaje_amonestacion
+          from nom_empl_amonestaciones
+          where codigo_empleado=Pn_Codigo_Empleado 
+          and codigo_empresa=Pn_Codigo_Empresa
+          --order by secuencia desc;
+          order by fecha_amonestacion desc;
+        
+      Exception when others then
+        PV_ERROR:= 'PROCEDIMIENTO: P_HIST_AMONESTACIONES_EMPLEADO<br>' || sqlerrm;
+      end P_HIST_AMONESTACIONES_EMPLEADO;

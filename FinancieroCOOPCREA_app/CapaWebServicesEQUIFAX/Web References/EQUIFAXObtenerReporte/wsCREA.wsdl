@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="ObtenerReporte">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="tipoDocumentoTitular" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="numeroDocumentoTitular" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoConsulta" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ingresos" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="gastoHogar" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="gastoFinacieroInterno" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoVivienda" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCredito" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="monto" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="plazo" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoDocumentoConyuge" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="numeroDocumentoConyuge" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tasa" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerReporteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtenerReporteResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="idConsulta" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="mensajeError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CabeceraCR" type="tns:CabeceraCR" />
+      <s:complexType name="CabeceraCR">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Usuario" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Clave" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ObtenerReporteSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerReporte" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerReporteSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerReporteResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerReporteCabeceraCR">
+    <wsdl:part name="CabeceraCR" element="tns:CabeceraCR" />
+  </wsdl:message>
+  <wsdl:portType name="wsCREASoap">
+    <wsdl:operation name="ObtenerReporte">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Método Web que obtiene el reporte MR CREA</wsdl:documentation>
+      <wsdl:input message="tns:ObtenerReporteSoapIn" />
+      <wsdl:output message="tns:ObtenerReporteSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsCREASoap" type="tns:wsCREASoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ObtenerReporte">
+      <soap:operation soapAction="http://tempuri.org/ObtenerReporte" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ObtenerReporteCabeceraCR" part="CabeceraCR" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+        <soap:header message="tns:ObtenerReporteCabeceraCR" part="CabeceraCR" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsCREASoap12" type="tns:wsCREASoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ObtenerReporte">
+      <soap12:operation soapAction="http://tempuri.org/ObtenerReporte" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ObtenerReporteCabeceraCR" part="CabeceraCR" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ObtenerReporteCabeceraCR" part="CabeceraCR" use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsCREA">
+    <wsdl:port name="wsCREASoap" binding="tns:wsCREASoap">
+      <soap:address location="https://www.equifax.com.ec/crea/wsCREA.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsCREASoap12" binding="tns:wsCREASoap12">
+      <soap12:address location="https://www.equifax.com.ec/crea/wsCREA.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

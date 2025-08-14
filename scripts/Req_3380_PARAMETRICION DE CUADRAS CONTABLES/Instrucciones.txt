@@ -1,0 +1,8 @@
+1 Ejecutar el script
+2 Ejecutar el paquete.
+
+REPORTES
+1 Agregar los reportes al grupo 100 con las ordenes 406 y 407
+2 Nombres 
+Reporte 406: REPORTE CONTABLE CARGA MASIVA
+Reporte 407: REPORTE  CONTABILIZACION MASIVA (ORIGINAL)

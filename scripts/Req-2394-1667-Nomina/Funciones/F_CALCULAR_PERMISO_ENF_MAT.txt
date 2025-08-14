@@ -1,0 +1,84 @@
+--==NUEVA FUNCION
+FUNCTION F_CALCULAR_PERMISO_ENF_MAT (Pn_codigo_empleado in number) RETURN NUMBER
+  IS
+    Ln_total_dias NUMBER := 0;
+    Ln_total_pago_enfermedad NUMBER(16,2) := 0;
+    Ln_total_pago_Maternidad NUMBER(16,2) := 0;
+    Ln_porcentaje NUMBER(16,2):=0;
+    Ln_dias_Acumulados number:=0;
+    Ln_dias_FechaRol_Enf number:=0;
+    Ln_dias_FechaRol_Mat number:=0;
+    Ld_FechaIniRol date:=null;
+    Ld_FechafinRol date:=null;
+    Ln_Promedio_dia number(16,2):=0;
+  BEGIN
+
+    select (select trunc(add_months(trunc(fecha_ultimo_rol),1),'MM') 
+            from Nom_Tipos_De_Rol where tipo_rol=1),
+           (select trunc(add_months(trunc(fecha_ultimo_rol),1)) 
+            from Nom_Tipos_De_Rol where tipo_rol=1)            
+    into Ld_FechaIniRol,Ld_FechafinRol 
+    from dual;
+    
+    --ENFERMEDAD    
+    -- Dias de permiso dentro del periodo del rol
+    select nvl(sum(trunc(fecha_final)-trunc(fecha_inicial)+1),0)
+    into Ln_dias_FechaRol_Enf
+    from nom_solicitud_permisos
+    where codigo_empleado=Pn_codigo_empleado
+    and codigo_permiso=1
+    and trunc(fecha_inicial) between Ld_FechaIniRol and Ld_FechafinRol;
+
+    if Ln_dias_FechaRol_Enf>0 then
+        --Dias de permiso acumulados ultimos 90 dias
+        select nvl(sum(dias),0) 
+        into Ln_dias_Acumulados
+        from (
+              select nvl(trunc(fecha_final)-trunc(fecha_inicial)+1,0) dias
+              from nom_solicitud_permisos
+              where codigo_empleado=Pn_codigo_empleado
+              and codigo_permiso=1
+              and trunc(fecha_inicial) between Ld_FechaIniRol-90 and Ld_FechaIniRol
+        );
+
+        select round(sum(valor/3)/30,2) into Ln_Promedio_dia from (
+        select valor
+        from nom_rol_calculado
+        where codigo_empleado=Pn_codigo_empleado
+        and rub_codigo=29
+        order by fecha_rol desc
+        )
+        where rownum<=3;
+      
+        -- Calcular el porcentaje y valor de pago por los d as de permiso
+        IF Ln_total_dias <= 3 THEN
+            Ln_porcentaje := 0.5;
+        ELSIF Ln_total_dias <= 70 THEN
+            Ln_porcentaje := 0.75;
+        ELSE
+            Ln_porcentaje := 0.66;
+        END IF;
+
+        Ln_total_pago_Enfermedad := Ln_Promedio_dia * (Ln_dias_FechaRol_Enf * Ln_porcentaje);
+    else  
+      Ln_dias_FechaRol_Enf:=0;
+    end if;    
+    
+    --MATERNIDAD
+    -- Dias de permiso dentro del periodo del rol
+    select nvl(sum(trunc(fecha_final)-trunc(fecha_inicial)+1),0)
+    into Ln_dias_FechaRol_Mat
+    from nom_solicitud_permisos
+    where codigo_empleado=Pn_codigo_empleado
+    and codigo_permiso=5
+    and trunc(fecha_inicial) between Ld_FechaIniRol and Ld_FechaFinRol;
+    
+    if Ln_dias_FechaRol_Mat>0 then
+      Ln_total_pago_Maternidad := Ln_Promedio_dia * (Ln_dias_FechaRol_Mat * 0.75);
+    else     
+      Ln_total_pago_Maternidad :=0;
+    end if;
+      
+    RETURN Ln_total_pago_Maternidad+Ln_dias_FechaRol_Enf;
+  END F_CALCULAR_PERMISO_ENF_MAT;
+  

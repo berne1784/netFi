@@ -1,0 +1,86 @@
+FUNCTION F_SUELDO_EMPLEADO (Pn_codigo_empleado in number) return number 
+  is
+    Ln_Sueldo   number(16,2):=0;
+    Ld_fechaIng date:=null;
+    Ln_TotaldiasTrab number:=0;
+    Ln_ValorSueldo number(16,2):=0;
+    Ln_ValorDiarioSueldo number(16,2):=0;
+    Ld_fechaSalida date:=null;
+    Ld_PrimerDiaRolCalcula date:=null;
+    Ln_Bonificaciones number(16,2):=0;
+    Result number;
+  begin
+    Ln_Sueldo:=0;
+    Ln_Bonificaciones:=0;
+    
+    begin
+      select sueldo,fecha_ingreso,fecha_salida
+      into Ln_Sueldo,Ld_fechaIng,Ld_fechaSalida
+      from Nom_Empleados
+      where codigo_empleado=Pn_codigo_empleado
+      and codigo_empresa=1;
+    exception when no_data_found then
+      Ln_Sueldo:=0;
+      Ld_fechaIng:=null;  
+      Ld_fechaSalida:=null;
+    end;
+    
+    --bonificacion: estudios, responsabilidad, antiguedad
+    --bonificacion: estudios, responsabilidad, antiguedad
+    select nvl(sum(valor),0) into Ln_Bonificaciones from nom_rol_calculado
+    where fecha_rol=(select add_months(trunc(fecha_ultimo_rol),1) from Nom_Tipos_De_Rol where tipo_rol=1 )
+    and codigo_empleado=pn_codigo_empleado
+    and rub_codigo in (11,12,18)
+    and tipo_rol=1--pordefecto para q saque los valores
+    and tipo_empleado=1
+    and codigo_empresa=1;
+
+
+    Ln_Sueldo:=Ln_Sueldo+Ln_Bonificaciones;
+
+    --LOS DIAS DE CALCULOS SIEMPRE ES POR 30 DIAS
+
+    select (select trunc(add_months(trunc(fecha_ultimo_rol),1),'MM') from Nom_Tipos_De_Rol where tipo_rol=1)
+    into Ld_PrimerDiaRolCalcula 
+    from dual;
+
+    if Ld_fechaSalida is not null then
+      --solo cuando tienen fecha de salida
+      if Ld_fechaIng > Ld_PrimerDiaRolCalcula then
+        -- para los empleados que trabajan menos del mes y empiezan despues del primero y salen antes de terminar el mes
+        select Ld_fechaSalida-Ld_fechaIng
+        into Ln_TotaldiasTrab
+        from dual;
+      else
+        --empleados q trabajan desde el primero de cada mes o completo
+        select Ld_fechaSalida-Ld_PrimerDiaRolCalcula
+        into Ln_TotaldiasTrab
+        from dual;
+      end if;
+                        
+      --para q considere todos los dias laborados
+      Ln_TotaldiasTrab:=Ln_TotaldiasTrab+1;
+    else
+      select Ld_fechaIng-Ld_PrimerDiaRolCalcula
+      into Ln_TotaldiasTrab
+      from dual;
+      --para q considere todos los dias laborados
+      Ln_TotaldiasTrab:=30-Ln_TotaldiasTrab;
+    end if;
+       
+    if Ln_TotaldiasTrab < 30 then
+      Ln_ValorDiarioSueldo:=0;
+      Ln_ValorDiarioSueldo:=round(ln_sueldo/30,2);
+      --Ln_TotaldiasTrab:=to_char(TRUNC(LAST_DAY(SYSDATE)),'dd')-to_char(to_date(Ld_fechaIng,'dd/mm/yyyy'),'dd');
+      --Ln_TotaldiasTrab:=to_char(TRUNC(LAST_DAY(SYSDATE)),'dd')-to_char(to_date(Ld_PrimerDiaRolCalcula,'dd/mm/yyyy'),'dd');
+      Ln_ValorSueldo:=round(Ln_TotaldiasTrab*Ln_ValorDiarioSueldo,2);
+    else  
+      Ln_ValorSueldo:=Ln_Sueldo;    
+    end if;
+
+    Result:=Ln_ValorSueldo;
+    return (Result);
+
+  EXCEPTION WHEN OTHERS THEN
+       RETURN NULL;
+  end F_SUELDO_EMPLEADO;

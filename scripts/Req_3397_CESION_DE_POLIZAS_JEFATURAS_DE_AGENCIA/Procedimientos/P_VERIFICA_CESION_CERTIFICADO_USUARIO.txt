@@ -1,0 +1,64 @@
+PROCEDURE P_VERIFICA_CESION_CERTIFICADO_USUARIO(pn_codigo_usuario  in number, 
+                                                  pn_codigo_socio    in number,
+                                                  pn_codigo_empresa  in number,
+                                                  pn_codigo_sucursal in number, 
+                                                  pv_error           out varchar2,
+                                                  pv_mensaje         out varchar2)
+  IS 
+   lv_identificacion_usuario_rol varchar2(20);
+   ln_validacion_rol_socio  number:=0;
+   ln_validacion_rol_socio_familiar number:=0;
+   lv_mensaje varchar2(500);
+  BEGIN 
+      
+      begin 
+        select sus.usu_cedula into lv_identificacion_usuario_rol  
+        from sifv_usuarios_sistema sus  
+        inner join SIFV_USUARIOS_ROLES sur on 
+        sur.codigo_usuario = sus.codigo_usuario
+        and sur.codigo_empresa = pn_codigo_empresa
+        and sur.codigo_sucursal = pn_codigo_sucursal
+        and sur.codigo_rol in (SELECT CRS.CODIGO_ROL 
+                               FROM capta_rol_cesion CRS)
+        where sus.codigo_usuario = pn_codigo_usuario;
+      exception when no_data_found then 
+        lv_identificacion_usuario_rol:= '';
+      end;
+      
+      if length(lv_identificacion_usuario_rol) > 0 then
+        begin
+          select count(*) into  ln_validacion_rol_socio
+          FROM VIMACOOP.pers_personas pe
+          left  join VIMACOOP.pers_personas_naturales psn on psn.codigo_persona=pe.codigo_persona
+          left  join VIMACOOP.pers_personas_no_naturales opn on opn.codigo_persona=pe.codigo_persona 
+          where pe.codigo_persona = pn_codigo_socio
+          and pe.numero_identificacion = lv_identificacion_usuario_rol;
+        exception when no_data_found then 
+          ln_validacion_rol_socio:=0;
+        end;
+        
+        if ln_validacion_rol_socio > 0 then 
+          pv_mensaje:='No puede guardar la cesion ya que esta realizando la cesion a usted mismo pero pertenece al rol de jefatura de agencias';
+          return;
+        end if;
+        
+        begin
+          SELECT COUNT(*) into ln_validacion_rol_socio_familiar
+          from  CRED_FAMILIA_EMPLEADOS CFE 
+          WHERE CFE.CEDULA_EMPLEADO = lv_identificacion_usuario_rol
+          and CFE.CED_FAMILIAR_EMPL =  ( select pe.numero_identificacion 
+                                         FROM VIMACOOP.pers_personas pe
+                                         where pe.codigo_persona = pn_codigo_socio);
+        exception when no_data_found then 
+          ln_validacion_rol_socio_familiar:=0;
+        end;
+        
+        if ln_validacion_rol_socio_familiar > 0 then 
+          pv_mensaje:='No puede guardar la cesion ya que esta realizando la cesion a uno de sus familiares pero usted pertenece al rol de jefatura de agencias';
+          return;
+        end if;
+      end if;
+      
+  EXCEPTION WHEN OTHERS THEN 
+    pv_error:='Error al verificar sesion usuario: '||sqlerrm;
+  END P_VERIFICA_CESION_CERTIFICADO_USUARIO;

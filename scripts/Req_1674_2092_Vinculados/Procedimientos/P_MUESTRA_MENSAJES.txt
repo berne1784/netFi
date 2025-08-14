@@ -1,0 +1,367 @@
+create or replace procedure P_MUESTRA_MENSAJES(Pn_Codigo_empresa  in number,
+                                               PN_CODIGO_SOCIO    IN NUMBER, --mandar con cero para que busque por cedula
+                                               pv_cedula          IN VARCHAR,
+                                               Pv_mensajeria      IN OUT VARCHAR2,
+                                               Pv_continua        OUT VARCHAR2,
+                                               PV_ERROR           OUT VARCHAR2) is
+  ln_existencia_actual       NUMBER:=0;
+  ln_cantidad_actual         NUMBER:=0;
+  LN_HABILITADO              NUMBER:=0;
+  LV_ERROR                   VARCHAR2(200):=NULL;
+  lv_Mensajeria              varchar2(2000):=NULL;
+  lv_Mensajeria1             varchar2(2000):=null;
+  ln_existe                  NUMBER:=0;
+  ln_existe_direccion        NUMBER:=0;
+  ln_TarjetaSuspendida       varchar2(500):=null;
+  lv_mensaje                 varchar2(500):=null;
+  ln_existe_mayor_edad       NUMBER:=0;
+  ln_cod_menor              number:=0;
+BEGIN
+      --size 2.- h5
+      --size 3.- h4
+      --size 4.- h3
+
+      pv_mensajeria:=NVL(pv_mensajeria,'');
+      Pv_continua:='S';
+
+      -- Rvisa lista de la UAFE
+      P_CONSULTA_UAFE(Pn_Codigo_Socio,pv_cedula,null,null,LN_HABILITADO,LV_ERROR);
+      IF LN_HABILITADO = 0 THEN
+        Pv_mensajeria:=('<h3 class="color-desire"> !!!!! ' || lv_error || ' </h3>' || '<br><br>');
+        Pv_continua:='N';
+      END IF;
+
+     --rojo desire
+
+      --verifica si el socio esta sentenciado
+      P_VER_SOCIOS_SENTENCIADOS( Pn_Codigo_Socio,
+                                 pv_cedula,
+                                 NULL,--APELLIDO
+                                 NULL,--NOMBRES
+                                 Lv_mensajeria,
+                                 PV_ERROR);
+
+     if pv_error is null then
+        if lv_Mensajeria is not null then
+           pv_mensajeria:=pv_mensajeria || '<h5 class="color-desire"> ' || lv_mensajeria || '</h5> <br><br>';
+           Pv_continua:='N';
+        else
+           lv_mensajeria:='';
+        end if;
+     end if;
+
+      --verifica si el socio esta caucionado
+     P_VER_SOCIOS_CAUCION(PN_CODIGO_SOCIO,
+                          pv_cedula,
+                          Lv_mensajeria,
+                          PV_ERROR);
+
+     if pv_error is null then
+        if lv_Mensajeria is not null then
+           pv_mensajeria:=pv_mensajeria || '<h5 class="color-desire"> ' || lv_mensajeria || '</h5> <br><br>';
+           Pv_continua:='N';
+        else
+           lv_mensajeria:='';
+        end if;
+     end if;
+     
+     --mensaje de ahorros programados.
+     
+      P_MENSAJE_AHORRO_PROGRAMADO(PN_CODIGO_SOCIO,
+                                  Lv_mensajeria,
+                                  PV_ERROR);
+
+     if pv_error is null then
+        if lv_Mensajeria is not null then
+           pv_mensajeria:=pv_mensajeria || '<h5 class="color-royal-blue"> ' || lv_mensajeria || '</h5> <br><br>';
+        else
+           lv_mensajeria:='';
+        end if;
+     end if;
+     --
+     
+      --Mensajes de cumplea?os
+      /*SELECT COUNT(*)
+      into ln_existe
+      FROM SOCIOS
+      WHERE CODIGO_SOCIO=PN_CODIGO_SOCIO
+      AND TO_CHAR(MCLI_FECNACI,'DD/MM')=TO_CHAR(SYSDATE,'DD/MM');*/
+      SELECT COUNT(*)
+      INTO ln_existe
+      FROM VIMACOOP.pers_personas_naturales P
+      WHERE codigo_persona = PN_CODIGO_SOCIO
+      AND TO_CHAR(P.FECHA_NACIMIENTO,'DD/MM')=TO_CHAR(SYSDATE,'DD/MM'); 
+
+      if ln_existe>0 then
+           pv_mensajeria:=pv_mensajeria || '<br> <h4 class="color-orange-hibiscus"> ' || '####@@@@  FELICITAR AL SOCIO QUE ES HOY SU CUMPLEA?OS @@@@### </h4> <br><br>';
+      end if;
+     
+     --Script agregado el 29062022 
+     ---- Creado por: Ing. Diana Sinchi
+		-- Fecha creacion: 22-JUNIO-2022
+		-- Descripcion: Agrega mensaje cuando el socio tiene pendiente un cambio de direccion desde el SICMOVIL
+		-- Proceso: Agregar las siguientes lineas dentro de procedimiento P_MUESTRA_MENSAJES 
+     SELECT COUNT(*)    
+      into ln_existe_direccion
+      FROM SOCIOS_ACTUALIZACION_COBRANZAS sac 
+      WHERE sac.CODIGO_SOCIO=PN_CODIGO_SOCIO
+      AND sac.CAMBIOS=0;
+
+      if ln_existe_direccion>0 then
+           pv_mensajeria:=pv_mensajeria || '<br> <h4 class="color-royal-red"> ' || '####@@@@ SOCIO TIENE UNA ACTUALIZACION DE DIRECCION POR EL SIC DE COBRANZAS @@@@### </h4> <br><br>';
+      end if;
+      --orange-hibiscus
+  -- verifica si el socio esta politicamente expuesto
+     P_VER_PERS_EXPUESTAS_POLI(PN_CODIGO_SOCIO,
+                              PV_CEDULA,
+                              NULL,--APELLIDO
+                              NULL,--NOMBRES
+                              Lv_mensajeria,
+                              PV_ERROR);
+     if pv_error is null then
+        if lv_Mensajeria is not null then
+          pv_mensajeria:=pv_mensajeria || '<h5 class="color-reptile-green"> ' || lv_mensajeria || '</h5> <br><br>';
+        Pv_continua:='S';
+      else
+           lv_mensajeria:='';
+        end if;
+     end if;
+     --reptile-green
+
+  -- verifica si el socio es familiar de algun empleado de la cooperativa
+     P_VERIFICA_FAMILIAR_EMPL(PN_CODIGO_SOCIO,
+                              PV_CEDULA,
+                              Lv_mensajeria,
+                              PV_ERROR);
+     if pv_error is null then
+        if lv_Mensajeria is not null then
+           pv_mensajeria:=pv_mensajeria || '<h5 class="color-gloomy-purple"> ' || lv_mensajeria || '</h5>' || '<br><br>';
+        else
+           lv_mensajeria:='';
+        end if;
+        --gloomy-purple
+     end if;
+  --
+  -- verifica si el conyuge tiene vinculacion
+     p_verifica_vincula_conyuge(Pn_codigo_socio, 
+                                'S',
+                                lv_Mensajeria,
+                                Pv_error);
+     if pv_error is null then
+        if lv_Mensajeria is not null then
+           pv_mensajeria:=pv_mensajeria || '<h5 class="color-gloomy-purple"> ' || lv_mensajeria || '</h5>' || '<br><br>';
+        else
+           lv_mensajeria:='';
+        end if;
+     end if;
+
+  --  
+   --Mensajes de creditos pre aprobados
+   /* COMENTADO EL 21/07/2021 por unificaci?n con credito express
+    p_informa_cred_pre_aprobado(pn_codigo_socio,
+                                lv_Mensajeria1,
+                                PV_ERROR);
+      if pv_error is null then
+        if lv_Mensajeria1 is not null then
+           pv_mensajeria:=pv_mensajeria || '<h3 class="color-royal-blue">  !!!!! ' || lv_mensajeria1 || ' !!!!! </h3>' || '<br><br>';
+        else
+           lv_mensajeria1:='';
+        end if;
+     end if;
+     --azul royal-blue
+   --Mensajes de creditos de socios AAA
+    P_INFORMA_CRED_AAA (pn_codigo_socio,
+                                lv_Mensajeria1,
+                                PV_ERROR);
+      if pv_error is null then
+        if lv_Mensajeria1 is not null then
+           pv_mensajeria:=pv_mensajeria || '<h3 class="color-royal-blue">  !!!!! ' || lv_mensajeria1 || ' !!!!! </h3>' || '<br><br>';
+        else
+           lv_mensajeria1:='';
+        end if;
+     end if;
+   */
+   
+      
+     P_MENSAJES_SOCIOS_CREDITOS(Pn_Codigo_Empresa,
+                                pn_codigo_socio,
+                                Lv_mensajeria);
+
+
+    if Lv_mensajeria is not null then
+      Pv_Mensajeria:= pv_mensajeria || '<h4 class="color-fusion-red"> !!! ' || Lv_mensajeria || ' !!! </h4>' || '<br><br>';
+    else
+      -- creado el 21/07/2021 MENSAJES DE CREDITOS EXPRESS PREAPROBADO
+      
+      /*select count(nat.codigo_socio) into  ln_cod_menor
+      from socios_solisoc_pers_natural nat
+      where codigo_Socio =pn_codigo_socio
+      and sing_tipo_edad_socio =2;*/
+      SELECT count(p.codigo_persona) 
+      INTO ln_cod_menor
+      FROM VIMACOOP.Pers_Personas p
+           left join VIMACOOP.pers_personas_naturales pn on pn.codigo_persona = p.codigo_persona
+      WHERE p.codigo_persona = pn_codigo_socio
+      AND  f_edad_socio(pn.fecha_nacimiento,trunc(sysdate)) < 18;
+      
+
+      if ln_cod_menor =0 then
+        if nvl(f_credito_express(pn_codigo_socio,'FINANCIERO'),'N')<>'N' then 
+           pv_mensajeria:=pv_mensajeria || '<h3 class="color-royal-blue">  !!!!! ' || f_credito_express(pn_codigo_socio,'FINANCIERO') || ' !!!!! </h3>' || '<br><br>';
+        end if;
+       end if;
+      end if;
+    
+
+
+   P_MENSAJERIA_DATOS_INCOMPLETOS (Pn_Codigo_Socio,
+                                   LV_ERROR);
+  
+  --valida la mensajeria de los socios
+    P_MENSAJES_SOCIOS(Pn_Codigo_Empresa,
+                      Pn_Codigo_Socio,
+                      Lv_mensajeria);
+    if Lv_mensajeria is not null then
+      Pv_Mensajeria:=pv_mensajeria ||  '<h4 class="color-blue-horizon">' ||  lv_Mensajeria || ' </h4> <br>';
+    else
+      lv_mensajeria:='';
+    end if;
+
+    
+    --Credito Solucion
+     p_mensajes_socios_cred_sol(Pn_Codigo_Empresa,
+                                pn_codigo_socio,
+                                Lv_mensajeria);
+    if Lv_mensajeria is not null then
+      Pv_Mensajeria:= pv_mensajeria || '<h4 class="color-blue-horizon"> !!! ' || Lv_mensajeria || ' !!! </h4>' || '<br><br>';
+    end if; 
+
+    --Mensajes de cuentas x cobrar agregado el 9/11/2020 x M.V.
+    p_mensajes_cuentas_cobrar (Pn_Codigo_Empresa,
+                               PN_CODIGO_SOCIO,
+                               lv_Mensajeria);
+                               
+    if Lv_mensajeria is not null then
+      Pv_Mensajeria:= pv_mensajeria || '<h4 class="color-blue-horizon"> !!! ' || Lv_mensajeria || ' !!! </h4>' || '<br><br>';
+    end if; 
+    
+     --creado el 21/12/2021 por Mv. para mensajes de licitudes.    
+    P_MENSAJES_LICITUDES(1,Pn_Codigo_Socio,null,Lv_mensajeria1,Pv_error);
+    if pv_error is null then
+       if lv_Mensajeria1 is not null then
+          pv_mensajeria:=pv_mensajeria || '<h3 class="color-royal-blue">  !!!!! ' || lv_mensajeria1 || ' !!!!! </h3>' || '<br><br>';
+       else
+          lv_mensajeria1:='';
+       end if;
+    end if;   
+    --inf 21/12/2021   
+
+    --creado 16 de agosto del 2022 para la renovacion de tarjetas pendientes de pago
+
+    begin
+      /*SELECT COUNT(*) into ln_TarjetaSuspendida 
+      FROM tjdebit_renovacion_tarjeta
+      WHERE IDENTIFICACION=(select trim(mcli_numero_id) from socios
+                            where codigo_socio = PN_CODIGO_SOCIO)
+      AND TIPO_GESTION='C'
+      AND ESTADO_COBRO='P'
+      AND UPPER(MENSAJE_SMS_CORREO) LIKE '%TEMPORAL%';*/
+      SELECT count(*) 
+      INTO  ln_tarjetasuspendida 
+      FROM  tjdebit_renovacion_tarjeta
+      WHERE identificacion = ( select trim(p.numero_identificacion) 
+                               from VIMACOOP.pers_personas p
+                                    left join VIMACOOP.pers_personas_naturales pn on pn.codigo_persona=p.codigo_persona
+                                    left  join VIMACOOP.pers_personas_no_naturales pnn on pnn.codigo_persona=p.codigo_persona
+                               where p.codigo_persona = pn_codigo_socio )
+      AND tipo_gestion     = 'C'
+      AND estado_cobro     ='P'
+      AND upper(mensaje_sms_correo) like '%TEMPORAL%';      
+      
+    exception when others then
+      ln_TarjetaSuspendida:=0;
+    end;
+    
+    if ln_TarjetaSuspendida>0 then
+      pv_mensajeria:=pv_mensajeria || '<h3 class="color-royal-blue">  !!!!! Su tarjeta de débito se encuentra suspendida TEMPORAL por la Renovación del servicio anual de $ 1.57 !!!!! </h3>' || '<br><br>';
+    end if;  
+    
+    --==Se comenta por solicitud de la cooperativa.
+    /*P_MENSAJERIA_AHORRO_ENCAJE(pn_codigo_socio,--           in number,
+                               Pn_Codigo_Empresa,--         in number,
+                               lv_mensaje,--                out varchar2,
+                               pv_error --                  out varchar2
+                               );
+                                   
+    if length(lv_mensaje)>0 then 
+      pv_mensajeria:=pv_mensajeria || '<h3 class="color-desire">'|| lv_mensaje ||' </h3>' || '<br><br>';
+    end if;*/   
+    
+    
+    SELECT count(*) into ln_existe_mayor_edad FROM CAPTA_MENSAJES_MAYOR_EDAD
+    WHERE CODIGO_SOCIO = pn_codigo_socio
+    AND HABILITADO not in(0,1);---camb 06022024
+    
+    if ln_existe_mayor_edad >0 then
+       pv_mensajeria:=pv_mensajeria || '<h3 class="color-royal-blue">  !!!!! Socio debe realizar el proceso de actualizacion de informacion para seguir transaccionando-MAYOR DE EDAD !!!!! </h3>' || '<br><br>';
+       Pv_continua:='N';
+    else
+        lv_mensajeria:='';
+    end if;
+    
+   begin
+    /*select 'Cuenta de menor de edad representado por'||' ' || SING_APELLIDO_PATERNO_REPRES ||' ' ||SING_APELLIDO_MATERNO_REPRES ||' ' ||SING_NOMBRES_REPRESENTANTE 
+       INTO lv_mensajeria
+    from 
+      socios_solisoc_pers_natural nat,
+      socios s
+    where  nat.codigo_socio = s.codigo_socio
+      and f_edad_anios(S.MCLI_FECNACI,trunc(sysdate)) < 18
+      and nat.sing_tipo_edad_socio = 2
+      and s.codigo_socio not in (select me.codigo_socio from capta_mensajes_mayor_edad me )
+      and nat.codigo_socio = pn_codigo_socio;
+      ln_existe_mayor_edad :=1;*/
+      SELECT  'Cuenta de menor de edad representado por '||
+              ( select pnr.apellido_paterno||' '||pnr.apellido_materno
+                from VIMACOOP.pers_personas_naturales pnr
+                    inner join VIMACOOP.Pers_Representantes pr on pr.codigo_persona_repres = pnr.codigo_persona
+                    left  join VIMACOOP.pers_personas pe on pe.codigo_persona = pnr.codigo_persona
+                where pr.codigo_persona = pn.codigo_persona
+                and pr.codigo_tipo_representante = 1 and pr.estado = 1 and rownum = 1)
+                ||' ' ||
+              ( select pnr.nombres
+                from VIMACOOP.pers_personas_naturales pnr
+                    inner join VIMACOOP.Pers_Representantes pr on pr.codigo_persona_repres = pnr.codigo_persona
+                    left  join VIMACOOP.pers_personas pe on pe.codigo_persona = pnr.codigo_persona
+                where pr.codigo_persona = pn.codigo_persona
+                and pr.codigo_tipo_representante = 1 and pr.estado = 1 and rownum=1)
+     INTO lv_mensajeria                
+     FROM vimacoop.pers_personas p
+          left join VIMACOOP.pers_personas_naturales pn on pn.codigo_persona = p.codigo_persona
+          left  join vimacoop.pers_personas_no_naturales pnn on pnn.codigo_persona = p.codigo_persona 
+     WHERE f_edad_anios(pn.fecha_nacimiento,trunc(sysdate)) < 18
+     AND p.codigo_persona not in (select me.codigo_socio from capta_mensajes_mayor_edad me )
+     AND pn.codigo_persona = pn_codigo_socio;
+      
+   exception when others then
+     ln_existe_mayor_edad :=0;
+   end;
+      
+    if ln_existe_mayor_edad >0 then
+        pv_mensajeria:=pv_mensajeria || '<h3 class="color-royal-blue">  !!!!! ' || lv_mensajeria || ' !!!!! </h3>' || '<br><br>';
+    else
+        lv_mensajeria:='';
+    end if;
+    
+    P_VER_LISTAS_CONTROL(Pn_Codigo_Socio,pv_cedula,null,null,'FINANCIERO',Lv_mensajeria1,Pv_error);
+    if pv_error is null then
+       if lv_Mensajeria1 is not null then
+          pv_mensajeria:=pv_mensajeria || '<h3 class="color-royal-blue">  !!!!! ' || lv_mensajeria1 || ' !!!!! </h3>' || '<br><br>';
+          Pv_continua:='N';
+       else
+          lv_mensajeria1:='';
+       end if;
+    end if;  
+    
+
+END P_MUESTRA_MENSAJES;

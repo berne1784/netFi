@@ -1,0 +1,315 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="principal.master.cs" Inherits="MasterPage" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
+<html xml:lang="en">
+<head runat="server">
+    <title></title>
+
+    <%--<link type="text/css" href="Styles/misEstilos.css" rel="stylesheet" />--%>
+    <%--<link type="text/css" href="Styles/Styles.css" rel="stylesheet" />--%>
+    <%--<script defer src="https://use.fontawesome.com/releases/v5.0.4/js/all.js"></script>--%>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+
+    <link href="Styles/general.css" rel="stylesheet" />
+    <link href="Styles/superb.css" rel="stylesheet" />
+    <link href="Styles/font.css" rel="stylesheet" />
+    <link href="Styles/colors.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+
+    <script type="text/javascript">
+
+        //Acordeon
+        function acordeon() {
+            $(".acordeon-header").click(function () {
+                $('.acordeon-content').slideUp(300);
+
+                var contenido = $(this).next('.acordeon-content');
+
+                var abierto = $(this).addClass('acordeonactivo');
+
+                if (contenido.is(':visible')) {
+                    contenido.slideUp(300);
+                    var abierto = $(this).removeClass('acordeonactivo');
+                } else {
+                    contenido.slideDown(300);
+                    var abierto = $(this).addClass('acordeonactivo');
+                }
+                var IdAcordeon = abierto.attr('id');
+                document.cookie = 'IdAcordeon=' + IdAcordeon;
+            });
+        }
+
+        function pageLoad() {
+
+            $(".tablaFija").on("scroll", function () {
+                var translate = "translate(0," + this.scrollTop + "px)";
+                this.querySelector(".tableHeader").style.transform = translate;
+
+                var topH = this.scrollTop;
+                var translate2;
+
+                if (topH >= 30) {
+                    translate2 = "translate(0," + (this.scrollTop - 30) + "px)";
+                } else {
+                    translate2 = "translate(0," + this.scrollTop + "px)";
+                }
+
+                this.querySelector(".tableHeaderPer").style.transform = translate2;
+            });
+
+            $('.cerrar-menu').hover(function () {
+                $('#m-lateral').toggleClass('capaMenu');
+            });
+
+            $(".items-menu").hover(function () {
+                $(".items-menu").toggleClass("scroll-menu");
+            });
+
+            $('.close-preloader').click(function () {
+                var padrePreloader = $(this).parent('.modal');
+                padrePreloader.parent('div').hide();
+            });
+
+        }
+
+        $(document).ready(function () {
+            $(".cerrar-menu").click(function () {
+                var menuLateral = $("#m-lateral");
+                if (menuLateral.hasClass("lateral-activo")) {
+                    $("#m-lateral").removeClass("lateral-activo");
+                    $("#cabecera-info").removeClass("cabecera-activo");
+                    $("#contenedor-principal").removeClass("contenedor-activo");
+                    $(".cerrar-menu").addClass("cerrar-menu-activo");
+                } else {
+                    $("#m-lateral").addClass("lateral-activo");
+                    $("#cabecera-info").addClass("cabecera-activo");
+                    $("#contenedor-principal").addClass("contenedor-activo");
+                    $(".cerrar-menu").removeClass("cerrar-menu-activo");
+                }
+                //__doPostBack("<= btnCargaMenu.UniqueID %>", "");
+            });
+
+            $(".tablaFija").on("scroll", function () {
+                var topH = this.scrollTop;
+                var translate2;
+
+                if (topH >= 30) {
+                    translate2 = "translate(0," + (this.scrollTop - 30) + "px)";
+                } else {
+                    translate2 = "translate(0," + this.scrollTop + "px)";
+                }
+
+                this.querySelector(".tableHeaderPer").style.transform = translate2;
+
+                var translate = "translate(0," + this.scrollTop + "px)";
+                this.querySelector(".tableHeader").style.transform = translate;
+            });
+
+            $('.close-preloader').click(function () {
+                var padrePreloader = $(this).parent('.modal');
+                padrePreloader.parent('div').hide();
+            });
+
+            $(".tablaFija").on("scroll", function () {
+                var translate = "translate(0," + this.scrollTop + "px)";
+                this.querySelector(".table-header").style.transform = translate;
+            });
+
+            $('.cerrar-menu').hover(function () {
+                $('#m-lateral').toggleClass('capaMenu');
+            });
+
+            $(".items-menu").hover(function () {
+                $(".items-menu").toggleClass("scroll-menu");
+            });
+            acordeon();
+
+            pageLoad();
+        });
+
+
+    </script>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form runat="server" id="centrarBloque" class="anchoMaster">
+        <script type="text/javascript">
+            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+            function EndRequestHandler(sender, args) {
+                setScrollPosMainContent();
+            }
+            //*******************************
+            function saveScrollPosMainContent() {
+                try {
+                    document.getElementById("<%=scrollPosMainContent.ClientID%>").value = document.getElementById("con-general").scrollTop;
+                }
+                catch (ex) { };
+            }
+            function setScrollPosMainContent() {
+                try {
+                    document.getElementById("con-general").scrollTop = document.getElementById("<%=scrollPosMainContent.ClientID%>").value;
+            }
+            catch (ex1) { };
+        }
+        </script>
+        <input type="hidden" id="scrollPosMainContent" name="scrollPosMainContent" value="0" runat="server" />
+
+
+        <div id="cabecera-info" class="cabecera-activo">
+            <div class="info flex flex-wrap">
+                <div>
+                    <label>
+                        Empresa:
+                        <asp:Label ID="lblEmp" runat="server"></asp:Label>
+                    </label>
+
+                </div>
+                <div>
+                    <label>
+                        Agencia:
+                        <asp:Label ID="lblAgen" runat="server"></asp:Label>
+                    </label>
+                </div>
+
+                <div>
+                    <label>
+                        Sucursal:
+                        <asp:Label ID="lblSucu" runat="server"></asp:Label>
+                    </label>
+                </div>
+
+                <div>
+                    <label>
+                        Usuario:
+                        <asp:Label ID="lblUser" runat="server"></asp:Label>
+                    </label>
+                </div>
+
+                <div>
+                    <label>
+                        Perfil:
+                        <asp:Label ID="lblPerfil" runat="server"></asp:Label>
+                    </label>
+                </div>
+
+                <div style="display: none">
+                    <label>
+                        Usuario DB:
+                        <asp:Label ID="lblUserbd" runat="server"></asp:Label>
+                    </label>
+                </div>
+
+                <div>
+                    <label>
+                        Fecha:
+                        <asp:Label ID="lblFecha" runat="server"></asp:Label>
+                        <br />
+                        Hora:
+                        <asp:Label ID="lblHora" runat="server"></asp:Label>
+                        <br />
+                        IP:
+                        <asp:Label ID="lblIp" runat="server"></asp:Label>
+                    </label>
+                </div>
+
+                <div>
+                    <asp:Label ID="lblPeriodo" runat="server" Width="100px"></asp:Label>
+                </div>
+                <div>
+                    <asp:LinkButton ID="LinkButton1" runat="server" ForeColor="#000000" Font-Bold="true" OnClick="LinkButton1_Click"><i class="fa fa-arrow-left"></i> Atras</asp:LinkButton>
+                    <asp:HyperLink ID="HyperLink1" Visible="false" runat="server" NavigateUrl="~/Credito/controlpagares.aspx">HyperLink</asp:HyperLink>
+                </div>
+		<div>
+                    <style>
+                        .icon-server {
+                            color:white;
+                        }
+                    </style>
+                    <i class="fa fa-server icon-server"></i>
+                    <asp:Label
+                        runat="server"
+                        Font-Size="12pt"
+                        Font-Bold="true"
+                        ForeColor="Yellow"
+                        Text="SERVER 1"
+                        >
+                    </asp:Label>
+                </div>
+            </div>
+        </div>
+
+        <div class="page">
+            <div class="hideSkiplink">
+                <asp:Menu ID="NavigationMenu" runat="server" CssClass="menu"
+                    EnableViewState="false" IncludeStyleBlock="false">
+                    <Items>
+                        <asp:MenuItem NavigateUrl="~/Default.aspx" Text="Home" />
+                        <asp:MenuItem NavigateUrl="~/About.aspx" Text="About" />
+                    </Items>
+                </asp:Menu>
+            </div>
+
+            <div id="m-lateral" class="lateral-activo">
+                <span id="btnMenuLateral" class="fa fa-times cerrar-menu"></span>
+                <asp:Button ID="btnCargaMenu" Style="display: none" OnClick="btnCargaMenu_Click" runat="server" Text="Button" />
+                <div class="info-user txt-align-center flex flex-wrap flex-just-center">
+                    <a href="https://vimasistem.com">
+                        <asp:Image ID="Image1" ImageUrl="~/imagenes/CreaLogo.png" Width="168px" runat="server" />
+                    </a>
+                    <p>
+                        <asp:Label ID="lblNom" runat="server" Style="color: #F8F8F8"></asp:Label>
+                        <br />
+                        <asp:LinkButton ID="LinkButton2" runat="server" ForeColor="#ffffff" Font-Bold="true" OnClick="LinkButton1_Click"><i class="fa fa-arrow-left" style="color: white"></i> Atras</asp:LinkButton>
+                    </p>
+                    <p>
+                        
+                    </p>
+                </div>
+                <div class="items-menu">
+                    <asp:Accordion ID="Accordion1"
+                        runat="server"
+                        TransitionDuration="350"
+                        FramesPerSecond="250"
+                        FadeTransitions="true"
+                        IncludeStyleBlock="false"
+                        HeaderCssClass="accordionCabecera"
+                        ContentCssClass="accordionContenido"
+                        HeaderSelectedCssClass="accordionSeleccionado">
+                    </asp:Accordion>
+                </div>
+            </div>
+
+            <asp:Label ID="lblmensaje" runat="server"></asp:Label>
+
+            <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                <ContentTemplate>
+                    <div id="contenedor-principal" class="contenedor-activo">
+                        <div id="con-general" class="contenedor scroll" onscroll="saveScrollPosMainContent();" style="max-height: 100%;">
+                            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                            </asp:ContentPlaceHolder>
+                        </div>
+                    </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+
+        <div id="piePagina" class="anchoMaster">
+            <p>
+                Desarrollado por: <a style="z-index: -1;" class="hipervinculos" href="https://vimasistem.com/" target="_blank">
+                    <img src="https://vimasistem.com/imgs/logoVima.png" style="width: 95px;" /></a>
+            </p>
+        </div>
+
+        <asp:UpdateProgress ID="UpdateProgress1" runat="server" ClientIDMode="AutoID" EnableViewState="false">
+            <ProgressTemplate>
+                <div class="modal">
+                    <p><i class="txt-big color-white">Cargando....</i></p>
+                    <span class="fa fa-times-circle close-preloader"></span>
+                </div>
+            </ProgressTemplate>
+        </asp:UpdateProgress>
+    </form>
+</body>
+</html>

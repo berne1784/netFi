@@ -1,0 +1,6 @@
+select  F_OBTENER_TOTALES_REP_VIN('PTC',&fecha_ini&,&fecha_fin&) Saldo_Pat_Tecnico, 
+        F_OBTENER_TOTALES_REP_VIN('PTC10',&fecha_ini&,&fecha_fin&) "10%_Pat_Tec_Cons",
+        F_OBTENER_TOTALES_REP_VIN('PTC1',&fecha_ini&,&fecha_fin&) "1%_Pat_Tec_Cons",
+        F_OBTENER_TOTALES_REP_VIN('TOA',&fecha_ini&,&fecha_fin&) Tot_Operaciones_activas_contingentes,
+        F_OBTENER_TOTALES_REP_VIN('PORCE',&fecha_ini&,&fecha_fin&) Porce_cupo_utilizado,
+        F_OBTENER_TOTALES_REP_VIN('SD', &fecha_ini&,&fecha_fin&)Saldo_disponible from dual

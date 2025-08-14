@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsMantenimiento" targetNamespace="http://tempuri.org/dsMantenimiento.xsd" xmlns:mstns="http://tempuri.org/dsMantenimiento.xsd" xmlns="http://tempuri.org/dsMantenimiento.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsMantenimiento" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="dsMantenimiento" msprop:Generator_UserDSName="dsMantenimiento">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtPremios" msprop:Generator_TableClassName="dtPremiosDataTable" msprop:Generator_TableVarName="tabledtPremios" msprop:Generator_RowChangedName="dtPremiosRowChanged" msprop:Generator_TablePropName="dtPremios" msprop:Generator_RowDeletingName="dtPremiosRowDeleting" msprop:Generator_RowChangingName="dtPremiosRowChanging" msprop:Generator_RowEvHandlerName="dtPremiosRowChangeEventHandler" msprop:Generator_RowDeletedName="dtPremiosRowDeleted" msprop:Generator_RowClassName="dtPremiosRow" msprop:Generator_UserTableName="dtPremios" msprop:Generator_RowEvArgName="dtPremiosRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CODIGO_OBSEQUIO" msprop:Generator_ColumnVarNameInTable="columnCODIGO_OBSEQUIO" msprop:Generator_ColumnPropNameInRow="CODIGO_OBSEQUIO" msprop:Generator_ColumnPropNameInTable="CODIGO_OBSEQUIOColumn" msprop:Generator_UserColumnName="CODIGO_OBSEQUIO" type="xs:string" minOccurs="0" />
+              <xs:element name="DESCRIPCION" msprop:Generator_ColumnVarNameInTable="columnDESCRIPCION" msprop:Generator_ColumnPropNameInRow="DESCRIPCION" msprop:Generator_ColumnPropNameInTable="DESCRIPCIONColumn" msprop:Generator_UserColumnName="DESCRIPCION" type="xs:string" minOccurs="0" />
+              <xs:element name="ORDEN" msprop:Generator_ColumnVarNameInTable="columnORDEN" msprop:Generator_ColumnPropNameInRow="ORDEN" msprop:Generator_ColumnPropNameInTable="ORDENColumn" msprop:Generator_UserColumnName="ORDEN" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

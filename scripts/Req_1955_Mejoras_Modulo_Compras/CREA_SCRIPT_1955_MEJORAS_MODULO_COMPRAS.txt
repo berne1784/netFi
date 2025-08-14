@@ -1,0 +1,58 @@
+-- Add/modify columns 
+alter table CON_TEMP_ESTADO_CUENTA add com_deducible varchar2(5);
+
+
+-- Create table
+create table CON_COMPROB_GASTOS_NO_DEDUCIBLES
+(
+  com_numero         VARCHAR2(15) not null,
+  gasto_no_deducible VARCHAR2(1),
+  codigo_empresa     NUMBER(4),
+  codigo_agencia     NUMBER(4),
+  codigo_sucursal    NUMBER(4),
+  codigo_usuario     NUMBER(5),
+  nombre_maquina     VARCHAR2(200),
+  fecha_sistema      DATE,
+  per_codigo         NUMBER(4),
+  cod_comp_gnd       NUMBER not null
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CON_COMPROB_GASTOS_NO_DEDUCIBLES
+  add constraint PK_COMP_GASTO_NO_DEDUCIBLE primary key (COD_COMP_GND)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+alter table CON_COMPROB_GASTOS_NO_DEDUCIBLES
+  add constraint UN_COMP_GASTO_NO_DEDUCIBLE unique (COM_NUMERO, PER_CODIGO)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );

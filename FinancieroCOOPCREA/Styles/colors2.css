@@ -1,0 +1,267 @@
+/*--BACKGROUND-- */
+*[class*="bg"] > *, *[class*="bg"] {
+  color: #fff; }
+
+.bg-flirtatiuos {
+  background: #fed330 !important; }
+
+.bg-algal-fuel {
+  background: #20bf6b !important; }
+
+.bg-reptile-green {
+  background: #26de81 !important; }
+
+.bg-nyc-taxi {
+  background: #f7b731 !important; }
+
+.bg-orange-hibiscus {
+  background: #fd9644 !important; }
+
+.bg-bronze {
+  background: #fa8231 !important; }
+
+.bg-fusion-red {
+  background: #fc5c65 !important; }
+
+.bg-desire {
+  background: #eb3b5a !important; }
+
+.bg-high-blue {
+  background: #45aaf2 !important; }
+
+.bg-boy-zone {
+  background: #2d98da !important; }
+
+.bg-c64-ntsc {
+  background: #4b7bec !important; }
+
+.bg-royal-blue {
+  background: #3867d6 !important; }
+
+.bg-lighter-purple {
+  background: #a55eea !important; }
+
+.bg-gloomy-purple {
+  background: #8854d0 !important; }
+
+.bg-twinkle-blue {
+  background: #d1d8e0 !important; }
+
+.bg-innuendo {
+  background: #a5b1c2 !important; }
+
+.bg-blue-grey {
+  background: #778ca3 !important; }
+
+.bg-blue-horizon {
+  background: #4b6584 !important; }
+
+.bg-max-blue-green {
+  background: #2bcbba !important; }
+
+.bg-turquoise-topaz {
+  background: #0fb9b1 !important; }
+
+/*--FONT COLORS-- */
+.color-flirtatiuos {
+  color: #fed330 !important; }
+
+.color-algal-fuel {
+  color: #20bf6b !important; }
+
+.color-reptile-green {
+  color: #26de81 !important; }
+
+.color-nyc-taxi {
+  color: #f7b731 !important; }
+
+.color-orange-hibiscus {
+  color: #fd9644 !important; }
+
+.color-bronze {
+  color: #fa8231 !important; }
+
+.color-fusion-red {
+  color: #fc5c65 !important; }
+
+.color-desire {
+  color: #eb3b5a !important; }
+
+.color-high-blue {
+  color: #45aaf2 !important; }
+
+.color-boy-zone {
+  color: #2d98da !important; }
+
+.color-c64-ntsc {
+  color: #4b7bec !important; }
+
+.color-royal-blue {
+  color: #3867d6 !important; }
+
+.color-lighter-purple {
+  color: #a55eea !important; }
+
+.color-gloomy-purple {
+  color: #8854d0 !important; }
+
+.color-twinkle-blue {
+  color: #d1d8e0 !important; }
+
+.color-innuendo {
+  color: #a5b1c2 !important; }
+
+.color-blue-grey {
+  color: #778ca3 !important; }
+
+.color-blue-horizon {
+  color: #4b6584 !important; }
+
+.color-max-blue-green {
+  color: #2bcbba !important; }
+
+.color-turquoise-topaz {
+  color: #0fb9b1 !important; }
+
+.color-white {
+  color: #FFF !important; }
+
+/*--PANEL Y ACORDEON BACKGROUNDS-- */
+.panel-flirtatiuos, .acordeon-flirtatiuos {
+  border-color: #fed330 !important; }
+
+.panel-flirtatiuos .panel-header, .panel-flirtatiuos .acordeon-header, .acordeon-flirtatiuos .panel-header, .acordeon-flirtatiuos .acordeon-header {
+  border-color: #fed330 !important;
+  background: #fede63 !important; }
+
+.panel-algal-fuel, .acordeon-algal-fuel {
+  border-color: #20bf6b !important; }
+
+.panel-algal-fuel .panel-header, .panel-algal-fuel .acordeon-header, .acordeon-algal-fuel .panel-header, .acordeon-algal-fuel .acordeon-header {
+  border-color: #20bf6b !important;
+  background: #35dd84 !important; }
+
+.panel-reptile-green, .acordeon-reptile-green {
+  border-color: #26de81 !important; }
+
+.panel-reptile-green .panel-header, .panel-reptile-green .acordeon-header, .acordeon-reptile-green .panel-header, .acordeon-reptile-green .acordeon-header {
+  border-color: #26de81 !important;
+  background: #52e59b !important; }
+
+.panel-nyc-taxi, .acordeon-nyc-taxi {
+  border-color: #f7b731 !important; }
+
+.panel-nyc-taxi .panel-header, .panel-nyc-taxi .acordeon-header, .acordeon-nyc-taxi .panel-header, .acordeon-nyc-taxi .acordeon-header {
+  border-color: #f7b731 !important;
+  background: #f9c862 !important; }
+
+.panel-orange-hibiscus, .acordeon-orange-hibiscus {
+  border-color: #fd9644 !important; }
+
+.panel-orange-hibiscus .panel-header, .panel-orange-hibiscus .acordeon-header, .acordeon-orange-hibiscus .panel-header, .acordeon-orange-hibiscus .acordeon-header {
+  background: #feb276 !important; }
+
+.panel-bronze, .acordeon-bronze {
+  border-color: #fa8231 !important; }
+
+.panel-bronze .panel-header, .panel-bronze .acordeon-header, .acordeon-bronze .panel-header, .acordeon-bronze .acordeon-header {
+  border-color: #fa8231 !important;
+  background: #fba063 !important; }
+
+.panel-fusion-red, .acordeon-fusion-red {
+  border-color: #fc5c65 !important; }
+
+.panel-fusion-red .panel-header, .panel-fusion-red .acordeon-header, .acordeon-fusion-red .panel-header, .acordeon-fusion-red .acordeon-header {
+  border-color: #fc5c65 !important;
+  background: #fd8e94 !important; }
+
+.panel-desire, .acordeon-desire {
+  border-color: #eb3b5a !important; }
+
+.panel-desire .panel-header, .panel-desire .acordeon-header, .acordeon-desire .panel-header, .acordeon-desire .acordeon-header {
+  border-color: #eb3b5a !important;
+  background: #f06981 !important; }
+
+.panel-high-blue, .acordeon-high-blue {
+  border-color: #45aaf2 !important; }
+
+.panel-high-blue .panel-header, .panel-high-blue .acordeon-header, .acordeon-high-blue .panel-header, .acordeon-high-blue .acordeon-header {
+  border-color: #45aaf2 !important;
+  background: #75c0f5 !important; }
+
+.panel-boy-zone, .acordeon-boy-zone {
+  border-color: #2d98da !important; }
+
+.panel-boy-zone .panel-header, .panel-boy-zone .acordeon-header, .acordeon-boy-zone .panel-header, .acordeon-boy-zone .acordeon-header {
+  border-color: #2d98da !important;
+  background: #58ade2 !important; }
+
+.panel-c64-ntsc, .acordeon-c64-ntsc {
+  border-color: #4b7bec !important; }
+
+.panel-c64-ntsc .panel-header, .panel-c64-ntsc .acordeon-header, .acordeon-c64-ntsc .panel-header, .acordeon-c64-ntsc .acordeon-header {
+  border-color: #4b7bec !important;
+  background: #799df1 !important; }
+
+.panel-royal-blue, .acordeon-royal-blue {
+  border-color: #3867d6 !important; }
+
+.panel-royal-blue .panel-header, .panel-royal-blue .acordeon-header, .acordeon-royal-blue .panel-header, .acordeon-royal-blue .acordeon-header {
+  border-color: #3867d6 !important;
+  background: #6287df !important; }
+
+.panel-lighter-purple, .acordeon-lighter-purple {
+  border-color: #a55eea !important; }
+
+.panel-lighter-purple .panel-header, .panel-lighter-purple .acordeon-header, .acordeon-lighter-purple .panel-header, .acordeon-lighter-purple .acordeon-header {
+  border-color: #a55eea !important;
+  background: #be8bf0 !important; }
+
+.panel-gloomy-purple, .acordeon-gloomy-purple {
+  border-color: #8854d0 !important; }
+
+.panel-gloomy-purple .panel-header, .panel-gloomy-purple .acordeon-header, .acordeon-gloomy-purple .panel-header, .acordeon-gloomy-purple .acordeon-header {
+  border-color: #8854d0 !important;
+  background: #a47cdb !important; }
+
+.panel-twinkle-blue, .acordeon-twinkle-blue {
+  border-color: #d1d8e0 !important; }
+
+.panel-twinkle-blue .panel-header, .panel-twinkle-blue .acordeon-header, .acordeon-twinkle-blue .panel-header, .acordeon-twinkle-blue .acordeon-header {
+  border-color: #d1d8e0 !important;
+  background: #eff2f5 !important; }
+
+.panel-innuendo, .acordeon-innuendo {
+  border-color: #a5b1c2 !important; }
+
+.panel-innuendo .panel-header, .panel-innuendo .acordeon-header, .acordeon-innuendo .panel-header, .acordeon-innuendo .acordeon-header {
+  border-color: #a5b1c2 !important;
+  background: #c3cbd7 !important; }
+
+.panel-blue-grey, .acordeon-blue-grey {
+  border-color: #778ca3 !important; }
+
+.panel-blue-grey .panel-header, .panel-blue-grey .acordeon-header, .acordeon-blue-grey .panel-header, .acordeon-blue-grey .acordeon-header {
+  border-color: #778ca3 !important;
+  background: #95a6b8 !important; }
+
+.panel-blue-horizon, .acordeon-blue-horizon {
+  border-color: #4b6584 !important; }
+
+.panel-blue-horizon .panel-header, .panel-blue-horizon .acordeon-header, .acordeon-blue-horizon .panel-header, .acordeon-blue-horizon .acordeon-header {
+  border-color: #4b6584 !important;
+  background: #5e7ea4 !important; }
+
+.panel-max-blue-green, .acordeon-max-blue-green {
+  border-color: #2bcbba !important; }
+
+.panel-max-blue-green .panel-header, .panel-max-blue-green .acordeon-header, .acordeon-max-blue-green .panel-header, .acordeon-max-blue-green .acordeon-header {
+  border-color: #2bcbba !important;
+  background: #4fdacb !important; }
+
+.panel-turquoise-topaz, .acordeon-turquoise-topaz {
+  border-color: #0fb9b1 !important; }
+
+.panel-turquoise-topaz .panel-header, .panel-turquoise-topaz .acordeon-header, .acordeon-turquoise-topaz .panel-header, .acordeon-turquoise-topaz .acordeon-header {
+  border-color: #0fb9b1 !important;
+  background: #13e8de !important; }

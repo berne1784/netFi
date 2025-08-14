@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DtsContabilidad" targetNamespace="http://tempuri.org/DtsContabilidad.xsd" xmlns:mstns="http://tempuri.org/DtsContabilidad.xsd" xmlns="http://tempuri.org/DtsContabilidad.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DtsContabilidad" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="DtsContabilidad" msprop:Generator_UserDSName="DtsContabilidad">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtConciliacionIngreso" msprop:Generator_TableClassName="dtConciliacionIngresoDataTable" msprop:Generator_TableVarName="tabledtConciliacionIngreso" msprop:Generator_TablePropName="dtConciliacionIngreso" msprop:Generator_RowDeletingName="dtConciliacionIngresoRowDeleting" msprop:Generator_RowChangingName="dtConciliacionIngresoRowChanging" msprop:Generator_RowEvHandlerName="dtConciliacionIngresoRowChangeEventHandler" msprop:Generator_RowDeletedName="dtConciliacionIngresoRowDeleted" msprop:Generator_UserTableName="dtConciliacionIngreso" msprop:Generator_RowChangedName="dtConciliacionIngresoRowChanged" msprop:Generator_RowEvArgName="dtConciliacionIngresoRowChangeEvent" msprop:Generator_RowClassName="dtConciliacionIngresoRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="com_fecha" msprop:Generator_ColumnVarNameInTable="columncom_fecha" msprop:Generator_ColumnPropNameInRow="com_fecha" msprop:Generator_ColumnPropNameInTable="com_fechaColumn" msprop:Generator_UserColumnName="com_fecha" type="xs:string" minOccurs="0" />
+              <xs:element name="com_numero" msprop:Generator_ColumnVarNameInTable="columncom_numero" msprop:Generator_ColumnPropNameInRow="com_numero" msprop:Generator_ColumnPropNameInTable="com_numeroColumn" msprop:Generator_UserColumnName="com_numero" type="xs:string" minOccurs="0" />
+              <xs:element name="com_beneficiario" msprop:Generator_ColumnVarNameInTable="columncom_beneficiario" msprop:Generator_ColumnPropNameInRow="com_beneficiario" msprop:Generator_ColumnPropNameInTable="com_beneficiarioColumn" msprop:Generator_UserColumnName="com_beneficiario" type="xs:string" minOccurs="0" />
+              <xs:element name="com_concepto" msprop:Generator_ColumnVarNameInTable="columncom_concepto" msprop:Generator_ColumnPropNameInRow="com_concepto" msprop:Generator_ColumnPropNameInTable="com_conceptoColumn" msprop:Generator_UserColumnName="com_concepto" type="xs:string" minOccurs="0" />
+              <xs:element name="com_cheque" msprop:Generator_ColumnVarNameInTable="columncom_cheque" msprop:Generator_ColumnPropNameInRow="com_cheque" msprop:Generator_ColumnPropNameInTable="com_chequeColumn" msprop:Generator_UserColumnName="com_cheque" type="xs:string" minOccurs="0" />
+              <xs:element name="debito" msprop:Generator_ColumnVarNameInTable="columndebito" msprop:Generator_ColumnPropNameInRow="debito" msprop:Generator_ColumnPropNameInTable="debitoColumn" msprop:Generator_UserColumnName="debito" type="xs:string" minOccurs="0" />
+              <xs:element name="credito" msprop:Generator_ColumnVarNameInTable="columncredito" msprop:Generator_ColumnPropNameInRow="credito" msprop:Generator_ColumnPropNameInTable="creditoColumn" msprop:Generator_UserColumnName="credito" type="xs:string" minOccurs="0" />
+              <xs:element name="registrado" msprop:Generator_ColumnVarNameInTable="columnregistrado" msprop:Generator_ColumnPropNameInRow="registrado" msprop:Generator_ColumnPropNameInTable="registradoColumn" msprop:Generator_UserColumnName="registrado" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

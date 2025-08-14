@@ -1,0 +1,104 @@
+create or replace procedure P_ELIMINA_SOCIO_VINCUALADO(pv_error     out varchar2)
+is
+  Lv_Es_Vinculado            varchar2(10):=null;
+  Ln_existe_Vinculado        number:=0;
+  ln_codigo_cargo            number:=0;
+  ln_codigo_cargo_enc        number:=0;
+  ln_codigo_socio            number:=0;
+  lv_numero_identificacion   varchar2(15):=null;
+  ld_fecha_fin_encargo       date:=null;
+  lv_cargo_prin_vin          varchar2(10):=null;
+begin
+  /*for vin in (select vr.codigo_socio, ne.numero_identificacion, ne.codigo_cargo
+              from nom_empleados ne,
+                   CONF_USUARIOS_VINCULA_RIESGOS vr
+              where ne.codigo_socio = vr.codigo_socio
+              and fecha_salida = TRUNC(sysdate))
+  loop
+    PK_VINCULADOS.P_MANT_USUARIO_VINCULADO_RI('ELIMINAR',--Pv_Accion              in varchar2,
+                                              3,--Pn_codigo_usuario      in number,
+                                              vin.codigo_socio,--Pn_CodigoSocio         in number,
+                                              vin.numero_identificacion,-- Pv_Cedula              in varchar2,
+                                              3,--Pn_CodigoUsuario       in number,
+                                              -1,--pn_tipo_cargo          in number,
+                                              'N',--pv_tiene_cupoCred_Ind  in varchar2,
+                                              0,--pn_ValorCupoCred_ind   in number,
+                                              pv_error -- Pv_CodigoError         in out varchar2
+                                              );
+  end loop;*/
+
+  --==Verificamos la fecha fin del encargo para eliminar del listado de vinculados.
+  for enc in (select codigo_empleado
+              from nom_empl_mov_personal_encargos
+              --where codigo_empleado = 82
+              group by codigo_empleado
+              order by codigo_empleado)
+  loop
+    select mp.codigo_cargo, trunc(mp.fecha_fin_encargo)
+    into ln_codigo_cargo_enc, ld_fecha_fin_encargo
+    from nom_empl_mov_personal_encargos mp
+    where mp.codigo_empleado = enc.codigo_empleado
+    and mp.fecha_hora_sis = (select max(fecha_hora_sis)
+                             from nom_empl_mov_personal_encargos
+                             where codigo_empleado = enc.codigo_empleado);
+
+    if trunc(ld_fecha_fin_encargo) = trunc(sysdate-1) then
+      Lv_Es_Vinculado:='N';
+      begin
+        select cargo_vinculado
+        into Lv_Es_Vinculado
+        from act_cargos
+        where codigo_cargo=ln_codigo_cargo_enc;
+      exception when others then
+        Lv_Es_Vinculado:='N';
+      end;
+
+      if Lv_Es_Vinculado = 'S' then
+        begin
+          select ne.codigo_socio, numero_identificacion, codigo_cargo
+          into ln_codigo_socio, lv_numero_identificacion, ln_codigo_cargo
+          from nom_empleados ne
+          where ne.codigo_empleado = enc.codigo_empleado;
+        exception when others then
+          ln_codigo_socio:=0;
+          lv_numero_identificacion:=null;
+          ln_codigo_cargo:=0;
+        end;
+
+        begin --Verificamos si el cargo pricipal es vinculado no eliminamos.
+          select nvl(cargo_vinculado, 'N')
+          into lv_cargo_prin_vin
+          from act_cargos
+          where codigo_cargo=ln_codigo_cargo;
+        exception when no_data_found then
+          lv_cargo_prin_vin:='N';
+        end;
+
+        Ln_existe_Vinculado:=0;
+        begin
+          SELECT count(*)
+          into Ln_existe_Vinculado
+          FROM CONF_USUARIOS_VINCULA_RIESGOS
+          where codigo_socio=ln_codigo_socio;
+        exception when no_data_found then
+          Ln_existe_Vinculado:=0;
+        end;
+
+        if Ln_existe_Vinculado > 0 and lv_cargo_prin_vin = 'N' then
+          PK_VINCULADOS.P_MANT_USUARIO_VINCULADO_RI('ELIMINAR',--Pv_Accion              in varchar2,
+                                                    3,--Pn_codigo_usuario      in number,
+                                                    ln_codigo_socio,--Pn_CodigoSocio         in number,
+                                                    lv_numero_identificacion,-- Pv_Cedula              in varchar2,
+                                                    3,--Pn_CodigoUsuario       in number,
+                                                    -1,--pn_tipo_cargo          in number,
+                                                    'N',--pv_tiene_cupoCred_Ind  in varchar2,
+                                                    0,--pn_ValorCupoCred_ind   in number,
+                                                    pv_error -- Pv_CodigoError         in out varchar2
+                                                    );
+        end if;
+      end if;
+    end if;
+  end loop;
+EXCEPTION WHEN OTHERS THEN
+  pv_error:= 'Exception BD: ELIMINA VINCULACION AUTOMATICO' || sqlerrm;
+end P_ELIMINA_SOCIO_VINCUALADO;

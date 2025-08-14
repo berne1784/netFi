@@ -1,0 +1,44 @@
+create or replace procedure P_ACTUALIZA_PARENTESCO_VINCULADOS(pv_error     out varchar2)
+is
+  ln_codigo_par_new   number:=0;
+begin
+  --==Este procedimiento permite actualizar el codigo del los familiares.
+  --==Instrucciones para ejecutar el procedimiento==--
+  --1 Terminar de actualizar todo de la base de datos.
+  --2 Respaldar la informacion con la siguiente consulta
+  /*create table cred_familia_empleados_respaldos
+    as
+    select * from cred_familia_empleados;*
+  --3 crear el siguiente capo.
+  -- alter table CRED_FAMILIA_EMPLEADOS add actualizado varchar2(1);
+  --4 compilar el procedimiento
+  --5 ejecutar el procedimiento
+  --6 Si se ejecuto correctamente eliminar el campo creado
+  --alter table CRED_FAMILIA_EMPLEADOS drop column actualizado;
+
+  FOR C IN(select * from cred_familia_empleados)
+  LOOP
+    begin
+      select par.codigo_parentesco
+      into ln_codigo_par_new
+      from socios_parentesco sp,
+           VIMACOOP.sifv_parentescos par
+      where sp.descripcion = par.nombre
+      and sp.codigo_parentesco = c.codigo_parentesco
+      order by par.codigo_parentesco;
+
+      update cred_familia_empleados
+      set codigo_parentesco=ln_codigo_par_new,
+          actualizado = 'S'
+      where codigo_parentesco = c.codigo_parentesco
+      and actualizado is null;
+    exception when others then
+      pv_error:= 'COD NEW: ' || ln_codigo_par_new || ' COD ANT: ' || c.codigo_parentesco || ' ' || sqlerrm;
+      return;
+    end;
+
+  END LOOP;
+
+EXCEPTION WHEN OTHERS THEN
+  pv_error:= '' || sqlerrm;
+end P_ACTUALIZA_PARENTESCO_VINCULADOS;

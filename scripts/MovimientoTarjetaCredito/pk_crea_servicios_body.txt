@@ -1,0 +1,58 @@
+  --===========================================================================
+  --===========================================================================  
+
+PROCEDURE P_DESENCRIPTA_WEB_TC( Pn_Codigo_Socio   in number,
+                                  Pn_Cedula         in varchar2,                                 
+                                  C_DATOS           out ref_cursor,
+                                   Pn_resultado      out varchar2,
+                                  pv_error          out varchar2
+                                  )
+  IS
+    
+    l_key                    RAW(128) := UTL_RAW.cast_to_raw('abcdefgh');
+    Lv_ClaveDesencriptada    varchar2(50);
+    l_decrypted_raw          RAW(2048);
+    lv_clave_grabada         varchar2(500);    
+    ln_contador_intentos     number;
+    lv_estado                varchar2(1);
+    lv_resultado                varchar2(500);
+    valor_encriptado         raw(128) default NULL;  
+    lv_error                 varchar2(200):=null;
+  
+  BEGIN              
+    
+    --OPEN C_DATOS FOR
+        select estado, CLAVE into lv_estado, lv_clave_grabada 
+        from socios_claves_web where codigo_socio=Pn_Codigo_Socio and mcli_numero_id=Pn_Cedula; 
+    
+       
+                                  
+            valor_encriptado:=lv_clave_grabada;
+        
+        l_decrypted_raw := DBMS_CRYPTO.decrypt(src => valor_encriptado,
+                                       typ => DBMS_CRYPTO.des_cbc_pkcs5,
+                                       key => l_key);
+    
+    Lv_ClaveDesencriptada:=UTL_RAW.cast_to_varchar2(l_decrypted_raw);
+    Pn_resultado:=Lv_ClaveDesencriptada;
+    
+     OPEN C_DATOS FOR
+        select estado, CLAVE, Pn_resultado into lv_estado, lv_clave_grabada, lv_resultado 
+        from socios_claves_web where codigo_socio=Pn_Codigo_Socio and mcli_numero_id=Pn_Cedula; 
+          
+  EXCEPTION WHEN OTHERS THEN       
+      pv_error:= 'Error al obtener los datos desencriptados: ' || sqlerrm;
+  END P_DESENCRIPTA_WEB_TC;
+  
+   --===============================================================
+  --===============================================================
+  PROCEDURE P_OBTENER_TOKEN_WEB(pn_codigo_socio    in number,
+                                C_DATOS            out ref_cursor,
+                                pv_error           out varchar2)
+  is
+  BEGIN
+      OPEN C_DATOS FOR
+        select usuario_web, clave from socios_claves_web where codigo_socio=pn_codigo_socio and estado = 'N';
+  EXCEPTION WHEN OTHERS THEN
+    pv_error:='Error al obtener las datos socio web: ' || sqlerrm;
+  END P_OBTENER_TOKEN_WEB; 

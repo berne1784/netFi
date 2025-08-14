@@ -1,0 +1,121 @@
+.tabs {
+   width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    overflow-x: auto;
+}
+
+    .tabs .ajax__tab_header {
+        z-index: 2;
+    }
+
+        .tabs .ajax__tab_header span .ajax__tab_outer .ajax__tab_inner a {
+            outline: 0;
+        }
+
+            .tabs .ajax__tab_header span .ajax__tab_outer .ajax__tab_inner a span {
+                width: 100%;
+                display: inline-block;
+                background: #FFF;
+                color: #8a8a8a;
+                text-align: center;
+                z-index: 1;
+                font-size: 13px;
+                font-weight: 300;
+                cursor: pointer;
+                -webkit-transition: all .8s;
+                -o-transition: all .8s;
+                transition: all .8s;
+                height: 37px;
+                padding: 0 10px;
+                line-height: 37px;
+                outline: 0;
+                background-position: center;
+                border-bottom: 2px solid #FFF;
+                padding: 0 10px;
+                border-right: 1px solid #bdc8d2;
+            }
+
+            .tabs .ajax__tab_header span .ajax__tab_outer .ajax__tab_inner a span:hover {
+                background: #FFF radial-gradient(circle, transparent 1%, #f1f1f1 1%) center/15000%;
+            }
+
+            .tabs .ajax__tab_header span .ajax__tab_outer .ajax__tab_inner a span:active {
+                background-color: #f2f2f2;
+                background-size: 100%;
+                transition: background 0s;
+            }
+
+        .tabs .ajax__tab_header .ajax__tab_active .ajax__tab_outer .ajax__tab_inner a span {
+            background: #FFF;
+            border-top-color: #1f81ca;
+            border-bottom-color: #FFF;
+            font-weight: 400;
+            font-size: 13px;
+            color: #1f81ca;
+            border-bottom-color: #1f81ca;
+        }
+
+.ajax__tab_body {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #eaeaea;
+    margin-top: -6px;
+}
+
+ .accordionCabecera, .accordionSeleccionado {
+  background: #012840 !important;
+  border: none;
+  font-size: 12px;
+  font-weight: 100;
+  color: #FFF;
+  -webkit-transition: .2s;
+  -o-transition: .2s;
+  transition: .2s;
+  padding: 7.5px 6px !important;
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+  text-transform: uppercase;
+  opacity: 1; }
+  .accordionCabecera:hover, .accordionSeleccionado:hover {
+    background: #001e30 !important;
+    color: #ffa200; }
+  .accordionCabecera:hover:before, .accordionSeleccionado:hover:before {
+    background: #ffa200; }
+  .accordionCabecera:before, .accordionSeleccionado:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 100%;
+    background: #012840;
+    -webkit-transition: .2s;
+    -o-transition: .2s;
+    transition: .2s; }
+
+.accordionSeleccionado {
+  color: #ffa200; }
+  .accordionSeleccionado:before {
+    background: #ffa200; }
+
+.accordionContenido {
+  background: #577295;
+  padding: 0;
+  border: none !important; }
+  .accordionContenido .itemMenuSelec {
+    color: #FFF;
+    font-weight: 100;
+    padding: 7.5px 6px;
+    display: inline-block;
+    width: 100%;
+    margin: 0 !important;
+    padding-left: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    border: none !important; }
+    .accordionContenido .itemMenuSelec:hover {
+      background: #093d5d;
+      color: #ffa200; }

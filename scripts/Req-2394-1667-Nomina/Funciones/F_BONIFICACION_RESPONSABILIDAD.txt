@@ -1,0 +1,81 @@
+--==NUEVA FUNCION
+FUNCTION F_BONIFICACION_RESPONSABILIDAD (Pn_codigo_empleado in number) return number 
+  is
+    Ln_Sueldo   number(16,2):=0;
+    Ld_fechaIng date:=null;
+    Ln_TotaldiasTrab number:=0;
+    Ln_ValorBonifRespon number(16,2):=0;
+    Ln_ValorDiarioSueldo number(16,2):=0;
+    Ld_fechaSalida date:=null;
+    Ld_PrimerDiaRolCalcula date:=null;
+    Result number;
+    Ld_fechaRol date:=null;
+  begin
+    Ln_ValorBonifRespon:=0;
+    
+    begin
+      select BONIFICACION_RESPONSABILIDAD_VALOR,fecha_ingreso,fecha_salida
+      into Ln_ValorBonifRespon,Ld_fechaIng,Ld_fechaSalida
+      from Nom_Empleados
+      where codigo_empleado=Pn_codigo_empleado
+      and codigo_empresa=1;
+    exception when no_data_found then
+      Ln_Sueldo:=0;
+      Ld_fechaIng:=null;  
+      Ld_fechaSalida:=null;
+    end;
+
+    --LOS DIAS DE CALCULOS SIEMPRE ES POR 30 DIAS
+
+    select (select trunc(add_months(trunc(fecha_ultimo_rol),1),'MM') 
+    from Nom_Tipos_De_Rol where tipo_rol=1)
+    into Ld_PrimerDiaRolCalcula 
+    from dual;
+
+    select (select trunc(add_months(trunc(fecha_ultimo_rol),1)) 
+    from Nom_Tipos_De_Rol where tipo_rol=1)
+    into Ld_fechaRol 
+    from dual;
+    
+    if Ld_fechaSalida is not null then
+      --solo cuando tienen fecha de salida
+      if Ld_fechaIng > Ld_PrimerDiaRolCalcula then
+        -- para los empleados que trabajan menos del mes y empiezan despues del primero y salen antes de terminar el mes
+        --select Ld_fechaRol-Ld_fechaIng
+        select Ld_fechaSalida-Ld_fechaIng
+        into Ln_TotaldiasTrab
+        from dual;
+      else
+        --empleados q trabajan desde el primero de cada mes o completo
+        select Ld_fechaSalida-Ld_PrimerDiaRolCalcula
+        into Ln_TotaldiasTrab
+        from dual;
+      end if;
+                        
+      --para q considere todos los dias laborados
+      Ln_TotaldiasTrab:=Ln_TotaldiasTrab+1;
+    else
+      if Ld_fechaIng > Ld_PrimerDiaRolCalcula then
+        -- para los empleados que trabajan menos del mes y empiezan despues del primero y salen antes de terminar el mes
+        select Ld_fechaRol-Ld_fechaIng
+        into Ln_TotaldiasTrab
+        from dual;
+      else
+        --empleados q trabajan desde el primero de cada mes o completo
+        select (Ld_fechaRol-Ld_PrimerDiaRolCalcula)
+        into Ln_TotaldiasTrab
+        from dual;
+      end if;
+      Ln_TotaldiasTrab:=Ln_TotaldiasTrab+1;
+    end if;
+       
+    if Ln_TotaldiasTrab <= 30 then
+      Ln_ValorBonifRespon:=round(((Ln_ValorBonifRespon/30)*Ln_TotaldiasTrab),2);
+    end if;
+
+    Result:=Ln_ValorBonifRespon;
+    return (Result);
+
+  EXCEPTION WHEN OTHERS THEN
+       RETURN NULL;
+  end F_BONIFICACION_RESPONSABILIDAD;

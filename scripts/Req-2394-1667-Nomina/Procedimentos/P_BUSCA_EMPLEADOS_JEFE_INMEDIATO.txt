@@ -1,0 +1,62 @@
+ Procedure P_BUSCA_EMPLEADOS_JEFE_INMEDIATO (
+                          pv_filtro varchar,
+                          pv_tipo_busqueda varchar,
+                          pn_codigo_jefe_inmediato number,
+                          c_errores out ref_cursor,
+                          c_busca_emp out ref_cursor)         
+        AS
+            lv_error      varchar2(300);
+        BEGIN
+          
+          IF LENGTH(TRIM(pv_filtro)) > 0 then 
+        
+              IF pv_tipo_busqueda = 'COD' THEN
+                      open c_busca_emp for
+                          select * from NOM_EMPLEADOS
+                          where codigo_empleado=to_number(pv_filtro) AND FECHA_SALIDA IS NULL
+                          and CODIGO_CARGO_JEFEINM = pn_codigo_jefe_inmediato;
+                                
+                      open c_errores for
+                        select 'ok' from dual;
+              END IF;
+
+              IF pv_tipo_busqueda = 'CED' THEN
+                  open c_busca_emp for
+                          select * from NOM_EMPLEADOS
+                          where numero_identificacion=pv_filtro AND FECHA_SALIDA IS NULL
+                          and CODIGO_CARGO_JEFEINM = pn_codigo_jefe_inmediato;
+                                
+                      open c_errores for
+                        select 'ok' from dual;
+              END IF;
+
+              IF pv_tipo_busqueda = 'APE' THEN --Busca por fechas
+                  open c_busca_emp for
+                       select * from nom_empleados
+                         where mcli_apellido_pat || mcli_apellido_mat || mcli_nombres like '%'||pv_filtro || '%' AND FECHA_SALIDA IS NULL
+                         and CODIGO_CARGO_JEFEINM = pn_codigo_jefe_inmediato;         
+                        
+                      open c_errores for
+                        select 'ok' from dual;
+              END IF;
+          else 
+             
+             open c_busca_emp for
+                select * from NOM_EMPLEADOS
+                where FECHA_SALIDA IS NULL
+                and CODIGO_CARGO_JEFEINM = pn_codigo_jefe_inmediato;
+                                
+             open c_errores for
+                select 'ok' from dual;  
+          
+          end if;
+
+          if lv_error is not null then
+            open c_errores for 
+            select lv_error from dual;
+          end if;      
+        EXCEPTION WHEN others THEN
+          lv_error:='-p_busca_empleados- Error general<br> ' || sqlerrm;
+          open c_errores for 
+          select lv_error from dual;
+        END P_BUSCA_EMPLEADOS_JEFE_INMEDIATO;

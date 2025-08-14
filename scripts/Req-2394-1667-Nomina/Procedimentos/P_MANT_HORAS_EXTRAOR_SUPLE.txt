@@ -1,0 +1,68 @@
+PROCEDURE P_MANT_HORAS_EXTRAOR_SUPLE( pn_numero_solicitud in number,
+                                            PV_ACCION in varchar,
+                                            pn_codigo_usuario in number,
+                                            pn_codigo_empresa in number,
+                                            pn_codigo_empleado_Lider in number,
+                                            pn_codigo_empleado in number,
+                                            pn_Horas_Extraordinarias in number,
+                                            pn_horas_suplementarias in number,
+                                            pn_horas_nocturnas in number,
+                                            pv_solicitud_observaciones in varchar,
+                                            Pd_fecha in date,
+                                            pv_error out varchar)
+        AS
+          LN_EXISTE NUMBER:=0;
+        begin
+          If PV_ACCION = 'GRABAR' then
+              /*Select NVL(count(*), 0)
+              Into LN_EXISTE
+              From NOM_HORAS_EXTRAOR_SUPLE
+              Where codigo_empresa = pn_codigo_empresa
+              And numero_solicitud = pn_numero_solicitud;            
+                
+              If LN_EXISTE>0 then --?MODIFICA                            
+                Update NOM_HORAS_EXTRAOR_SUPLE
+                Set MCLI_FECHA_HORA_SIS = sysdate,
+                    CODIGO_USUARIO = pn_codigo_usuario,
+                    CODIGO_EMPRESA = pn_codigo_empresa,
+                    ESTADO = 'P',
+                    NUMERO_HORAS_EXTRAORDINARIA  = pn_Horas_Extraordinarias,
+                    NUMERO_HORAS_SUPLEMENTARIAS = pn_horas_suplementarias,
+                    SOLICITUD_OBSERVACIONES = pv_solicitud_observaciones
+                Where numero_solicitud = pn_numero_solicitud
+                and codigo_empleado_lider=pn_codigo_empleado_Lider
+                and codigo_empleado=pn_codigo_empleado
+                and FECHA_ROL = trunc(Pd_fecha);
+              END if; */-- Fin MODIFICA
+                
+              If LN_EXISTE = 0 then ---Nuevo
+                 insert into NOM_HORAS_EXTRAOR_SUPLE
+                 values(pn_numero_solicitud,
+                        sysdate,
+                        pn_codigo_usuario,
+                        pn_codigo_empresa,
+                        pn_codigo_empleado_lider,
+                        pn_codigo_empleado,
+                        pn_Horas_Extraordinarias,
+                        pn_horas_suplementarias,
+                        'P',
+                        pv_solicitud_observaciones,
+                        null,--aprobacion_observaciones
+                        NULL, --USUARIO AUTORIZA
+                        Pd_fecha,
+                        NULL,
+                        pn_horas_nocturnas);
+            end if;
+        END IF;      
+                 
+        If PV_ACCION = 'ELIMINAR' then
+            delete from NOM_HORAS_EXTRAOR_SUPLE 
+            Where numero_solicitud = pn_numero_solicitud
+            and codigo_empleado_lider=pn_codigo_empleado_Lider
+            and codigo_empleado=pn_codigo_empleado
+            and FECHA_ROL = trunc(Pd_fecha);
+        END IF;
+      EXCEPTION WHEN OTHERS THEN
+        PV_ERROR:=sqlerrm;
+      END P_MANT_HORAS_EXTRAOR_SUPLE;  
+      

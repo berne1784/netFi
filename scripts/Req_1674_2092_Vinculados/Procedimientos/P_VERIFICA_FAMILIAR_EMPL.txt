@@ -1,0 +1,170 @@
+--==REEMPLAZAR
+create or replace procedure P_VERIFICA_FAMILIAR_EMPL(PN_CODIGO_SOCIO IN NUMBER,
+                                                     PV_CEDULA       IN VARCHAR2,
+                                                     LV_MENSAJE      OUT VARCHAR2,
+                                                     PV_CODIGO_ERROR OUT VARCHAR2)
+IS
+  LV_CEDULA_SOCIO            VARCHAR2(20):=NULL;
+  Ln_ValorCupoDisponible     number(16,2):=0;
+  Ln_Existe                  number:=0;
+  ln_codigo_socio_vin        number:=0;
+  ln_codigo_persona          number:=0;
+  lv_descripcion_cargo       varchar2(50):=null;
+  lv_parentesco              varchar2(50):=null;
+  lv_nombre_empleado         varchar2(50):=null;
+  ln_valor_cupo_vin_global   number(16,2):=null;
+  Lv_Es_Vinculado            varchar2(50):=null;
+  ln_codigo_cargo            number:=0;
+
+  lv_vinculado               varchar2(1):=null;
+  lv_tipo_vinculado          varchar2(10):=null;
+  ln_codigo_empleado         number:=0;
+  ln_codigo_socio_emp        number:=0;
+BEGIN
+
+  Ln_ValorCupoDisponible :=0;
+  Ln_Existe :=0;
+
+   P_VALIDA_SOCIO_VINCULADO(pn_codigo_socio,--     in number,
+                           lv_vinculado,--        out varchar2,
+                           lv_tipo_vinculado,--   out varchar2,
+                           PV_CODIGO_ERROR --            out varchar2
+                           );
+  if PV_CODIGO_ERROR is null then
+    if lv_vinculado = 'S' then
+      Ln_Existe:=1;
+    else
+      Ln_Existe:=0;
+    end if;
+  else
+    return;
+  end if;
+
+  if Ln_Existe > 0 then
+    begin
+      P_VERIFICA_CUPO_VINCULADO(pn_codigo_socio,--pn_codigo_socio,--    in number,
+                                  0,
+                                  '',
+                                  0,--pn_valor_credito   in number,
+                                  'C',--pv_proceso         in varchar,
+                                  '',
+                                  Ln_ValorCupoDisponible,--pn_cupo_disponible out number,--C = CONSULTA, V = VALIDA
+                                  ln_valor_cupo_vin_global,
+                                  PV_CODIGO_ERROR --pv_error           out varchar2
+                                  );
+      if PV_CODIGO_ERROR is not null then
+        PV_CODIGO_ERROR:= 'MENSAJERIA: Error verifica cupo vinculado: ' || PV_CODIGO_ERROR;
+        return;
+      end if;
+    exception when others then
+      PV_CODIGO_ERROR:='Exception BD VERIFICA CUPO: ' || sqlerrm;
+      return;
+    end;
+
+    if lv_tipo_vinculado = 'EM' then
+      begin--Verificamos si el cargo de empledo es VINCULADO\
+        select nvl((select cargo_vinculado
+                from act_cargos
+                where codigo_cargo=nom_empleados.codigo_cargo),'N'), codigo_cargo
+        into Lv_Es_Vinculado, ln_codigo_cargo
+        from nom_empleados
+        where codigo_socio=pn_codigo_socio
+        and fecha_salida is null;
+
+        select descripcion
+        into lv_descripcion_cargo
+        from act_cargos
+        where codigo_cargo = ln_codigo_cargo;
+
+        lv_mensaje:= 'SOCIO VINCULADO: ' || 'El socio es empleado'  || ', quien tiene el cargo de  ' || lv_descripcion_cargo || ', el cupo disponible para operaciones vinculadas es de $'|| Ln_ValorCupoDisponible || ' Cupo Global Disponible: $' || ln_valor_cupo_vin_global ||'.<br>';
+        return;
+      EXCEPTION WHEN OTHERS THEN
+        Ln_Existe:=0;
+      end;
+
+      if Ln_Existe = 0 then
+        SELECT descripcion_campo
+        into lv_descripcion_cargo
+        FROM NOM_TABLAS_COMUNES
+        where codigo_tabla=13
+        and codigo_campo = (select tipo_cargo
+                            from Conf_Usuarios_Vincula_Riesgos
+                            where codigo_socio = PN_CODIGO_SOCIO);
+
+
+        lv_mensaje:= 'SOCIO VINCULADO: ' || 'El socio es empleado'  || ', quien tiene el cargo de  ' || lv_descripcion_cargo || ', el cupo disponible para operaciones vinculadas es de $'|| Ln_ValorCupoDisponible || ' Cupo Global Disponible: $' || ln_valor_cupo_vin_global ||'.<br>';
+      end if;
+    end if;
+
+    if lv_tipo_vinculado = 'FA' then
+      SELECT numero_identificacion
+      into LV_CEDULA_SOCIO
+      FROM vimacoop.pers_personas
+      WHERE codigo_persona=PN_CODIGO_SOCIO;
+
+      begin
+        select codigo_socio
+        into ln_codigo_socio_vin
+        from CRED_FAMILIA_EMPLEADOS
+        where ced_familiar_empl = LV_CEDULA_SOCIO
+        and rownum = 1;
+        Ln_Existe:=1;
+      exception when no_data_found then
+        Ln_Existe:=0;
+      end;
+
+      SELECT b.nombre parentesco,nombre_empleado, a.codigo_socio
+      into lv_parentesco, lv_nombre_empleado, ln_codigo_socio_emp
+      FROM  CRED_FAMILIA_EMPLEADOS a,
+            vimacoop.sifv_parentescos b
+      where a.codigo_parentesco=b.codigo_parentesco
+      and a.ced_familiar_empl = LV_CEDULA_SOCIO
+      and rownum=1
+      and a.estado = 'N';
+
+      select F_CARGO_ACTUAL_EMPLEADO(ln_codigo_socio_vin)
+      into lv_descripcion_cargo
+      from dual;
+
+      lv_mensaje:= 'FAMILIAR VINCULADO: ' || 'El socio es  ' || lv_parentesco || ' de ' || lv_nombre_empleado || ', quien tiene el cargo de ' || lv_descripcion_cargo || ', el cupo disponible para operaciones vinculadas es de $'|| Ln_ValorCupoDisponible || ' Cupo global Disponible $' || ln_valor_cupo_vin_global ||'.<br>';
+    end if;
+
+    if lv_tipo_vinculado = 'EN' then
+      begin
+        select codigo_empleado
+        into ln_codigo_empleado
+        from nom_empleados
+        where codigo_socio = PN_CODIGO_SOCIO
+        and fecha_salida is null;
+      exception when no_data_found then
+        ln_codigo_empleado:=0;
+      end;
+
+      begin
+        select codigo_cargo
+        into ln_codigo_cargo
+        from nom_empl_mov_personal_encargos
+        where codigo_empleado = ln_codigo_empleado
+        and fecha_hora_sis = (select max(fecha_hora_sis)
+                             from nom_empl_mov_personal_encargos
+                             where codigo_empleado = ln_codigo_empleado);
+      exception when others then
+        ln_codigo_cargo:=0;
+      end;
+
+      begin
+        select descripcion
+        into lv_descripcion_cargo
+        from act_cargos
+        where codigo_cargo=ln_codigo_cargo;
+      exception when no_data_found then
+        pv_codigo_error:='PROCEDIMIENTO : VERIFICA VINCULADO ENCARGO: <br>' || sqlerrm;
+        return;
+      end;
+
+      lv_mensaje:= 'SOCIO ENCARGO: ' || 'El socio '|| f_nombre_socio(PN_CODIGO_SOCIO) ||', quien tiene el encargo de ' || lv_descripcion_cargo || ', el cupo disponible para operaciones vinculadas es de $'|| Ln_ValorCupoDisponible || ' Cupo global Disponible: $' || ln_valor_cupo_vin_global ||'.<br>';
+    end if;
+  end if;
+EXCEPTION WHEN OTHERS THEN
+     PV_CODIGO_ERROR:='Ha ocurrido un error '||sqlerrm;
+end P_VERIFICA_FAMILIAR_EMPL;

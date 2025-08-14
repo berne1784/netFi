@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Solution_SBD" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Solution_SBD" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="Request_Structure_SBD">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="TRACE_SW" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TokenData" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XML_ADD" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XML_DATA" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="aba_adquirente" type="xs:int" />
+      <xs:element minOccurs="0" name="codigo_autorizacion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="codigo_terminal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="codigo_transaccion" type="xs:int" />
+      <xs:element minOccurs="0" name="dato_factura" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="datos_transaccion_original" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="fecha_hora_switch" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="fecha_transaccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="hora_transaccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="impuestos" type="xs:decimal" />
+      <xs:element minOccurs="0" name="indicador_reverso" type="xs:unsignedByte" />
+      <xs:element minOccurs="0" name="moneda" type="xs:short" />
+      <xs:element minOccurs="0" name="nombres" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="numero_contrato" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="numero_factura" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="operador" type="xs:int" />
+      <xs:element minOccurs="0" name="producto" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="referencia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="sbd_password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="sbd_usuario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="secuencia_adquirente" type="xs:int" />
+      <xs:element minOccurs="0" name="secuencia_switch" type="xs:int" />
+      <xs:element minOccurs="0" name="seguridad" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="servicio_bancario" type="xs:unsignedByte" />
+      <xs:element minOccurs="0" name="valor_pagado" type="xs:decimal" />
+      <xs:element minOccurs="0" name="valor_subtotal" type="xs:decimal" />
+      <xs:element minOccurs="0" name="valor_total" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Request_Structure_SBD" nillable="true" type="tns:Request_Structure_SBD" />
+  <xs:complexType name="Reply_Structure_SBD">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CEDULARUC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CODIGO_AUTORIZACION" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CODIGO_RESULTADO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="COD_PAGO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="COMISION" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DIRECCION" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FECHA_COMPENSACION" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FECHA_TRANSACCION" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FECHORA_SWITCH" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HORA_TRANSACCION" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MENSAJE" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NOMBRE" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PRODUCTO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SECUENCIA_ADQUIRENTE" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SECUENCIA_SWITCH" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TERMINAL" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TYPE_TRN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VALOR_TOTAL" type="xs:decimal" />
+      <xs:element minOccurs="0" name="XML_ADD" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XML_DATA" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XML_FACT" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XML_REPLY_CONSULTA" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XML_REPLY_PAGOS" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Reply_Structure_SBD" nillable="true" type="tns:Reply_Structure_SBD" />
+</xs:schema>

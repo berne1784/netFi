@@ -1,0 +1,271 @@
+PROCEDURE P_GRABA_VALIDA_TASA_EFEC_SEGME  (Pn_Codigo_Empresa         in number,
+                                           Pn_Numero_credito         in number,
+                                           PN_CODIGO_GRUPO           in number,
+                                           PN_TEA                    OUT NUMBER,
+                                           PN_TIR                    OUT NUMBER,
+                                           Pv_mensaje                out varchar,--mensaje informati
+                                           Pv_Error                  out varchar2 )
+  IS
+
+  --LV_TIPO_CARTERA       VARCHAR2(150):=NULL;
+  LN_TIPO_CARTERA       number:=0;
+  ln_suma_codigo_grupo number :=0;
+  PN_CODIGO_PRODUCTO   number;
+  ln_ingreso_ventas    number(16,2) :=0;
+  ln_existe_ventas     number(16,2) :=0;
+  LN_TEA number(16,2) :=0;
+  LN_TIPO_CREDITO  number;
+  LN_CODIGO_SUBSEGMENTO   number:=0;
+  LV_CREDITO_REESTRUCTURADO  VARCHAR2(1):=null;
+  LN_VENTA_ANUAL_MAXIMO number:=0;
+  LN_NUMERO_CREDITO_ANTERIOR number:=0;
+  Ln_monto_acreditado        number:=0;
+  ln_saldo_capital           number;
+  ln_mensaje_inf_seg         number;   
+
+  BEGIN  
+    
+   
+   
+   ---------------------------
+    
+    select c.CREDITO_REESTRUCTURADO,c.monto_acreditado,
+    nvl((select to_char(max(vv.numero_credito)) from cred_creditos_novados vv
+         where vv.numero_credito_novado = c.numero_credito 
+         and vv.saldo_capital_pendiente in ( 
+          select max(cv.saldo_capital_pendiente) from cred_creditos_novados cv
+              where cv.numero_credito_novado = c.numero_credito 
+           )
+         )
+         ,C.DOCUMENTO_ANTERIOR_CREDITO
+         )
+     into LV_CREDITO_REESTRUCTURADO,Ln_monto_acreditado,LN_NUMERO_CREDITO_ANTERIOR
+    from cred_creditos c
+    where c.numero_credito = Pn_Numero_credito;
+    
+    ----------
+    
+    select sum(v.capitalcal) into ln_saldo_capital from cred_tabla_amortiza_variable v
+    where v.numero_credito in (
+                select vv.numero_credito
+                from cred_creditos_novados vv
+                where vv.numero_credito_novado = Pn_Numero_credito
+               )
+   and v.estadocal = 'P';
+   
+   if Ln_monto_acreditado > nvl(ln_saldo_capital,0) and ln_saldo_capital >0 then
+       PV_ERROR:='El valor del monto del credito supera el saldo capital pendientes de los creditos novados... ';
+       return;
+   end if;
+    ----------
+    
+    IF LV_CREDITO_REESTRUCTURADO IN ('E','F') THEN
+      IF LV_CREDITO_REESTRUCTURADO IN ('E') THEN
+       ln_suma_codigo_grupo :=20;
+      ELSE 
+       ln_suma_codigo_grupo :=40;
+      END IF;
+      
+      IF LENGTH(PN_CODIGO_GRUPO)<> 2 THEN 
+        PV_ERROR:='Verificar la parametrizacion segmento del credito'
+        || CASE WHEN LV_CREDITO_REESTRUCTURADO = 'E' THEN 'REEESTRUCTURADO' 
+                WHEN LV_CREDITO_REESTRUCTURADO = 'F' THEN 'REFINACIADO' 
+           END;
+       RETURN;
+      END IF; 
+    END IF ;
+    
+      ----PROCEDIMIENTO PARA VALIDAR TASA EFECTIVA EN BASE A NIVEL DE VENTAS CREDITOS MICROCREDITO--
+     ----------------------------------------------------------------------------------------------  
+    ----- cambio 27/04/2021----
+    IF PN_CODIGO_GRUPO in(1,21,41,4,24,44) THEN
+    
+    select sum(nvl(INGRESOS_VENTAS_CONTADO,0)) *12,-- CONSIDERE ANUAL
+            count(*)
+      into  ln_ingreso_ventas ,ln_existe_ventas
+    from cred_info_financiera_credito c
+    where c.numero_credito = PN_NUMERO_CREDITO;
+    
+    if nvl(ln_existe_ventas,0) = 0 then
+       PV_ERROR:='No existe ingresado ningun registro en nivel de ventas ... ';
+       return;
+    end if;
+    
+    SELECT MAX(RANGOFINAL_VENTA_ANUAL) INTO LN_VENTA_ANUAL_MAXIMO 
+    FROM BCE_SEG_OPER_CREDITOS
+    WHERE CODIGO_SEGMENTO = Pn_Codigo_Grupo - ln_suma_codigo_grupo;
+    
+    IF NVL(ln_existe_ventas,0) > LN_VENTA_ANUAL_MAXIMO THEN
+       PV_ERROR:='El nivel de ventas es superior a lo permitido por el banco central ... ';
+       RETURN;
+    END IF;  
+
+   ELSE
+      
+      SELECT SUM(VALOR) INTO ln_ingreso_ventas  
+      FROM CRED_INGRESOS_EGRESOS_CREDITO
+      WHERE NUMERO_CREDITO = PN_NUMERO_CREDITO 
+      AND TIPO = 'I';
+      
+      if nvl(ln_ingreso_ventas,0) = 0 then
+         PV_ERROR:='No existe ingresado ningun valor de ingresos en Flujo de Caja ... ';
+         return;
+      end if;
+   END IF;  
+   
+   IF LV_CREDITO_REESTRUCTURADO IN ('E','F','V') THEN
+    
+    BEGIN 
+     SELECT C.CODIGO_SUBGRUPO INTO LN_CODIGO_SUBSEGMENTO
+     FROM CRED_CREDITOS C
+     WHERE C.NUMERO_CREDITO = LN_NUMERO_CREDITO_ANTERIOR;
+     
+    EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+      LN_CODIGO_SUBSEGMENTO:=0;
+    END;
+     
+    SELECT  TEA_BC,CODIGO  INTO LN_TEA,LN_TIPO_CARTERA 
+    FROM bce_seg_oper_creditos b
+    WHERE CODIGO_SEGMENTO = Pn_Codigo_Grupo - ln_suma_codigo_grupo
+    AND B.codigo_subgrupo = LN_CODIGO_SUBSEGMENTO;
+  
+   ELSE   
+  
+   BEGIN 
+     SELECT  CODIGO , codigo_subgrupo
+        INTO LN_TIPO_CARTERA , LN_CODIGO_SUBSEGMENTO
+        FROM bce_seg_oper_creditos b
+        WHERE CODIGO_SEGMENTO = Pn_Codigo_Grupo - ln_suma_codigo_grupo
+        AND 
+        (
+         (Pn_Codigo_Grupo  - ln_suma_codigo_grupo) not in (1,4)
+         OR( (Pn_Codigo_Grupo  - ln_suma_codigo_grupo) in (1,4) and nvl(ln_ingreso_ventas,0)  BETWEEN b.rangoinicial_venta_anual and b.rangofinal_venta_anual)
+        )
+        AND CODIGO_OPERACION not in('MG');
+        
+     EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+        ln_suma_codigo_grupo :=0;
+    END ;  
+
+   BEGIN
+      SELECT CODIGO,TEA_BC 
+       INTO LN_TIPO_CARTERA,ln_tea
+       FROM bce_seg_oper_creditos
+       WHERE ( CODIGO_SEGMENTO, CODIGO) IN (SELECT CODIGO_GRUPO,CODIGO FROM BCE_SEG_OPER_AGRICOLA AG
+                                            WHERE AG.CODIGO_PRODUCTO = PN_CODIGO_PRODUCTO
+                                            AND AG.CODIGO_GRUPO =Pn_Codigo_Grupo-ln_suma_codigo_grupo)
+        AND CODIGO_OPERACION  in('MG');
+   EXCEPTION
+   WHEN NO_DATA_FOUND THEN
+    BEGIN
+        SELECT CODIGO ,TEA_BC , codigo_subgrupo
+        INTO LN_TIPO_CARTERA, ln_tea , LN_CODIGO_SUBSEGMENTO
+        FROM bce_seg_oper_creditos b
+        WHERE CODIGO_SEGMENTO = Pn_Codigo_Grupo - ln_suma_codigo_grupo
+        AND 
+        (
+         (Pn_Codigo_Grupo  - ln_suma_codigo_grupo) not in (1,4)
+         OR( (Pn_Codigo_Grupo  - ln_suma_codigo_grupo) in (1,4) and nvl(ln_ingreso_ventas,0)  BETWEEN b.rangoinicial_venta_anual and b.rangofinal_venta_anual)
+        )
+        AND CODIGO_OPERACION not in('MG');
+      
+    EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+       if  Pn_Codigo_Grupo - ln_suma_codigo_grupo = 4 then
+        if ln_ingreso_ventas >300000 then
+           PV_ERROR:='No existe el rango de ingreso Ventas supera los 300.000 dispuesto por el Banco Central... ';
+         else 
+          PV_ERROR:='No existe configurado el segmento de credito en la tabla bce_seg_oper_creditos ... ';
+         end if;  
+       else 
+        PV_ERROR:='No existe configurado el segmento de credito en la tabla bce_seg_oper_creditos ... ';
+       end if;
+       RETURN;
+      END;  
+     END;
+   
+  END IF;---CREDITO ANTERIOR;
+     
+  
+    P_TEA(PN_NUMERO_CREDITO,PN_TEA,PN_TIR,PV_ERROR);
+    
+    PN_TEA:=ROUND(PN_TEA*100,2);
+    PN_TIR:=ROUND(PN_TIR*100,2);
+
+    --validacion TEA BANCO CENTRAL
+    IF (NVL(PN_TEA,0) > nvl(ln_tea,0)) THEN
+      PV_ERROR:='Del Credito Actual supera el porcentaje del valor del TEA BANCO CENTRAL '||PN_TEA;
+      RETURN;
+    END IF;
+    
+    INSERT INTO CRED_REGISTRA_TASA_TIR_TEA VALUES (PN_CODIGO_EMPRESA,PN_NUMERO_CREDITO,PN_TEA,PN_TIR,CURRENT_DATE);
+    INSERT INTO CRED_REGISTRA_SEGMENTO_CRED_BC VALUES (PN_CODIGO_EMPRESA,PN_NUMERO_CREDITO,LN_TIPO_CARTERA,PN_CODIGO_GRUPO,CURRENT_DATE);
+    
+    UPDATE Cred_Creditos c set c.codigo_subgrupo = LN_CODIGO_SUBSEGMENTO
+    WHERE numero_credito=  Pn_Numero_credito
+    and c.codigo_subgrupo <> LN_CODIGO_SUBSEGMENTO
+    and c.codigo_grupo in (1,21,41,4,24,44);
+   
+  
+  ----req # 3102-------------
+   insert into  cred_mensaje_informativo_seguro
+   
+   select codigo_conyuge,c.numero_credito, 
+   (select sum(v.capitalcal) from cred_tabla_amortiza_variable v
+    where v.numero_credito = c.numero_credito
+    and v.estadocal = 'P'
+   )as capital,Pn_Numero_credito
+   
+   from cred_creditos c 
+   inner join 
+    (
+    select
+      (case when p.codigo_estado_civil in(1,5) then 
+         (select codigo_conyuge 
+          from vimacoop.pers_personas_naturales  n
+          where n.codigo_persona= p.codigo_persona
+         )
+       end 
+      ) as codigo_conyuge
+    from vimacoop.pers_personas_naturales p, cred_creditos cd
+    where p.codigo_persona = cd.codigo_socio
+    and cd.numero_credito = Pn_Numero_credito
+   )cony on cony.codigo_conyuge = c.codigo_socio
+   where c.estado_cred = 'L'
+   and c.codigo_producto not in (15,33)
+   
+   union 
+   
+   select c.codigo_socio,c.numero_credito, 
+   (select sum(v.capitalcal) from cred_tabla_amortiza_variable v
+    where v.numero_credito = c.numero_credito
+    and v.estadocal = 'P'
+   )as capital,c.numero_credito
+   
+   from cred_creditos c 
+   inner join vimacoop.pers_personas_naturales p on p.codigo_persona = c.codigo_socio 
+   where c.numero_credito = Pn_Numero_credito
+   and c.codigo_producto not in (15,33)
+   and c.estado_cred = 'L';
+   ----------
+    begin
+     select count(numero_credito_liq) into ln_mensaje_inf_seg  from cred_mensaje_informativo_seguro inf
+     where inf.numero_credito_liq = Pn_Numero_credito
+     group by numero_credito_liq
+     having sum(inf.saldo_capital)>= 4000.1;
+   exception when no_data_found then
+    ln_mensaje_inf_seg :=0;
+   end; 
+  
+   if ln_mensaje_inf_seg > 0 then
+    Pv_mensaje := 'obligatoriedad de llenar el formulario de declaración de salud';
+   end if;
+   
+   
+  EXCEPTION WHEN OTHERS THEN
+    PV_ERROR:= 'Error.'|| 'P_GRABA_VALIDA_TASA_EFEC_SEGME'||sqlerrm;
+    ROLLBACK;
+       
+  END P_GRABA_VALIDA_TASA_EFEC_SEGME;

@@ -1,0 +1,75 @@
+PROCEDURE P_ACTUALIZACION_TASA_POLIZAS (pn_rango_incial        in number, 
+                                          pn_rango_final         in number, 
+                                          pn_tasa                in number,
+                                          pn_dias_inicio         in number, 
+                                          pn_dias_fin            in number,
+                                          pn_rango_incial_ant    in number, 
+                                          pn_rango_final_ant     in number, 
+                                          pn_tasa_ant            in number,
+                                          pn_dias_inicio_anterior in number, 
+                                          pn_dias_fin_anterior    in number,
+                                          pn_tipo_persona        in number, 
+                                          pn_usuario             in number,
+                                          pv_error               out varchar2)
+  IS 
+  BEGIN
+    
+  
+     
+     INSERT INTO COOPCREA.CONF_INVERSION_RANGO_CALC_INT_AUDI 
+     SELECT CIRCI.RANGO_INICIAL,
+           CIRCI.RANGO_FINAL,
+           CIRCI.TIPO,
+           CIRCI.PERIODICIDAD,
+           CIRCI.FECHA_VIGENCIA_INICIAL,
+           CIRCI.BASE_CALCULO1,
+           CIRCI.BASE_CALCULO2,
+           CIRCI.CODIGO_EMPRESA,
+           CIRCI.CODIGO_PRODUCTO,
+           CIRCI.CODIGO_CAPTA_VISTA,
+           CIRCI.CODIGO_RANGO,
+           CIRCI.CODIGO_ACT_FINANCIERA,
+           CIRCI.CODIGO_MONEDA,
+           CIRCI.FECHA_VIGENCIA_FINAL,
+           CIRCI.DIAS_INT_INI,
+           CIRCI.DIAS_INT_FIN,
+           CIRCI.TASA,
+           CIRCI.SING_TIPO_PERSONA,
+           CIRCI.CLASE_POLIZA,
+           pn_usuario,
+           SYSDATE
+    FROM COOPCREA.CONF_INVERSION_RANGO_CALC_INT CIRCI
+    WHERE EXTRACT(YEAR FROM CIRCI.FECHA_VIGENCIA_FINAL) = 
+    (
+    SELECT MAX(EXTRACT(YEAR FROM FECHA_VIGENCIA_FINAL))
+    FROM COOPCREA.CONF_INVERSION_RANGO_CALC_INT 
+    )
+    AND  CIRCI.RANGO_INICIAL = pn_rango_incial_ant 
+    AND   CIRCI.RANGO_FINAL = pn_rango_final_ant
+    AND   CIRCI.TASA =  pn_tasa_ant
+    AND   CIRCI.DIAS_INT_INI = pn_dias_inicio_anterior 
+    AND   CIRCI.DIAS_INT_FIN = pn_dias_fin_anterior
+    AND   CIRCI.SING_TIPO_PERSONA = pn_tipo_persona;
+  
+    
+    update COOPCREA.CONF_INVERSION_RANGO_CALC_INT CIRCI set CIRCI.RANGO_INICIAL = pn_rango_incial, 
+                                                           CIRCI.RANGO_FINAL = pn_rango_final, 
+                                                           CIRCI.TASA =  pn_tasa, 
+                                                           CIRCI.DIAS_INT_INI = pn_dias_inicio, 
+                                                           CIRCI.DIAS_INT_FIN = pn_dias_fin
+   WHERE CIRCI.RANGO_INICIAL = pn_rango_incial_ant 
+   AND   CIRCI.RANGO_FINAL = pn_rango_final_ant
+   AND   CIRCI.TASA =  pn_tasa_ant
+   AND   CIRCI.DIAS_INT_INI = pn_dias_inicio_anterior 
+   AND   CIRCI.DIAS_INT_FIN = pn_dias_fin_anterior
+   AND   CIRCI.SING_TIPO_PERSONA = pn_tipo_persona
+   AND EXTRACT(YEAR FROM CIRCI.FECHA_VIGENCIA_FINAL) = 
+    (
+    SELECT MAX(EXTRACT(YEAR FROM FECHA_VIGENCIA_FINAL))
+    FROM COOPCREA.CONF_INVERSION_RANGO_CALC_INT 
+    );
+      
+       
+  EXCEPTION WHEN OTHERS THEN 
+    pv_error:='Error al actualizar tasa interes '||sqlerrm;
+  END P_ACTUALIZACION_TASA_POLIZAS;

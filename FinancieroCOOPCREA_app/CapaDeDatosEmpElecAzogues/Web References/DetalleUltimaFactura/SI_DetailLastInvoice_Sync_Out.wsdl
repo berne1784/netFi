@@ -1,0 +1,779 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:p1="urn:cisnergia.gob.ec:cashpoint:sapisu:detaillastinvoice" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" name="SI_DetailLastInvoice_Sync_Out" targetNamespace="urn:cisnergia.gob.ec:cashpoint:sapisu:detaillastinvoice" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation />
+  <wsp:UsingPolicy wsdl:required="true" />
+  <wsp:Policy wsu:Id="OP_SI_DetailLastInvoice_Sync_Out" />
+  <wsdl:types>
+    <xsd:schema xmlns="urn:cisnergia.gob.ec:cashpoint:sapisu:detaillastinvoice" xmlns:p5="urn:cisnergia.gob.ec:cashpoint:sapisu:CashPointClosingDocumentERPCancelNotification" targetNamespace="urn:cisnergia.gob.ec:cashpoint:sapisu:detaillastinvoice" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="urn:cisnergia.gob.ec:cashpoint:sapisu:CashPointClosingDocumentERPCancelNotification" />
+      <xsd:element name="FM_Fault">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="standard" type="p1:ExchangeFaultData" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="MT_detaillastinvoice_In" type="p1:DT_detaillastinvoice_In" />
+      <xsd:element name="MT_detaillastinvoice_Out" type="p1:DT_detaillastinvoice_Out" />
+      <xsd:complexType name="DT_detaillastinvoice_Out">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b0437580a74c11e6c661000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+          <xsd:element name="MessageHeader" type="p5:BusinessDocumentMessageHeader">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">e75d176da74c11e6b3425410c0fb7a01</xsd:appinfo>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="CashPointDetailLastInvoice">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">e75d176fa74c11e686b35410c0fb7a01</xsd:appinfo>
+            </xsd:annotation>
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="CashPointReferenceID" type="p5:BusinessTransactionDocumentID" />
+                <xsd:element name="CashPointOfficeReferenceID" type="p5:BusinessTransactionDocumentID" />
+                <xsd:element name="SelectionCAorLegacy">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">e75d176ea74c11e6820d5410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="20" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ExchangeFaultData">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">016e6a44a68311e6bf3e000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+          <xsd:element name="faultText" type="xsd:string" />
+          <xsd:element minOccurs="0" name="faultUrl" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="faultDetail" type="p1:ExchangeLogData" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ExchangeLogData">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">0175d77aa68311e69f02000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="severity" type="xsd:string" />
+          <xsd:element name="text" type="xsd:string" />
+          <xsd:element minOccurs="0" name="url" type="xsd:string" />
+          <xsd:element minOccurs="0" name="id" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="DT_detaillastinvoice_In">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">564a7b79a85411e69774000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="Detail_Last_Invoice">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">bb1bca098e3311e5a4cf863a4bcb05e4</xsd:appinfo>
+            </xsd:annotation>
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="CuentaActiva">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">5567b9caa75c11e68f755410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="1" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="NumeroMedidor">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">bb1bca048e3311e5b85f863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="18" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="DireccionServicio">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">bb1bca058e3311e59373863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="80" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="DirDistrCant">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">5567b9cba75c11e695515410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="80" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="ValConsumoKWh">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">0477fb6e12c711e6b3ed863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="46" />
+                      <xsd:fractionDigits value="14" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="LecturaActual">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">bb1bca068e3311e592aa863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="46" />
+                      <xsd:fractionDigits value="14" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="ClienteHorario">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">5567b9cca75c11e69d6b5410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="16" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MesesPendientes">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">706380299e9511e5a9f65410c0fb7a02</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:int">
+                      <xsd:totalDigits value="10" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MontoEnergia">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">5567b9cea75c11e6b2555410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MontoSubsidios">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">bb1bca088e3311e596ce863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MontoComerc">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594019b9a68d11e6cd445410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MontoAlumbrado">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048f3a68d11e68f165410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="TotalSEyAP">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048f4a68d11e6a3275410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="TotalPendientes">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048f5a68d11e69dd85410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MontoBomberos">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048f6a68d11e6b4755410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MontoBasura">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048f7a68d11e6c7b35410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="TotalTerceros">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048f8a68d11e69da75410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="TotalElectricidad">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048f9a68d11e69cf65410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="TotalPagar">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048faa68d11e689c45410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MontoCoccionElect">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048fba68d11e691785410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MontoCalentAgua">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">5567cea4a75c11e68ee25410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MontoTarifaElectrica">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048fca68d11e6b6325410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element name="MontoTarifaDignidad">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">594048fda68d11e6b87f5410c0fb7a01</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:decimal">
+                      <xsd:totalDigits value="15" />
+                      <xsd:fractionDigits value="2" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="Return">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">87a032f8117a11e69084863a4bcb05e4</xsd:appinfo>
+            </xsd:annotation>
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element minOccurs="0" name="Type">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a00b7d117a11e6cb48863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="1" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Id">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a00b7e117a11e68fd0863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="20" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Number">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a00b7f117a11e6917b863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="3" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Message">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032ed117a11e6b8db863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="220" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Log_No">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032ee117a11e68012863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="20" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Log_Msg_No">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032ef117a11e6b529863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="6" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Message_V1">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032f0117a11e6a8cc863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="50" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Message_V2">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032f1117a11e6b639863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="50" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Message_V3">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032f2117a11e6bcb6863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="50" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Message_V4">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032f3117a11e6c7fa863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="50" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Parameter">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032f4117a11e6aa91863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="32" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Row">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032f5117a11e68af1863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:int">
+                      <xsd:maxInclusive value="10" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="Field">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032f6117a11e6c895863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="30" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="SYSTEM">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">87a032f7117a11e69338863a4bcb05e4</xsd:appinfo>
+                  </xsd:annotation>
+                  <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                      <xsd:maxLength value="10" />
+                    </xsd:restriction>
+                  </xsd:simpleType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema xmlns="urn:cisnergia.gob.ec:cashpoint:sapisu:CashPointClosingDocumentERPCancelNotification" targetNamespace="urn:cisnergia.gob.ec:cashpoint:sapisu:CashPointClosingDocumentERPCancelNotification" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:simpleType name="BusinessDocumentMessageIDContent">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/TextID">6403f33089b411da922c0007e9102256</xsd:appinfo>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b6ffc62d5c8711e5a321000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="35" />
+          <xsd:minLength value="1" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="PartyInternalIDContent">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/TextID">e71e447061ce11dcb4dd0017a4aa3b42</xsd:appinfo>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b72188e15c8711e5cd51000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:token">
+          <xsd:minLength value="1" />
+          <xsd:maxLength value="32" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="PartyStandardIDContent">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/TextID">e806f6c061ce11dcc1d20017a4aa3b42</xsd:appinfo>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b719de965c8711e5bde5000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:token">
+          <xsd:maxLength value="13" />
+          <xsd:minLength value="1" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="DateTime">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/TextID">e81db31061ce11dcb7850017a4aa3b42</xsd:appinfo>
+          <xsd:documentation xml:lang="EN">"DateTime" ist der genaue Zeitstempel eines kalendermäßigen Tages.</xsd:documentation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b6d38cbf5c8711e581a2000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:dateTime" />
+      </xsd:simpleType>
+      <xsd:simpleType name="BusinessTransactionDocumentIDContent">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/TextID">e6b5bea061ce11dcb41c0017a4aa3b42</xsd:appinfo>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b715e9185c8711e598d3000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:token">
+          <xsd:minLength value="1" />
+          <xsd:maxLength value="35" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="BusinessDocumentMessageID">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="DE">Eine BusinessDocumentMessageID ist ein eindeutiger, durch die sendende betriebswirtschaftliche Applikation vergebener Identifikator eines betriebswirtschaftlichen Dokuments in einer (technischen) Nachricht.</xsd:documentation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b6dc76c05c8711e589b0000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+          <xsd:extension base="BusinessDocumentMessageIDContent">
+            <xsd:attribute name="schemeID">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">e8fd18a0954611d89e24d71b93cc14a9</xsd:appinfo>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:token">
+                  <xsd:minLength value="1" />
+                  <xsd:maxLength value="60" />
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:attribute>
+            <xsd:attribute name="schemeAgencyID">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">aa8e8aa1954511d88f1fd71b93cc14a9</xsd:appinfo>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:token">
+                  <xsd:minLength value="1" />
+                  <xsd:maxLength value="60" />
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:attribute>
+            <xsd:attribute name="schemeAgencySchemeAgencyID">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">aa8e8aa2954511d89ab7d71b93cc14a9</xsd:appinfo>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:token">
+                  <xsd:minLength value="1" />
+                  <xsd:maxLength value="3" />
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:attribute>
+          </xsd:extension>
+        </xsd:simpleContent>
+      </xsd:complexType>
+      <xsd:complexType name="BusinessTransactionDocumentID">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/TextID">e795e57061ce11dca7d60017a4aa3b42</xsd:appinfo>
+          <xsd:documentation xml:lang="EN">Eindeutige Identifikation eines Belegs</xsd:documentation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b6f9bd805c8711e59243000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+          <xsd:extension base="BusinessTransactionDocumentIDContent">
+            <xsd:attribute name="schemeID">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">3bfe4050d7c011d7b08cef820a14170d</xsd:appinfo>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:token">
+                  <xsd:maxLength value="60" />
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:attribute>
+            <xsd:attribute name="schemeAgencyID">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">3bfe4051d7c011d7c7afef820a14170d</xsd:appinfo>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:token">
+                  <xsd:maxLength value="60" />
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:attribute>
+            <xsd:attribute name="schemeAgencySchemeID">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">3bfe4052d7c011d79477ef820a14170d</xsd:appinfo>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:token">
+                  <xsd:maxLength value="60" />
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:attribute>
+            <xsd:attribute name="schemeAgencySchemeAgencyID">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">3bfe4053d7c011d78233ef820a14170d</xsd:appinfo>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:token">
+                  <xsd:maxLength value="3" />
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:attribute>
+          </xsd:extension>
+        </xsd:simpleContent>
+      </xsd:complexType>
+      <xsd:complexType name="PartyInternalID">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/TextID">e7f9141061ce11dcc3bb0017a4aa3b42</xsd:appinfo>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b70aaf785c8711e59559000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+          <xsd:extension base="PartyInternalIDContent">
+            <xsd:attribute name="schemeID">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">7694bee0088211d88318e5520a123220</xsd:appinfo>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:token">
+                  <xsd:minLength value="1" />
+                  <xsd:maxLength value="60" />
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:attribute>
+            <xsd:attribute name="schemeAgencyID">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">7694bee1088211d882f1e5520a123220</xsd:appinfo>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:token">
+                  <xsd:minLength value="1" />
+                  <xsd:maxLength value="60" />
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:attribute>
+          </xsd:extension>
+        </xsd:simpleContent>
+      </xsd:complexType>
+      <xsd:complexType name="PartyStandardID">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b705dbf55c8711e59bcf000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+          <xsd:extension base="PartyStandardIDContent">
+            <xsd:attribute name="schemeAgencyID" use="required">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">d4f0f1d0e91e11d78f54c7720a140b19</xsd:appinfo>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:token">
+                  <xsd:minLength value="1" />
+                  <xsd:maxLength value="3" />
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:attribute>
+          </xsd:extension>
+        </xsd:simpleContent>
+      </xsd:complexType>
+      <xsd:complexType name="BusinessDocumentMessageHeaderParty">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/TextID">827e3a0089b411daa61af6b10a122f84</xsd:appinfo>
+          <xsd:documentation xml:lang="DE">BusinessDocumentMessageHeaderParty sind allgemeine Informationen zu einer Partei, die für das Versenden oder Empfangen eines BusinessDocuments auf der betriebswirtschaftlichen Anwendungsebene verantwortlich ist. BusinessDocumentMessageHeaderParty bei</xsd:documentation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b6e7f4b65c8711e59dc9000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="InternalID" type="PartyInternalID">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">c35c9910954411d8b532d71b93cc14a9</xsd:appinfo>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="StandardID" type="PartyStandardID">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">c35c9911954411d8a295d71b93cc14a9</xsd:appinfo>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="BusinessDocumentMessageHeader">
+        <xsd:annotation>
+          <xsd:appinfo source="http://sap.com/xi/TextID">661bd6b089b411da93820007e9102256</xsd:appinfo>
+          <xsd:documentation xml:lang="DE">Ein BusinessDocumentMessageHeader besteht aus bwl. Informationen aus Sicht der sendenden Applikation zur Identifizierung eines betriebswirtschaftlichen Dokuments (Instanz) innerhalb einer (technischen) Nachricht (gegebenenfalls mit Referenz auf eine</xsd:documentation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">b6c95c055c8711e5a567000002f16d8a</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+          <xsd:element name="ID" type="BusinessDocumentMessageID">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">151ee290954411d8c7ced71b93cc14a9</xsd:appinfo>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="ReferenceID" type="BusinessDocumentMessageID">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">151ee291954411d8b641d71b93cc14a9</xsd:appinfo>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="CreationDateTime" type="DateTime">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">151ee292954411d88b5dd71b93cc14a9</xsd:appinfo>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="SenderParty" type="BusinessDocumentMessageHeaderParty">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">151ee293954411d891b7d71b93cc14a9</xsd:appinfo>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="RecipientParty" type="BusinessDocumentMessageHeaderParty">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">151ee294954411d8ba26d71b93cc14a9</xsd:appinfo>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="MT_detaillastinvoice_Out">
+    <wsdl:documentation />
+    <wsdl:part name="MT_detaillastinvoice_Out" element="p1:MT_detaillastinvoice_Out" />
+  </wsdl:message>
+  <wsdl:message name="MT_detaillastinvoice_In">
+    <wsdl:documentation />
+    <wsdl:part name="MT_detaillastinvoice_In" element="p1:MT_detaillastinvoice_In" />
+  </wsdl:message>
+  <wsdl:message name="FM_Fault">
+    <wsdl:documentation />
+    <wsdl:part name="FM_Fault" element="p1:FM_Fault" />
+  </wsdl:message>
+  <wsdl:portType name="SI_DetailLastInvoice_Sync_Out">
+    <wsdl:documentation />
+    <wsdl:operation name="SI_DetailLastInvoice_Sync_Out">
+      <wsdl:documentation />
+      <wsp:Policy>
+        <wsp:PolicyReference URI="#OP_SI_DetailLastInvoice_Sync_Out" />
+      </wsp:Policy>
+      <wsdl:input message="p1:MT_detaillastinvoice_Out" />
+      <wsdl:output message="p1:MT_detaillastinvoice_In" />
+      <wsdl:fault name="FM_Fault" message="p1:FM_Fault" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SI_DetailLastInvoice_Sync_OutBinding" type="p1:SI_DetailLastInvoice_Sync_Out">
+    <binding transport="http://schemas.xmlsoap.org/soap/http" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+    <wsdl:operation name="SI_DetailLastInvoice_Sync_Out">
+      <operation soapAction="http://sap.com/xi/WebService/soap1.1" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <wsdl:input>
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </wsdl:input>
+      <wsdl:output>
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </wsdl:output>
+      <wsdl:fault name="FM_Fault">
+        <fault use="literal" name="FM_Fault" namespace="" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SI_DetailLastInvoice_Sync_OutService">
+    <wsdl:port name="SI_DetailLastInvoice_Sync_OutPort" binding="p1:SI_DetailLastInvoice_Sync_OutBinding">
+      <address location="https://172.30.160.12:443/XISOAPAdapter/MessageServlet?senderParty=&amp;senderService=BS_EXTCASH_PRD&amp;receiverParty=&amp;receiverService=&amp;interface=SI_DetailLastInvoice_Sync_Out&amp;interfaceNamespace=urn:cisnergia.gob.ec:cashpoint:sapisu:detaillastinvoice" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

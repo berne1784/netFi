@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:tns="http://www.bce.fin.ec/srr/fault" elementFormDefault="qualified" targetNamespace="http://www.bce.fin.ec/srr/fault" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:element name="Error" type="tns:Error" />
+  <xsd:complexType name="Error">
+    <xsd:sequence>
+      <xsd:element minOccurs="1" maxOccurs="1" name="Code" type="xsd:string" />
+      <xsd:element minOccurs="1" maxOccurs="1" name="Description" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

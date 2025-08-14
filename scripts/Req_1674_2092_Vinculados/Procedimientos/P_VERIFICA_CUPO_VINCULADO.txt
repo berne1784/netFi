@@ -1,0 +1,282 @@
+--==NUEVO PROCEDIMIENTO
+create or replace procedure P_VERIFICA_CUPO_VINCULADO(pn_codigo_socio    in number,
+                                                      pn_numero_credito  in number,
+                                                      pv_estado_cred     in varchar2,
+                                                      pn_valor_credito   in number,
+                                                      pv_proceso         in varchar,--C = CONSULTA, V = VALIDA
+                                                      pv_modulo          in varchar2,
+                                                      pn_cupo_disponible out number,
+                                                      pn_cupo_dispo_glo  out number,
+                                                      pv_error           out varchar2)
+is
+  Ln_Existe                    number:=0;
+  Ln_ValorCupoCred_ind         number(16,2):=0;
+  --ld_fecha_reg_vinculado       date:=null;
+  ln_cupo_utilizado            number(16,2):=0;
+  ln_valor_tc                  number(16,2):=0;
+  ln_suma_tot_viculados        number(16,2):=0;
+  ln_cupo_disponible           number(16,2):=0;
+  Ln_ValorCupoCred_grup        number(16,2):=0;
+  ln_cupo_utizado_grup         number(16,2):=0;
+  ln_valor_tc_grup             number(16,2):=0;
+  ln_suma_tot_cupo_uti_grup    number(16,2):=0;
+  ln_cupo_disp_grup            number(16,2):=0;
+  ln_suma_cred_pend            number(16,2):=0;
+  ln_codigo_empleado           number:=0;
+  ld_fecha_ini_encargo         date:=null;
+  ld_fecha_fin_encargo         date:=null;
+  ln_codigo_cargo              number:=0;
+  Lv_Es_Vinculado              varchar2(10):=null;
+  lv_mcli_numero_id            varchar2(20):=null;
+  ln_codigo_socio_vin          number:=0;
+  ln_existe_fam                number:=0;
+  ln_suma_tot_cred_fam         number(16,2):=0;
+  lv_encargo_vigente           varchar2(1):='N';
+  ln_suma_cred_pend_glo        number(16,2):=0;
+
+  lv_vinculado                 varchar2(1):=null;
+  lv_tipo_vinculado            varchar2(10):=null;
+  ln_suma_tarjeta_fam          number(16,2):=0;
+  ln_suma_tarjeta_fam_glo      number(16,2):=0;
+
+begin
+  P_VALIDA_SOCIO_VINCULADO(pn_codigo_socio,--     in number,
+                           lv_vinculado,--        out varchar2,
+                           lv_tipo_vinculado,--   out varchar2,
+                           pv_error --            out varchar2
+                           );
+  if pv_error is null then
+    if lv_vinculado = 'S' then
+      Ln_Existe:=1;
+    else
+      Ln_Existe:=0;
+      pn_cupo_disponible:=-11;
+      pn_cupo_dispo_glo:=-11;
+      return;
+    end if;
+  else
+    return;
+  end if;
+
+  begin
+    SELECT valor
+    into Ln_ValorCupoCred_ind
+    from CONF_USU_VINCULADOS_CUPOS
+    where codigo_usuario=2000 --individual
+    and estado='A';
+  exception when no_data_found then
+    ln_ValorCupoCred_ind:=0;
+  end;
+
+  begin
+    SELECT valor
+    into Ln_ValorCupoCred_grup
+    from CONF_USU_VINCULADOS_CUPOS
+    where codigo_usuario=1000 --Grupal
+    and estado='A';
+  exception when no_data_found then
+    Ln_ValorCupoCred_grup:=0;
+  end;
+
+  if Ln_Existe > 0 then
+    --==VERIFICAMOS CUPO INDIVIDUAL==--
+    select nvl(sum(cant_soli),0)
+    into ln_suma_cred_pend
+    from cred_creditos
+    where codigo_socio = pn_codigo_socio
+    and estado_cred not in ('L', 'C', 'E', 'N')
+    and nvl(causal_vinculacion,'NV') <> 'NV';
+
+    --==Obtenemos el valor pendiente de todos los creditos del socio
+    select nvl(round(sum(capitalcal),2),0)
+    into ln_cupo_utilizado
+    from cred_tabla_amortiza_variable av,
+         cred_creditos cc
+    where av.numero_credito = cc.numero_credito
+    and cc.codigo_socio = pn_codigo_socio
+    and av.estadocal = 'P'
+    and nvl(cc.causal_vinculacion,'NV') <> 'NV'
+    and cc.estado_cred not in('C','E');
+    --==
+
+    --==Obtenemos el valor de solicitud de tarjetas de credito del socio==--
+    select nvl(sum(cupo_solicitado),0)
+    into ln_valor_tc
+    from tc_solicitud_tc
+    where codigo_socio = pn_codigo_socio
+    and estado_cred not in('C','N')
+    and nvl(vinculado,'N') = 'S';
+    --==
+
+    --==obtenemos el valor de los familiares==--
+     if lv_tipo_vinculado <> 'FA' then
+      /*select nvl(sum(tc.cupo_solicitado),0)
+      into ln_suma_tarjeta_fam
+      from tc_solicitud_tc tc
+      where tc.codigo_socio in(select codigo_persona
+                                from vimacoop.pers_personas
+                                where numero_identificacion in(select ced_familiar_empl
+                                                              from CRED_FAMILIA_EMPLEADOS
+                                                              where codigo_socio in(select codigo_socio
+                                                                                    from CONF_USU_VINCULA_RIESGOS_AUDI
+                                                                                    where dato= 'ELIMINADO'
+                                                                                    and codigo_socio = pn_codigo_socio
+                                                                                    and trunc(fecha_sistema) > to_date('01/06/2024','dd/MM/yyyy'))))
+      and tc.estado_cred not in('C','N');*/
+         ln_suma_tarjeta_fam:=0;
+
+
+     /*select codigo_socio
+      into ln_codigo_socio_vin
+      from CRED_FAMILIA_EMPLEADOS
+      where ced_familiar_empl = (select numero_identificacion
+                                 from vimacoop.pers_personas
+                                 where codigo_persona = pn_codigo_socio)
+      and rownum = 1;
+      ln_suma_tarjeta_fam:=0;
+
+      select nvl(sum(tc.cupo_solicitado),0)
+      into ln_suma_tarjeta_fam
+      from tc_solicitud_tc tc
+      where tc.codigo_socio in(select codigo_persona
+                              from vimacoop.pers_personas
+                              where numero_identificacion in(select ced_familiar_empl
+                                                              from CRED_FAMILIA_EMPLEADOS
+                                                              where codigo_socio = pn_codigo_socio));*/
+    end if;
+
+
+    --==
+
+    if pv_modulo = 'CR' then--Solicitud de credito
+      if pv_estado_cred in ('L','NEW') then
+          ln_suma_cred_pend:=ln_suma_cred_pend-pn_valor_credito;
+      end if;
+    end if;
+
+    if pv_modulo = 'TC' then--Tarjetas de credito
+      if pv_estado_cred in ('NEW') then
+          ln_valor_tc:=ln_valor_tc-pn_valor_credito;
+      end if;
+    end if;
+
+    ln_suma_tot_viculados:=ln_cupo_utilizado + ln_valor_tc + ln_suma_cred_pend + ln_suma_tarjeta_fam;
+
+    ln_cupo_disponible:=Ln_ValorCupoCred_ind - ln_suma_tot_viculados;
+    --==FIN VERIFICAMOS CUPO INDIVIDUAL==--
+
+    --==VERIFICAMOS EL CUPO GLOBAL==--
+    ln_suma_cred_pend_glo:=0;
+    select sum(cant_soli)
+    into ln_suma_cred_pend_glo
+    from cred_creditos
+    where estado_cred not in ('L', 'C', 'E', 'N')
+    and nvl(causal_vinculacion,'NV') <> 'NV';
+
+    --Verificamos el cupo grupal
+    select nvl(round(sum(capitalcal),2),0)
+    into ln_cupo_utizado_grup
+    from cred_tabla_amortiza_variable av,
+         cred_creditos cc
+    where av.numero_credito = cc.numero_credito
+    and av.estadocal = 'P'
+    and nvl(cc.causal_vinculacion,'NV') <> 'NV'
+    and cc.estado_cred not in('C','E');
+
+    --===
+    /*select nvl(sum(cupo_solicitado),0)
+    into ln_valor_tc_grup
+    from tc_solicitud_tc
+    where codigo_socio in (select codigo_socio
+                           from Conf_Usuarios_Vincula_Riesgos)
+    and estado_cred not in('C','N');*/
+
+    select nvl(sum(tc.cupo_solicitado),0)
+    into ln_valor_tc_grup
+    from tc_solicitud_tc tc,
+         Conf_Usuarios_Vincula_Riesgos vr
+    where tc.codigo_socio = vr.codigo_socio
+    and tc.codigo_socio not in(select codigo_socio
+                            from CONF_USU_VINCULA_RIESGOS_AUDI
+                            where dato= 'ELIMINADO'
+                            and trunc(fecha_sistema) > to_date('01/06/2024','dd/MM/yyyy'))
+    and tc.estado_cred not in('C','N');
+
+    /*select nvl(sum(tc.cupo_solicitado),0)
+      into ln_suma_tarjeta_fam_glo
+      from tc_solicitud_tc tc
+      where tc.codigo_socio in(select codigo_persona
+                                from vimacoop.pers_personas
+                                where numero_identificacion in(select ced_familiar_empl
+                                                              from CRED_FAMILIA_EMPLEADOS
+                                                              where codigo_socio in(select codigo_socio
+                                                                                    from CONF_USU_VINCULA_RIESGOS_AUDI
+                                                                                    where dato= 'ELIMINADO'
+                                                                                    and trunc(fecha_sistema) > to_date('01/06/2024','dd/MM/yyyy'))))
+      and tc.estado_cred not in('C','N');*/
+
+
+    ln_suma_tot_cupo_uti_grup:=ln_cupo_utizado_grup + ln_valor_tc_grup + ln_suma_cred_pend_glo + ln_suma_tarjeta_fam_glo;
+    ln_cupo_disp_grup:= Ln_ValorCupoCred_grup - ln_suma_tot_cupo_uti_grup;
+    --==VERIFICAMOS EL CUPO GLOBAL==--
+
+    if pv_proceso = 'C' then
+      /*if ln_cupo_disponible < 0 then
+        ln_cupo_disponible:=0;
+      end if;*/
+      pn_cupo_disponible:=nvl(ln_cupo_disponible,0);
+      pn_cupo_dispo_glo:=nvl(ln_cupo_disp_grup,0);
+    else
+      if ln_cupo_disponible < pn_valor_credito then
+        /*if ln_cupo_disponible < 0 then
+          ln_cupo_disponible:=0;
+        end if;*/
+
+        Pv_Error:= 'No puede proseguir con el proceso de credito porque ha superado el cupo disponible de Vinculado.. Disponible: $'||ln_cupo_disponible|| ' Cupo Global Disponible: ' || ln_cupo_disp_grup ||' Gracias.';
+        return;
+      else
+        /*ln_suma_cred_pend:=0;
+        select sum(cant_soli)
+        into ln_suma_cred_pend
+        from cred_creditos
+        where estado_cred not in ('L', 'C', 'E', 'N')
+        and nvl(causal_vinculacion,'NV') <> 'NV';
+
+        --Verificamos el cupo grupal
+        select nvl(round(sum(capitalcal),2),0)
+        into ln_cupo_utizado_grup
+        from cred_tabla_amortiza_variable av,
+             cred_creditos cc
+        where av.numero_credito = cc.numero_credito
+        and cc.codigo_socio in (select codigo_socio
+                                from Conf_Usuarios_Vincula_Riesgos)
+        and av.estadocal = 'P'
+        --and trunc(fecha_credito) between trunc(ld_fecha_reg_vinculado) and trunc(sysdate)
+        and nvl(cc.causal_vinculacion,'NV') <> 'NV'
+        and cc.estado_cred not in('C','E');
+
+        --===
+        select nvl(sum(cupo_solicitado),0)
+        into ln_valor_tc_grup
+        from tc_solicitud_tc
+        where codigo_socio in (select codigo_socio
+                               from Conf_Usuarios_Vincula_Riesgos)
+        and estado_cred not in('C','N');
+
+        if pv_estado_cred in ('L','NEW') then
+          ln_suma_cred_pend:=ln_suma_cred_pend-pn_valor_credito;
+        end if;
+
+        ln_suma_tot_cupo_uti_grup:=ln_cupo_utizado_grup + ln_valor_tc_grup + ln_suma_cred_pend;
+        ln_cupo_disp_grup:= Ln_ValorCupoCred_grup - ln_suma_tot_cupo_uti_grup;*/
+
+        if ln_cupo_disp_grup < pn_valor_credito then
+          Pv_Error:= 'No puede proseguir con el proceso de credito porque ha superado el cupo grupal disponible de Vinculado.. Disponible: $'||ln_cupo_disp_grup||' Gracias.';
+          return;
+        end if;
+      end if;
+    end if;
+  end if;
+EXCEPTION WHEN OTHERS THEN
+  pv_error:= 'Exception BD General: Verificar cupo disponible: ' || sqlerrm;
+end P_VERIFICA_CUPO_VINCULADO;

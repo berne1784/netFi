@@ -1,0 +1,500 @@
+--=============
+-- Add/modify columns 
+alter table CRED_FAMILIA_EMPLEADOS add tipo_identificacion VARCHAR2(1);
+alter table CRED_FAMILIA_EMPLEADOS add tipo_accionista VARCHAR2(2);
+alter table CRED_FAMILIA_EMPLEADOS add porcentaje_acciones NUMBER(16,2);
+alter table CRED_FAMILIA_EMPLEADOS add codigo_direccion VARCHAR2(10);
+alter table CRED_FAMILIA_EMPLEADOS add domicilio varchar2(200);
+alter table CRED_FAMILIA_EMPLEADOS add email varchar2(50);
+alter table CRED_FAMILIA_EMPLEADOS add telefono varchar2(15);
+alter table CRED_FAMILIA_EMPLEADOS add nivel_instruccion number;
+alter table CRED_FAMILIA_EMPLEADOS add institucion varchar2(200);
+alter table CRED_FAMILIA_EMPLEADOS add especialiada varchar2(200);
+alter table CRED_FAMILIA_EMPLEADOS add titulo varchar2(200);
+
+-- Add comments to the columns 
+comment on column CRED_FAMILIA_EMPLEADOS.tipo_accionista
+  is 'R = REPRESENTANTE LEGAL, A = ACCIONISTA';
+
+--===============
+--===============
+-- Add/modify columns 
+alter table CONF_USU_VINCULADOS_CUPOS add codigo_usu_sesion number;
+-- Add comments to the columns 
+comment on column CONF_USU_VINCULADOS_CUPOS.codigo_usu_sesion
+  is 'Codigo del usuario que genera el cambio de cupo';
+  
+-- Add/modify columns 
+alter table CONF_USU_VINCULADOS_CUPOS add codigo_usu_act number;
+alter table CONF_USU_VINCULADOS_CUPOS add fecha_actualiza date;
+-- Add comments to the columns 
+comment on column CONF_USU_VINCULADOS_CUPOS.codigo_usu_act
+  is 'Codigo de usuario que cambia de estado.';
+comment on column CONF_USU_VINCULADOS_CUPOS.fecha_actualiza
+  is 'Fecha en la que se realiza la actualizacion';
+  
+-- Enable/Disable primary, unique and foreign key constraints 
+alter table CONF_USU_VINCULADOS_CUPOS
+  disable constraint FK_USU_VINCULADOS_SIFV_USU;
+
+
+--=============
+-- Add/modify columns 
+alter table CONF_USUARIOS_VINCULA_RIESGOS add tiene_cupo_credito_individual VARCHAR2(2);
+alter table CONF_USUARIOS_VINCULA_RIESGOS add valor_cupo_credito_individual NUMBER(16,2);
+--=============
+
+--=============
+-- Add/modify columns 
+alter table CONF_USU_VINCULA_RIESGOS_AUDI add tiene_cupo_credito_individual VARCHAR2(2);
+alter table CONF_USU_VINCULA_RIESGOS_AUDI add valor_cupo_credito_individual NUMBER(16,2);
+--=============
+
+--=============
+-- Add/modify columns 
+alter table NOM_EMPLEADOS add aplica_bonificacion_formacion VARCHAR2(1);
+alter table NOM_EMPLEADOS add tipo_contrato_empleado VARCHAR2(10);
+alter table NOM_EMPLEADOS add codigo_actividad_sectorial_iess VARCHAR2(30);
+alter table NOM_EMPLEADOS add bonificacion_educacion_valor NUMBER(16,2);
+alter table NOM_EMPLEADOS add bonificacion_responsabilidad_valor NUMBER(16,2);
+--=============
+
+-- Add/modify columns 
+alter table ACT_CARGOS add tipo_cargo VARCHAR2(1);
+-- Add comments to the columns 
+comment on column ACT_CARGOS.tipo_cargo
+  is 'A=ADMINISTRADOR F=FUNCIONARIO';
+--=============
+
+--====
+update ACT_CARGOS
+set tipo_cargo = 'F';
+commit;
+--====
+
+
+
+-- Add/modify columns 
+alter table NOM_EMPL_MOV_PERSONAL_CARGOS add codigo_sucursal_nuevo NUMBER;
+alter table NOM_EMPL_MOV_PERSONAL_CARGOS add grupo_trabajo NUMBER;
+alter table NOM_EMPL_MOV_PERSONAL_CARGOS add nivel_jerarquico NUMBER;
+--=============
+
+--=============
+-- Add/modify columns 
+alter table NOM_EMPL_MOV_PERSONAL_ENCARGOS add codigo_sucursal_nue NUMBER;
+--=============
+
+--=============
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CRED_FAMILIA_EMPLEADOS
+  drop constraint FK_SOCIOS_PARENTESCO;
+alter table CRED_FAMILIA_EMPLEADOS
+  add constraint FK_SOCIOS_PARENTESCO foreign key (CODIGO_PARENTESCO)
+  references VIMACOOP.sifv_parentescos (CODIGO_PARENTESCO);
+--=============
+
+-- Create sequence 
+create sequence SEQ_CRED_VICULADOS
+minvalue 1
+maxvalue 9999999999999999
+start with 1
+increment by 1;
+
+--===============
+-- Create/Recreate check constraints 
+alter table CRED_CREDITOS
+  drop constraint CK_CP_ESTADOCRE;
+alter table CRED_CREDITOS
+  add constraint CK_CP_ESTADOCRE
+  check (estado_cred in('P',
+'C', 'T','R','A','N','L','S','E','X','V'));
+--===============
+
+--======DESACTIVA CLAVES====--
+-- Enable/Disable primary, unique and foreign key constraints 
+alter table CONF_USU_VINCULA_RIESGOS_AUDI
+  disable constraint PK_USU_VINCULA_RIESGOS_AUDI;
+alter table CONF_USU_VINCULA_RIESGOS_AUDI
+  disable constraint FK_USU_VINCULA_RI_AUDITORIA;
+--============
+--============
+
+-- Create/Recreate check constraints 
+alter table TC_SOLICITUD_TC
+  drop constraint CK_CP_ESTADOTC;
+alter table TC_SOLICITUD_TC
+  add constraint CK_CP_ESTADOTC
+  check (estado_cred in('P',
+'C', 'T','R','A','N','L','S','E','X','D','V'));
+--==========
+--==========
+
+--==========
+insert into sifv_opciones_del_sistema values ('CRED_BAND_VIN_OPE','Bandeja Operaciones Vinculadas(CONSEJO)', 'D', '247', 'Credito/CredBandejaProcesosVinculadosConsejo.aspx',null,null,null,0);
+insert into sifv_opciones_del_sistema values ('CRED_BAND_VIN_GER','Bandeja Operaciones Vinculadas(GERENTE)', 'D', '248', 'Credito/CredBandejaCreditosVinculados.aspx',null,null,null,0);
+insert into sifv_opciones_del_sistema values ('CRED_BAND_VIN_DIR','Bandeja Operaciones Vinculadas(DIRECTOR NEGO.)', 'D', '249', 'Credito/CredBandejaCredVinDirector.aspx',null,null,null,0);
+insert into sifv_opciones_del_sistema values ('CRED_BAND_VIN_TC_DIR','Bandeja Operaciones Vinculadas Director de Servicion Electronicos', '10', '561', 'TarjetasCredito/TCBandejaTCVinculadosDirector.aspx',null,null,null,0);
+COMMIT;
+--==========
+
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1811749900004', 'AGENTE O GERENTE DE AGENCIA ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1910000000013', 'ANALISTA / AFINES ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1210000000007', 'ANALISTA DE DESARROLLO  ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1210000000004', 'ANALISTA DE REDES ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1910000000028', 'ASISTENTE / AYUDANTE / AUXILIAR ADMINISTRATIVO ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1920000000041', 'ASISTENTE / AYUDANTE / AUXILIAR DE SERVICIOS EN GENERAL ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1920000000087', 'ASISTENTE / AYUDANTE / AUXILIAR DE SERVICIOS T CNICO ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1920000000073', 'ASISTENTE DE CALL / CONTACT CENTER ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1811749900045', 'ASISTENTE DE CONTABILIDAD FINANCIERO ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1811749900049', 'ASISTENTE DE OPERACIONES');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1220000000012', 'ASISTENTE/AYUDANTE/AUXILIAR/INSTALADOR DE SISTEMAS ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1811749900001', 'AUDITOR GENERAL ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1811749900031', 'CAJERO FINANCIERO ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1716950000006', 'CHOFER  PROFESIONAL  LICENCIA  TIPO C ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1910000000091', 'CHOFER: camionetas livianas o mixtas hasta 3,5 toneladas. ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1910000000012', 'CONTADOR / CONTADOR GENERAL ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1930000000011', 'COORDINADOR / AFINES ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1910000000022', 'DIGITADOR ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1920000000010', 'DIRECTOR / AFINES ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1811749900008', 'EJECUTIVO DE NEGOCIOS BANCA DE PERSONAS ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1920000000076', 'MEDICO QUE NO LABORA EN INSTITUCIONES DE SALUD ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1910000000034', 'MENSAJERO / REPARTIDOR ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1810000000001', 'OFICIAL DE CUMPLIMIENTO ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1811749900033', 'OPERADOR DE TECNOLOGIAS ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1811749900057', 'RECAUDADOR COBRADOR ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1910000000015', 'TESORERO  ');
+
+insert into nom_actividades_sectoriales_iess (CODIGO, DESCRIPCION)
+values ('1911740000030', 'TRABAJADOR / A SOCIAL');
+commit;
+
+
+
+
+
+
+--===TABLAS
+-- Create table
+create table NOM_ACTIVIDADES_SECTORIALES_IESS
+(
+  codigo      VARCHAR2(15),
+  descripcion VARCHAR2(100)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Grant/Revoke object privileges 
+grant select, insert, update, delete, alter, debug, read on NOM_ACTIVIDADES_SECTORIALES_IESS to R_VIMA;
+
+
+--=======================
+--=======================
+-- Create table
+create table CRED_OPER_VINCULADAS_TC_CR
+(
+  codigo_empresa             NUMBER not null,
+  numero_operacion           NUMBER not null,
+  codigo_socio               NUMBER not null,
+  tipo_proceso               VARCHAR2(2),
+  fecha_sistema              DATE not null,
+  obs_recomendacion_negocios VARCHAR2(200),
+  estado_bandeja             VARCHAR2(1),
+  obs_recomendacion_gerente  VARCHAR2(200),
+  obs_recomendacion_consejo  VARCHAR2(200),
+  estado_auditoria           VARCHAR2(1) not null,
+  estado_impresion           VARCHAR2(1)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Add comments to the table 
+comment on table CRED_OPER_VINCULADAS_TC_CR
+  is 'SE GUARDA EL #CREDITO Y EL #DE TC DE OPERACIONES VINCULADAS';
+-- Add comments to the columns 
+comment on column CRED_OPER_VINCULADAS_TC_CR.tipo_proceso
+  is 'SI ES Q ES DE TARJETA DE CREDITO=TC O DE SOLICITUD DE CREDITO NORMAL=CR';
+comment on column CRED_OPER_VINCULADAS_TC_CR.obs_recomendacion_negocios
+  is 'OBSERVACIONES_NEGOCIO';
+comment on column CRED_OPER_VINCULADAS_TC_CR.estado_bandeja
+  is 'R=NEGOCIOS A GERENTE,  A=GERENTE A CONSEJO, E=NEGADO CONCEJO SOLICITUD, D= DEVUELVE CONCEJO A GERENCIA, F=PASA EL CONSEJO A LIQUIDACON DEL CREDITO (TERMINA EL CICLO)';
+comment on column CRED_OPER_VINCULADAS_TC_CR.obs_recomendacion_gerente
+  is 'OBSERVACIONES GERENTE';
+comment on column CRED_OPER_VINCULADAS_TC_CR.obs_recomendacion_consejo
+  is 'OBSERVACIONES CONSEJO';
+comment on column CRED_OPER_VINCULADAS_TC_CR.estado_auditoria
+  is 'ESTADO PARA AUDITORIA DE ESTADOS DE CREDITOS VINCULADOS P=PENDIENTE O ACTIVO, E=INACTIVO O ELIMINADO';
+comment on column CRED_OPER_VINCULADAS_TC_CR.estado_impresion
+  is 'I = IMPRESA, N = NO IMPRESA solo aplica para tarjetas de credito';
+-- Create/Recreate indexes 
+create index IND_OPER_VINC_TR_CR on CRED_OPER_VINCULADAS_TC_CR (CODIGO_EMPRESA, NUMERO_OPERACION, TIPO_PROCESO)
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CRED_OPER_VINCULADAS_TC_CR
+  add constraint PK_CRED_VINC_TC_TR primary key (CODIGO_EMPRESA, NUMERO_OPERACION, CODIGO_SOCIO, FECHA_SISTEMA, ESTADO_AUDITORIA)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Grant/Revoke object privileges 
+grant select, insert, update, delete, alter, debug, read on CRED_OPER_VINCULADAS_TC_CR to R_VIMA;
+
+--===========
+--===========
+-- Create table
+create table CRED_BANDEJAS_CREDITOS_VICULADOS
+(
+  cred_cod_vin     NUMBER not null,
+  numero_operacion NUMBER not null,
+  codigo_socio     NUMBER not null,
+  tipo_proceso     VARCHAR2(2),
+  fecha_sistema    DATE not null,
+  estado           VARCHAR2(1),
+  observaciones    VARCHAR2(1000),
+  codigo_empresa   NUMBER(4),
+  codigo_agencia   NUMBER(4),
+  codigo_sucursal  NUMBER(4),
+  codigo_usuario   NUMBER(5),
+  codigo_maquina   VARCHAR2(200),
+  num_registro     NUMBER,
+  codigo_opcion    VARCHAR2(50)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Add comments to the columns 
+comment on column CRED_BANDEJAS_CREDITOS_VICULADOS.tipo_proceso
+  is 'SI ES Q ES DE TARJETA DE CREDITO=TC O DE SOLICITUD DE CREDITO NORMAL=CR';
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CRED_BANDEJAS_CREDITOS_VICULADOS
+  add constraint PK_CODIGO_VIN_BAND primary key (CRED_COD_VIN, NUMERO_OPERACION)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+  
+  --===========================================================
+--===========================================================
+-- Create table
+create table NOM_EMPLEADOS_AUDITORIA
+(
+  mcli_fecha_hora_sis                DATE,
+  codigo_usuario                     NUMBER(5),
+  codigo_empresa                     NUMBER(4) not null,
+  codigo_sucursal                    NUMBER(4),
+  codigo_agencia                     NUMBER(4),
+  codigo_empleado                    NUMBER(13) not null,
+  codigo_referencia                  VARCHAR2(20) not null,
+  codigo_socio                       NUMBER(13) not null,
+  codigo_estado                      NUMBER(2),
+  codigo_identificacion              VARCHAR2(1),
+  numero_identificacion              VARCHAR2(13) not null,
+  mcli_apellido_pat                  VARCHAR2(40),
+  mcli_apellido_mat                  VARCHAR2(40),
+  mcli_nombres                       VARCHAR2(50),
+  codigo_estado_civil                NUMBER(1),
+  genero                             VARCHAR2(1),
+  codigo_profesion                   NUMBER(3),
+  codigo_instruccion                 NUMBER(2),
+  lugnaci                            VARCHAR2(10),
+  nacionalidad                       VARCHAR2(40),
+  fecnaci                            DATE,
+  tipo_empleado                      NUMBER(4),
+  dep_codigo                         VARCHAR2(30),
+  codigo_cargo                       NUMBER(4),
+  sueldo                             NUMBER(16,2),
+  base_iess                          NUMBER(16,2),
+  tipo_sangre                        VARCHAR2(10),
+  fecha_ingreso                      DATE,
+  fecha_salida                       DATE,
+  motivo_salida                      VARCHAR2(100),
+  aporta_iess                        VARCHAR2(1),
+  porc_aporte_iess                   NUMBER(16,2),
+  mcli_nucleo_familiar               NUMBER(10),
+  mcli_cargas_fami                   NUMBER(10),
+  habilidades_especiales             VARCHAR2(1),
+  mcli_observac                      VARCHAR2(120),
+  fecha_inicio_vive                  DATE,
+  codigo_residencia                  VARCHAR2(1) not null,
+  tipo_tiempo                        VARCHAR2(1),
+  tiempo_residencia                  NUMBER(3),
+  lugar_dir                          VARCHAR2(30) not null,
+  calle_prin                         VARCHAR2(51) not null,
+  calle_secu                         VARCHAR2(51) not null,
+  numerocasa                         VARCHAR2(10) not null,
+  sector                             VARCHAR2(30) not null,
+  barrio                             VARCHAR2(100) not null,
+  referencia                         VARCHAR2(100) not null,
+  telefono_conv                      VARCHAR2(20) not null,
+  telefono_cel1                      VARCHAR2(20) not null,
+  telefono_cel2                      VARCHAR2(20) not null,
+  email                              VARCHAR2(80),
+  mcli_lat                           VARCHAR2(30),
+  mcli_long                          VARCHAR2(30),
+  codigo_identif_cony                VARCHAR2(1),
+  numero_id_cony                     VARCHAR2(13),
+  genero_cony                        VARCHAR2(1),
+  codigo_profes_cony                 NUMBER(10),
+  codigo_ocup_cony                   VARCHAR2(30),
+  codigo_instruc_cony                NUMBER(10),
+  mcli_lugnaci_cony                  VARCHAR2(30),
+  mcli_fecnaci_cony                  DATE,
+  mcli_nombres_cony                  VARCHAR2(200),
+  mcli_apellidos_cony                VARCHAR2(200),
+  trabaja_cony                       VARCHAR2(1),
+  fecha_ini_trab_cony                DATE,
+  fecha_fin_trab_cony                DATE,
+  lugar_trabajo_cony                 VARCHAR2(100),
+  cargo_cony                         VARCHAR2(30),
+  sep_bienes_cony                    VARCHAR2(1),
+  liquida_soc_conyu                  VARCHAR2(1),
+  ingresos_conyuge                   NUMBER(16,2),
+  tipo_discapacidad                  VARCHAR2(50),
+  nro_carnet_conadis                 VARCHAR2(20),
+  tipo_propiedad_vive                NUMBER(3),
+  anios_antiguedad                   NUMBER,
+  codigo_marcacion_reloj             VARCHAR2(50),
+  cuen_numero_cuenta                 NUMBER,
+  codigo_sucursal_labora             NUMBER,
+  codigo_cargo_jefeinm               NUMBER,
+  hab_especial_sustituto             VARCHAR2(1),
+  hab_especial_discapacidad          VARCHAR2(1),
+  porcentaje_discapacidad            NUMBER,
+  id_sustituto                       VARCHAR2(13),
+  nombre_sustituto                   VARCHAR2(100),
+  fecha_seleccion                    DATE,
+  fecha_reclutamiento                DATE,
+  aplica_bonificacion_formacion      VARCHAR2(1),
+  tipo_contrato_empleado             VARCHAR2(10),
+  codigo_actividad_sectorial_iess    VARCHAR2(30),
+  bonificacion_educacion_valor       NUMBER(16,2),
+  bonificacion_responsabilidad_valor NUMBER(16,2),
+  fecha_sistema                      DATE,
+  proceso                            varchar2(10)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Add comments to the columns 
+comment on column NOM_EMPLEADOS.anios_antiguedad
+  is 'Almacena los años de antiguedad';
+comment on column NOM_EMPLEADOS.cuen_numero_cuenta
+  is 'CUENTA DE AHORRO DEL EMPLEADO EN LA COOPERATIVA';
+comment on column NOM_EMPLEADOS.codigo_sucursal_labora
+  is 'CODIGO DE SUCURSAL DEL USUARIO EN DONDE LABORA';
+comment on column NOM_EMPLEADOS.codigo_cargo_jefeinm
+  is 'CODIGO DE CARGO JEFE INMEDIATO';
+
+
+--===FIN TABLAS
+--=============FIN SCRIPT

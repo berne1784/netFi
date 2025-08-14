@@ -1,0 +1,2436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://AlexSoft/ExtremeWebServices/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://AlexSoft/ExtremeWebServices/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">WebService Validacion Tarjeta</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://AlexSoft/ExtremeWebServices/">
+      <s:element name="SiFunciona">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nombre" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SiFuncionaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SiFuncionaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Valida">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumeroTarjeta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaByIdResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByIdActivas">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByIdActivasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaByIdActivasResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BloquearTarjetaByID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BloquearTarjetaByIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="BloquearTarjetaByIDResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BloquearTarjetaByIDActivas">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BloquearTarjetaByIDActivasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="BloquearTarjetaByIDActivasResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BloquearTarjeta_ID_Anio">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Anio" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BloquearTarjeta_ID_AnioResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="BloquearTarjeta_ID_AnioResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BloquearTarjetaxNum">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumeroTarjeta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Tipo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Origen" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BloquearTarjetaxNumResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="BloquearTarjetaxNumResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LeerIdentificacion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumeroTarjeta" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LeerIdentificacionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LeerIdentificacionResult" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LeeUnaTarjetaxId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumIdentificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Nombre" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="NumTarjeta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FechaVencimiento" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Tipo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LeeUnaTarjetaxIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="LeeUnaTarjetaxIdResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="Nombre" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="NumTarjeta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FechaVencimiento" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Tipo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByIdActivasL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByIdActivasLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaByIdActivasLResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultaPinbyTarjeta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumeroTarjeta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinNew" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultaPinbyTarjetaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ConsultaPinbyTarjetaResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinNew" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByTarjetasActivas">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumeroTarjeta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CuentasTarjeta" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByTarjetasActivasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaByTarjetasActivasResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="CuentasTarjeta" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SuspendeByActivasxPin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TipoId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sTipo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SuspendeByActivasxPinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SuspendeByActivasxPinResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultaTarjetaPrincipalxId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TipoId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultaTarjetaPrincipalxIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ConsultaTarjetaPrincipalxIdResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultaCuentaPrinxTarjeta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumTarPrincipal" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultaCuentaPrinxTarjetaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ConsultaCuentaPrinxTarjetaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AnulaRenuevaTarjeta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumTarjeta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Motivo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Usuario" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Ip" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdRep" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdCobro" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Pendiente" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CodOficinaEntrega" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RetCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sMsgError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AnulaRenuevaTarjetaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AnulaRenuevaTarjetaResult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RetCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sMsgError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LeeTarjetasxIdActivas">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumIdentificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Tipo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RetCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Mensaje" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Tarjetas" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LeeTarjetasxIdActivasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="LeeTarjetasxIdActivasResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="RetCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Mensaje" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Tarjetas" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DesbloqueaTarjetaById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DesbloqueaTarjetaByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DesbloqueaTarjetaByIdResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CambiaClaveTarjeta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumeroTarjeta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinOld" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinNew" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CambiaClaveTarjetaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CambiaClaveTarjetaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LeeTodasTarjetasById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TipoId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LeeTodasTarjetasByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LeeTodasTarjetasByIdResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByIdPrin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TipoId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Autoriza" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MsgError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByIdPrinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaByIdPrinResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="Autoriza" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MsgError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultaTarjeta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumTarjeta" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultaTarjetaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ConsultaTarjetaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CambioClaveDefinitivo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumIdentificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Cdigitos" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinNew" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CambioClaveDefinitivoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CambioClaveDefinitivoResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BloquearTarjetaIdC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Cuantas" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BloquearTarjetaIdCResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="BloquearTarjetaIdCResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="Cuantas" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByTarjetasActivasVS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumeroTarjeta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Cvv2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CuentasTarjeta" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByTarjetasActivasVSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaByTarjetasActivasVSResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="CuentasTarjeta" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TarjetasActVigEnt">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Datos" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TarjetasActVigEntResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TarjetasActVigEntResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AsignaTarjetaInnominada">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Datos" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AsignaTarjetaInnominadaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AsignaTarjetaInnominadaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AsignaCuentaTarjeta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Datos" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AsignaCuentaTarjetaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AsignaCuentaTarjetaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AnulaTarjetaxId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TipoId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TipoTar" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TipoSus" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Mensaje" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AnulaTarjetaxIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AnulaTarjetaxIdResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Mensaje" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaClavexId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Tipo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Clave" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ClaveE" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Mensaje" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaClavexIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaClavexIdResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Mensaje" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CrearTarjetaNew">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Datos" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CrearTarjetaNewResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CrearTarjetaNewResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultaDatosTarjetas">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Datos" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultaDatosTarjetasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ConsultaDatosTarjetasResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MantenimientoDatosTarjetas">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Datos" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MantenimientoDatosTarjetasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MantenimientoDatosTarjetasResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaPinIVRL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Tipo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Clave" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ClaveE" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Mensaje" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaPinIVRLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaPinIVRLResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Mensaje" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaClaveUltDigitos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TipoId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UltDigitos" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="MsgError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaClaveUltDigitosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaClaveUltDigitosResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="MsgError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CambiaClaveUltDigitos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TipoId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="NuevoPin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UltDigitos" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="MsgError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CambiaClaveUltDigitosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CambiaClaveUltDigitosResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="MsgError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByIdPin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TipoId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PinIngresado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MsgError" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaByIdPinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidaByIdPinResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="MsgError" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ActivaTarjetaxId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TipoId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TipoTar" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Mensaje" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ActivaTarjetaxIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ActivaTarjetaxIdResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Mensaje" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ActivaTarjetaxNum">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NumeroTarjeta" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="MsgError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ActivaTarjetaxNumResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ActivaTarjetaxNumResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="RetCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="MsgError" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SiFuncionaSoapIn">
+    <wsdl:part name="parameters" element="tns:SiFunciona" />
+  </wsdl:message>
+  <wsdl:message name="SiFuncionaSoapOut">
+    <wsdl:part name="parameters" element="tns:SiFuncionaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaSoapIn">
+    <wsdl:part name="parameters" element="tns:Valida" />
+  </wsdl:message>
+  <wsdl:message name="ValidaSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaById" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByIdActivasSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaByIdActivas" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByIdActivasSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaByIdActivasResponse" />
+  </wsdl:message>
+  <wsdl:message name="BloquearTarjetaByIDSoapIn">
+    <wsdl:part name="parameters" element="tns:BloquearTarjetaByID" />
+  </wsdl:message>
+  <wsdl:message name="BloquearTarjetaByIDSoapOut">
+    <wsdl:part name="parameters" element="tns:BloquearTarjetaByIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="BloquearTarjetaByIDActivasSoapIn">
+    <wsdl:part name="parameters" element="tns:BloquearTarjetaByIDActivas" />
+  </wsdl:message>
+  <wsdl:message name="BloquearTarjetaByIDActivasSoapOut">
+    <wsdl:part name="parameters" element="tns:BloquearTarjetaByIDActivasResponse" />
+  </wsdl:message>
+  <wsdl:message name="BloquearTarjeta_ID_AnioSoapIn">
+    <wsdl:part name="parameters" element="tns:BloquearTarjeta_ID_Anio" />
+  </wsdl:message>
+  <wsdl:message name="BloquearTarjeta_ID_AnioSoapOut">
+    <wsdl:part name="parameters" element="tns:BloquearTarjeta_ID_AnioResponse" />
+  </wsdl:message>
+  <wsdl:message name="BloquearTarjetaxNumSoapIn">
+    <wsdl:part name="parameters" element="tns:BloquearTarjetaxNum" />
+  </wsdl:message>
+  <wsdl:message name="BloquearTarjetaxNumSoapOut">
+    <wsdl:part name="parameters" element="tns:BloquearTarjetaxNumResponse" />
+  </wsdl:message>
+  <wsdl:message name="LeerIdentificacionSoapIn">
+    <wsdl:part name="parameters" element="tns:LeerIdentificacion" />
+  </wsdl:message>
+  <wsdl:message name="LeerIdentificacionSoapOut">
+    <wsdl:part name="parameters" element="tns:LeerIdentificacionResponse" />
+  </wsdl:message>
+  <wsdl:message name="LeeUnaTarjetaxIdSoapIn">
+    <wsdl:part name="parameters" element="tns:LeeUnaTarjetaxId" />
+  </wsdl:message>
+  <wsdl:message name="LeeUnaTarjetaxIdSoapOut">
+    <wsdl:part name="parameters" element="tns:LeeUnaTarjetaxIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByIdActivasLSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaByIdActivasL" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByIdActivasLSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaByIdActivasLResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaPinbyTarjetaSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultaPinbyTarjeta" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaPinbyTarjetaSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultaPinbyTarjetaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByTarjetasActivasSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaByTarjetasActivas" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByTarjetasActivasSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaByTarjetasActivasResponse" />
+  </wsdl:message>
+  <wsdl:message name="SuspendeByActivasxPinSoapIn">
+    <wsdl:part name="parameters" element="tns:SuspendeByActivasxPin" />
+  </wsdl:message>
+  <wsdl:message name="SuspendeByActivasxPinSoapOut">
+    <wsdl:part name="parameters" element="tns:SuspendeByActivasxPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaPrincipalxIdSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultaTarjetaPrincipalxId" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaPrincipalxIdSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultaTarjetaPrincipalxIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaCuentaPrinxTarjetaSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultaCuentaPrinxTarjeta" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaCuentaPrinxTarjetaSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultaCuentaPrinxTarjetaResponse" />
+  </wsdl:message>
+  <wsdl:message name="AnulaRenuevaTarjetaSoapIn">
+    <wsdl:part name="parameters" element="tns:AnulaRenuevaTarjeta" />
+  </wsdl:message>
+  <wsdl:message name="AnulaRenuevaTarjetaSoapOut">
+    <wsdl:part name="parameters" element="tns:AnulaRenuevaTarjetaResponse" />
+  </wsdl:message>
+  <wsdl:message name="LeeTarjetasxIdActivasSoapIn">
+    <wsdl:part name="parameters" element="tns:LeeTarjetasxIdActivas" />
+  </wsdl:message>
+  <wsdl:message name="LeeTarjetasxIdActivasSoapOut">
+    <wsdl:part name="parameters" element="tns:LeeTarjetasxIdActivasResponse" />
+  </wsdl:message>
+  <wsdl:message name="DesbloqueaTarjetaByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:DesbloqueaTarjetaById" />
+  </wsdl:message>
+  <wsdl:message name="DesbloqueaTarjetaByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:DesbloqueaTarjetaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="CambiaClaveTarjetaSoapIn">
+    <wsdl:part name="parameters" element="tns:CambiaClaveTarjeta" />
+  </wsdl:message>
+  <wsdl:message name="CambiaClaveTarjetaSoapOut">
+    <wsdl:part name="parameters" element="tns:CambiaClaveTarjetaResponse" />
+  </wsdl:message>
+  <wsdl:message name="LeeTodasTarjetasByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:LeeTodasTarjetasById" />
+  </wsdl:message>
+  <wsdl:message name="LeeTodasTarjetasByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:LeeTodasTarjetasByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByIdPrinSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaByIdPrin" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByIdPrinSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaByIdPrinResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultaTarjeta" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultaTarjetaResponse" />
+  </wsdl:message>
+  <wsdl:message name="CambioClaveDefinitivoSoapIn">
+    <wsdl:part name="parameters" element="tns:CambioClaveDefinitivo" />
+  </wsdl:message>
+  <wsdl:message name="CambioClaveDefinitivoSoapOut">
+    <wsdl:part name="parameters" element="tns:CambioClaveDefinitivoResponse" />
+  </wsdl:message>
+  <wsdl:message name="BloquearTarjetaIdCSoapIn">
+    <wsdl:part name="parameters" element="tns:BloquearTarjetaIdC" />
+  </wsdl:message>
+  <wsdl:message name="BloquearTarjetaIdCSoapOut">
+    <wsdl:part name="parameters" element="tns:BloquearTarjetaIdCResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByTarjetasActivasVSSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaByTarjetasActivasVS" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByTarjetasActivasVSSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaByTarjetasActivasVSResponse" />
+  </wsdl:message>
+  <wsdl:message name="TarjetasActVigEntSoapIn">
+    <wsdl:part name="parameters" element="tns:TarjetasActVigEnt" />
+  </wsdl:message>
+  <wsdl:message name="TarjetasActVigEntSoapOut">
+    <wsdl:part name="parameters" element="tns:TarjetasActVigEntResponse" />
+  </wsdl:message>
+  <wsdl:message name="AsignaTarjetaInnominadaSoapIn">
+    <wsdl:part name="parameters" element="tns:AsignaTarjetaInnominada" />
+  </wsdl:message>
+  <wsdl:message name="AsignaTarjetaInnominadaSoapOut">
+    <wsdl:part name="parameters" element="tns:AsignaTarjetaInnominadaResponse" />
+  </wsdl:message>
+  <wsdl:message name="AsignaCuentaTarjetaSoapIn">
+    <wsdl:part name="parameters" element="tns:AsignaCuentaTarjeta" />
+  </wsdl:message>
+  <wsdl:message name="AsignaCuentaTarjetaSoapOut">
+    <wsdl:part name="parameters" element="tns:AsignaCuentaTarjetaResponse" />
+  </wsdl:message>
+  <wsdl:message name="AnulaTarjetaxIdSoapIn">
+    <wsdl:part name="parameters" element="tns:AnulaTarjetaxId" />
+  </wsdl:message>
+  <wsdl:message name="AnulaTarjetaxIdSoapOut">
+    <wsdl:part name="parameters" element="tns:AnulaTarjetaxIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaClavexIdSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaClavexId" />
+  </wsdl:message>
+  <wsdl:message name="ValidaClavexIdSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaClavexIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="CrearTarjetaNewSoapIn">
+    <wsdl:part name="parameters" element="tns:CrearTarjetaNew" />
+  </wsdl:message>
+  <wsdl:message name="CrearTarjetaNewSoapOut">
+    <wsdl:part name="parameters" element="tns:CrearTarjetaNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaDatosTarjetasSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultaDatosTarjetas" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaDatosTarjetasSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultaDatosTarjetasResponse" />
+  </wsdl:message>
+  <wsdl:message name="MantenimientoDatosTarjetasSoapIn">
+    <wsdl:part name="parameters" element="tns:MantenimientoDatosTarjetas" />
+  </wsdl:message>
+  <wsdl:message name="MantenimientoDatosTarjetasSoapOut">
+    <wsdl:part name="parameters" element="tns:MantenimientoDatosTarjetasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaPinIVRLSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaPinIVRL" />
+  </wsdl:message>
+  <wsdl:message name="ValidaPinIVRLSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaPinIVRLResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaClaveUltDigitosSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaClaveUltDigitos" />
+  </wsdl:message>
+  <wsdl:message name="ValidaClaveUltDigitosSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaClaveUltDigitosResponse" />
+  </wsdl:message>
+  <wsdl:message name="CambiaClaveUltDigitosSoapIn">
+    <wsdl:part name="parameters" element="tns:CambiaClaveUltDigitos" />
+  </wsdl:message>
+  <wsdl:message name="CambiaClaveUltDigitosSoapOut">
+    <wsdl:part name="parameters" element="tns:CambiaClaveUltDigitosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByIdPinSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaByIdPin" />
+  </wsdl:message>
+  <wsdl:message name="ValidaByIdPinSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaByIdPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="ActivaTarjetaxIdSoapIn">
+    <wsdl:part name="parameters" element="tns:ActivaTarjetaxId" />
+  </wsdl:message>
+  <wsdl:message name="ActivaTarjetaxIdSoapOut">
+    <wsdl:part name="parameters" element="tns:ActivaTarjetaxIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ActivaTarjetaxNumSoapIn">
+    <wsdl:part name="parameters" element="tns:ActivaTarjetaxNum" />
+  </wsdl:message>
+  <wsdl:message name="ActivaTarjetaxNumSoapOut">
+    <wsdl:part name="parameters" element="tns:ActivaTarjetaxNumResponse" />
+  </wsdl:message>
+  <wsdl:message name="SiFuncionaHttpGetIn">
+    <wsdl:part name="nombre" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SiFuncionaHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaPrincipalxIdHttpGetIn">
+    <wsdl:part name="Identificacion" type="s:string" />
+    <wsdl:part name="TipoId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaPrincipalxIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaCuentaPrinxTarjetaHttpGetIn">
+    <wsdl:part name="NumTarPrincipal" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaCuentaPrinxTarjetaHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DesbloqueaTarjetaByIdHttpGetIn">
+    <wsdl:part name="Identificacion" type="s:string" />
+    <wsdl:part name="PinIngresado" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DesbloqueaTarjetaByIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CambiaClaveTarjetaHttpGetIn">
+    <wsdl:part name="NumeroTarjeta" type="s:string" />
+    <wsdl:part name="PinOld" type="s:string" />
+    <wsdl:part name="PinNew" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CambiaClaveTarjetaHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="LeeTodasTarjetasByIdHttpGetIn">
+    <wsdl:part name="Identificacion" type="s:string" />
+    <wsdl:part name="TipoId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LeeTodasTarjetasByIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaHttpGetIn">
+    <wsdl:part name="NumTarjeta" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="TarjetasActVigEntHttpGetIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="TarjetasActVigEntHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AsignaTarjetaInnominadaHttpGetIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AsignaTarjetaInnominadaHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AsignaCuentaTarjetaHttpGetIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AsignaCuentaTarjetaHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CrearTarjetaNewHttpGetIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CrearTarjetaNewHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaDatosTarjetasHttpGetIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaDatosTarjetasHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="MantenimientoDatosTarjetasHttpGetIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="MantenimientoDatosTarjetasHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SiFuncionaHttpPostIn">
+    <wsdl:part name="nombre" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SiFuncionaHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaPrincipalxIdHttpPostIn">
+    <wsdl:part name="Identificacion" type="s:string" />
+    <wsdl:part name="TipoId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaPrincipalxIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaCuentaPrinxTarjetaHttpPostIn">
+    <wsdl:part name="NumTarPrincipal" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaCuentaPrinxTarjetaHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DesbloqueaTarjetaByIdHttpPostIn">
+    <wsdl:part name="Identificacion" type="s:string" />
+    <wsdl:part name="PinIngresado" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DesbloqueaTarjetaByIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CambiaClaveTarjetaHttpPostIn">
+    <wsdl:part name="NumeroTarjeta" type="s:string" />
+    <wsdl:part name="PinOld" type="s:string" />
+    <wsdl:part name="PinNew" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CambiaClaveTarjetaHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="LeeTodasTarjetasByIdHttpPostIn">
+    <wsdl:part name="Identificacion" type="s:string" />
+    <wsdl:part name="TipoId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LeeTodasTarjetasByIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaHttpPostIn">
+    <wsdl:part name="NumTarjeta" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetaHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="TarjetasActVigEntHttpPostIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="TarjetasActVigEntHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AsignaTarjetaInnominadaHttpPostIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AsignaTarjetaInnominadaHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AsignaCuentaTarjetaHttpPostIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AsignaCuentaTarjetaHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CrearTarjetaNewHttpPostIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CrearTarjetaNewHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaDatosTarjetasHttpPostIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaDatosTarjetasHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="MantenimientoDatosTarjetasHttpPostIn">
+    <wsdl:part name="Datos" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="MantenimientoDatosTarjetasHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="ServiceSoap">
+    <wsdl:operation name="SiFunciona">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para determinar si el WebService esta activo</wsdl:documentation>
+      <wsdl:input message="tns:SiFuncionaSoapIn" />
+      <wsdl:output message="tns:SiFuncionaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Valida">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Validar Tarjeta</wsdl:documentation>
+      <wsdl:input message="tns:ValidaSoapIn" />
+      <wsdl:output message="tns:ValidaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Validar Pin con la identificacion</wsdl:documentation>
+      <wsdl:input message="tns:ValidaByIdSoapIn" />
+      <wsdl:output message="tns:ValidaByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdActivas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Validar Pin con la identificacion, solo tarjetas activas</wsdl:documentation>
+      <wsdl:input message="tns:ValidaByIdActivasSoapIn" />
+      <wsdl:output message="tns:ValidaByIdActivasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaByID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Suspender Tarjetas por Identificacion </wsdl:documentation>
+      <wsdl:input message="tns:BloquearTarjetaByIDSoapIn" />
+      <wsdl:output message="tns:BloquearTarjetaByIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaByIDActivas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Anular Tarjetas por Identificacion, solo tarjetas activas </wsdl:documentation>
+      <wsdl:input message="tns:BloquearTarjetaByIDActivasSoapIn" />
+      <wsdl:output message="tns:BloquearTarjetaByIDActivasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjeta_ID_Anio">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Anular Tarjetas por Identificacion y Anio Nacimiento</wsdl:documentation>
+      <wsdl:input message="tns:BloquearTarjeta_ID_AnioSoapIn" />
+      <wsdl:output message="tns:BloquearTarjeta_ID_AnioSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaxNum">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Anula/Suspende Tarjeta por Número Tipo=(1=Anulo/0=Suspendo)  Origen=(L=Solo Local/B=Ambas) </wsdl:documentation>
+      <wsdl:input message="tns:BloquearTarjetaxNumSoapIn" />
+      <wsdl:output message="tns:BloquearTarjetaxNumSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LeerIdentificacion">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Leer la identificacion</wsdl:documentation>
+      <wsdl:input message="tns:LeerIdentificacionSoapIn" />
+      <wsdl:output message="tns:LeerIdentificacionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LeeUnaTarjetaxId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Leer que tarjeta esta asociada a la Identificacion</wsdl:documentation>
+      <wsdl:input message="tns:LeeUnaTarjetaxIdSoapIn" />
+      <wsdl:output message="tns:LeeUnaTarjetaxIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdActivasL">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Validar Pin con la identificacion, solo tarjetas activas en solo Base Local</wsdl:documentation>
+      <wsdl:input message="tns:ValidaByIdActivasLSoapIn" />
+      <wsdl:output message="tns:ValidaByIdActivasLSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaPinbyTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para consultar el Pin de una Tarjeta</wsdl:documentation>
+      <wsdl:input message="tns:ConsultaPinbyTarjetaSoapIn" />
+      <wsdl:output message="tns:ConsultaPinbyTarjetaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByTarjetasActivas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Validar Pin dado el numero de Tarjeta, solo tarjetas activas en solo Base Local</wsdl:documentation>
+      <wsdl:input message="tns:ValidaByTarjetasActivasSoapIn" />
+      <wsdl:output message="tns:ValidaByTarjetasActivasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SuspendeByActivasxPin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para suspender tarjetas dado la Id y el Pin, solo tarjetas activas</wsdl:documentation>
+      <wsdl:input message="tns:SuspendeByActivasxPinSoapIn" />
+      <wsdl:output message="tns:SuspendeByActivasxPinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjetaPrincipalxId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consulta la tarjeta principal dada una Id </wsdl:documentation>
+      <wsdl:input message="tns:ConsultaTarjetaPrincipalxIdSoapIn" />
+      <wsdl:output message="tns:ConsultaTarjetaPrincipalxIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaCuentaPrinxTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consultar la cuenta principal de una tarjeta principal</wsdl:documentation>
+      <wsdl:input message="tns:ConsultaCuentaPrinxTarjetaSoapIn" />
+      <wsdl:output message="tns:ConsultaCuentaPrinxTarjetaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AnulaRenuevaTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para suspender Una tarjeta y reponerla</wsdl:documentation>
+      <wsdl:input message="tns:AnulaRenuevaTarjetaSoapIn" />
+      <wsdl:output message="tns:AnulaRenuevaTarjetaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LeeTarjetasxIdActivas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Leer que tarjetas estan asociadas a la Identificacion</wsdl:documentation>
+      <wsdl:input message="tns:LeeTarjetasxIdActivasSoapIn" />
+      <wsdl:output message="tns:LeeTarjetasxIdActivasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DesbloqueaTarjetaById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Desbloquear una tarjeta Dada la Identificacion y el Pin, solo tarjetas activas</wsdl:documentation>
+      <wsdl:input message="tns:DesbloqueaTarjetaByIdSoapIn" />
+      <wsdl:output message="tns:DesbloqueaTarjetaByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiaClaveTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite Cambiar la clave de una tarjeta, solo tarjetas activas en solo Base Local</wsdl:documentation>
+      <wsdl:input message="tns:CambiaClaveTarjetaSoapIn" />
+      <wsdl:output message="tns:CambiaClaveTarjetaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LeeTodasTarjetasById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para leer todas las tarjetas tarjeta Dada la Identificacion, solo tarjetas entregadas</wsdl:documentation>
+      <wsdl:input message="tns:LeeTodasTarjetasByIdSoapIn" />
+      <wsdl:output message="tns:LeeTodasTarjetasByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdPrin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Validar Pin con la identificacion, solo tarjetas  Principales, Activas y vigentes</wsdl:documentation>
+      <wsdl:input message="tns:ValidaByIdPrinSoapIn" />
+      <wsdl:output message="tns:ValidaByIdPrinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para leer el estado de una tarjeta</wsdl:documentation>
+      <wsdl:input message="tns:ConsultaTarjetaSoapIn" />
+      <wsdl:output message="tns:ConsultaTarjetaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CambioClaveDefinitivo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite Cambiar la clave de una tarjeta, solo tarjetas activas en solo Base Local</wsdl:documentation>
+      <wsdl:input message="tns:CambioClaveDefinitivoSoapIn" />
+      <wsdl:output message="tns:CambioClaveDefinitivoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaIdC">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Suspender Tarjetas por Identificacion </wsdl:documentation>
+      <wsdl:input message="tns:BloquearTarjetaIdCSoapIn" />
+      <wsdl:output message="tns:BloquearTarjetaIdCSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByTarjetasActivasVS">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Validar Tarjetas Activas VS </wsdl:documentation>
+      <wsdl:input message="tns:ValidaByTarjetasActivasVSSoapIn" />
+      <wsdl:output message="tns:ValidaByTarjetasActivasVSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TarjetasActVigEnt">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consultar la tarjetas activas, vigentes y entregadas. Dado por Nro Identificacion</wsdl:documentation>
+      <wsdl:input message="tns:TarjetasActVigEntSoapIn" />
+      <wsdl:output message="tns:TarjetasActVigEntSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AsignaTarjetaInnominada">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite buscar y asociar una tarjeta innominada a una cuenta dada </wsdl:documentation>
+      <wsdl:input message="tns:AsignaTarjetaInnominadaSoapIn" />
+      <wsdl:output message="tns:AsignaTarjetaInnominadaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AsignaCuentaTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite asociar una cuenta dada </wsdl:documentation>
+      <wsdl:input message="tns:AsignaCuentaTarjetaSoapIn" />
+      <wsdl:output message="tns:AsignaCuentaTarjetaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AnulaTarjetaxId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Suspender Tarjetas por Identificacion </wsdl:documentation>
+      <wsdl:input message="tns:AnulaTarjetaxIdSoapIn" />
+      <wsdl:output message="tns:AnulaTarjetaxIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaClavexId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que valida ingresada,  dada la Identificacion </wsdl:documentation>
+      <wsdl:input message="tns:ValidaClavexIdSoapIn" />
+      <wsdl:output message="tns:ValidaClavexIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTarjetaNew">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite crear una nueva Tarjeta Principal </wsdl:documentation>
+      <wsdl:input message="tns:CrearTarjetaNewSoapIn" />
+      <wsdl:output message="tns:CrearTarjetaNewSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaDatosTarjetas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consultar la tarjetas activas, vigentes. Dado por Nro Identificacion</wsdl:documentation>
+      <wsdl:input message="tns:ConsultaDatosTarjetasSoapIn" />
+      <wsdl:output message="tns:ConsultaDatosTarjetasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MantenimientoDatosTarjetas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite Asignar a una tarjeta las cuentas y canales asociados a ella </wsdl:documentation>
+      <wsdl:input message="tns:MantenimientoDatosTarjetasSoapIn" />
+      <wsdl:output message="tns:MantenimientoDatosTarjetasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaPinIVRL">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que valida el Pin ingresado en unsa base de datos local </wsdl:documentation>
+      <wsdl:input message="tns:ValidaPinIVRLSoapIn" />
+      <wsdl:output message="tns:ValidaPinIVRLSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaClaveUltDigitos">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Utilizada para Validar que el pin ingresado es correcto, Por identificacion, 4 ultimos digitos y clave</wsdl:documentation>
+      <wsdl:input message="tns:ValidaClaveUltDigitosSoapIn" />
+      <wsdl:output message="tns:ValidaClaveUltDigitosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiaClaveUltDigitos">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Utilizada para Cambiar la Clave, Por identificacion, 4 ultimos digitos y clave</wsdl:documentation>
+      <wsdl:input message="tns:CambiaClaveUltDigitosSoapIn" />
+      <wsdl:output message="tns:CambiaClaveUltDigitosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdPin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Validar Pin con la identificacion, solo tarjetas ACTIVAS, VIGENTES, ENTREGADAS </wsdl:documentation>
+      <wsdl:input message="tns:ValidaByIdPinSoapIn" />
+      <wsdl:output message="tns:ValidaByIdPinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivaTarjetaxId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite levantar la suspension de tarjetas por Identificacion </wsdl:documentation>
+      <wsdl:input message="tns:ActivaTarjetaxIdSoapIn" />
+      <wsdl:output message="tns:ActivaTarjetaxIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivaTarjetaxNum">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite levantar la suspension de tarjetas por numero de Tarjeta </wsdl:documentation>
+      <wsdl:input message="tns:ActivaTarjetaxNumSoapIn" />
+      <wsdl:output message="tns:ActivaTarjetaxNumSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ServiceHttpGet">
+    <wsdl:operation name="SiFunciona">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para determinar si el WebService esta activo</wsdl:documentation>
+      <wsdl:input message="tns:SiFuncionaHttpGetIn" />
+      <wsdl:output message="tns:SiFuncionaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjetaPrincipalxId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consulta la tarjeta principal dada una Id </wsdl:documentation>
+      <wsdl:input message="tns:ConsultaTarjetaPrincipalxIdHttpGetIn" />
+      <wsdl:output message="tns:ConsultaTarjetaPrincipalxIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaCuentaPrinxTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consultar la cuenta principal de una tarjeta principal</wsdl:documentation>
+      <wsdl:input message="tns:ConsultaCuentaPrinxTarjetaHttpGetIn" />
+      <wsdl:output message="tns:ConsultaCuentaPrinxTarjetaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DesbloqueaTarjetaById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Desbloquear una tarjeta Dada la Identificacion y el Pin, solo tarjetas activas</wsdl:documentation>
+      <wsdl:input message="tns:DesbloqueaTarjetaByIdHttpGetIn" />
+      <wsdl:output message="tns:DesbloqueaTarjetaByIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiaClaveTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite Cambiar la clave de una tarjeta, solo tarjetas activas en solo Base Local</wsdl:documentation>
+      <wsdl:input message="tns:CambiaClaveTarjetaHttpGetIn" />
+      <wsdl:output message="tns:CambiaClaveTarjetaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LeeTodasTarjetasById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para leer todas las tarjetas tarjeta Dada la Identificacion, solo tarjetas entregadas</wsdl:documentation>
+      <wsdl:input message="tns:LeeTodasTarjetasByIdHttpGetIn" />
+      <wsdl:output message="tns:LeeTodasTarjetasByIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para leer el estado de una tarjeta</wsdl:documentation>
+      <wsdl:input message="tns:ConsultaTarjetaHttpGetIn" />
+      <wsdl:output message="tns:ConsultaTarjetaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TarjetasActVigEnt">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consultar la tarjetas activas, vigentes y entregadas. Dado por Nro Identificacion</wsdl:documentation>
+      <wsdl:input message="tns:TarjetasActVigEntHttpGetIn" />
+      <wsdl:output message="tns:TarjetasActVigEntHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AsignaTarjetaInnominada">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite buscar y asociar una tarjeta innominada a una cuenta dada </wsdl:documentation>
+      <wsdl:input message="tns:AsignaTarjetaInnominadaHttpGetIn" />
+      <wsdl:output message="tns:AsignaTarjetaInnominadaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AsignaCuentaTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite asociar una cuenta dada </wsdl:documentation>
+      <wsdl:input message="tns:AsignaCuentaTarjetaHttpGetIn" />
+      <wsdl:output message="tns:AsignaCuentaTarjetaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTarjetaNew">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite crear una nueva Tarjeta Principal </wsdl:documentation>
+      <wsdl:input message="tns:CrearTarjetaNewHttpGetIn" />
+      <wsdl:output message="tns:CrearTarjetaNewHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaDatosTarjetas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consultar la tarjetas activas, vigentes. Dado por Nro Identificacion</wsdl:documentation>
+      <wsdl:input message="tns:ConsultaDatosTarjetasHttpGetIn" />
+      <wsdl:output message="tns:ConsultaDatosTarjetasHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MantenimientoDatosTarjetas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite Asignar a una tarjeta las cuentas y canales asociados a ella </wsdl:documentation>
+      <wsdl:input message="tns:MantenimientoDatosTarjetasHttpGetIn" />
+      <wsdl:output message="tns:MantenimientoDatosTarjetasHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ServiceHttpPost">
+    <wsdl:operation name="SiFunciona">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para determinar si el WebService esta activo</wsdl:documentation>
+      <wsdl:input message="tns:SiFuncionaHttpPostIn" />
+      <wsdl:output message="tns:SiFuncionaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjetaPrincipalxId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consulta la tarjeta principal dada una Id </wsdl:documentation>
+      <wsdl:input message="tns:ConsultaTarjetaPrincipalxIdHttpPostIn" />
+      <wsdl:output message="tns:ConsultaTarjetaPrincipalxIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaCuentaPrinxTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consultar la cuenta principal de una tarjeta principal</wsdl:documentation>
+      <wsdl:input message="tns:ConsultaCuentaPrinxTarjetaHttpPostIn" />
+      <wsdl:output message="tns:ConsultaCuentaPrinxTarjetaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DesbloqueaTarjetaById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para Desbloquear una tarjeta Dada la Identificacion y el Pin, solo tarjetas activas</wsdl:documentation>
+      <wsdl:input message="tns:DesbloqueaTarjetaByIdHttpPostIn" />
+      <wsdl:output message="tns:DesbloqueaTarjetaByIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiaClaveTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite Cambiar la clave de una tarjeta, solo tarjetas activas en solo Base Local</wsdl:documentation>
+      <wsdl:input message="tns:CambiaClaveTarjetaHttpPostIn" />
+      <wsdl:output message="tns:CambiaClaveTarjetaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LeeTodasTarjetasById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para leer todas las tarjetas tarjeta Dada la Identificacion, solo tarjetas entregadas</wsdl:documentation>
+      <wsdl:input message="tns:LeeTodasTarjetasByIdHttpPostIn" />
+      <wsdl:output message="tns:LeeTodasTarjetasByIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion Para leer el estado de una tarjeta</wsdl:documentation>
+      <wsdl:input message="tns:ConsultaTarjetaHttpPostIn" />
+      <wsdl:output message="tns:ConsultaTarjetaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TarjetasActVigEnt">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consultar la tarjetas activas, vigentes y entregadas. Dado por Nro Identificacion</wsdl:documentation>
+      <wsdl:input message="tns:TarjetasActVigEntHttpPostIn" />
+      <wsdl:output message="tns:TarjetasActVigEntHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AsignaTarjetaInnominada">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite buscar y asociar una tarjeta innominada a una cuenta dada </wsdl:documentation>
+      <wsdl:input message="tns:AsignaTarjetaInnominadaHttpPostIn" />
+      <wsdl:output message="tns:AsignaTarjetaInnominadaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AsignaCuentaTarjeta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite asociar una cuenta dada </wsdl:documentation>
+      <wsdl:input message="tns:AsignaCuentaTarjetaHttpPostIn" />
+      <wsdl:output message="tns:AsignaCuentaTarjetaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTarjetaNew">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite crear una nueva Tarjeta Principal </wsdl:documentation>
+      <wsdl:input message="tns:CrearTarjetaNewHttpPostIn" />
+      <wsdl:output message="tns:CrearTarjetaNewHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaDatosTarjetas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite consultar la tarjetas activas, vigentes. Dado por Nro Identificacion</wsdl:documentation>
+      <wsdl:input message="tns:ConsultaDatosTarjetasHttpPostIn" />
+      <wsdl:output message="tns:ConsultaDatosTarjetasHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MantenimientoDatosTarjetas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Funcion que permite Asignar a una tarjeta las cuentas y canales asociados a ella </wsdl:documentation>
+      <wsdl:input message="tns:MantenimientoDatosTarjetasHttpPostIn" />
+      <wsdl:output message="tns:MantenimientoDatosTarjetasHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServiceSoap" type="tns:ServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SiFunciona">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/SiFunciona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Valida">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/Valida" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaById">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdActivas">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByIdActivas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaByID">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/BloquearTarjetaByID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaByIDActivas">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/BloquearTarjetaByIDActivas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjeta_ID_Anio">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/BloquearTarjeta_ID_Anio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaxNum">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/BloquearTarjetaxNum" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LeerIdentificacion">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/LeerIdentificacion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LeeUnaTarjetaxId">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/LeeUnaTarjetaxId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdActivasL">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByIdActivasL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaPinbyTarjeta">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ConsultaPinbyTarjeta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByTarjetasActivas">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByTarjetasActivas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SuspendeByActivasxPin">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/SuspendeByActivasxPin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjetaPrincipalxId">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ConsultaTarjetaPrincipalxId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaCuentaPrinxTarjeta">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ConsultaCuentaPrinxTarjeta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AnulaRenuevaTarjeta">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/AnulaRenuevaTarjeta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LeeTarjetasxIdActivas">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/LeeTarjetasxIdActivas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DesbloqueaTarjetaById">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/DesbloqueaTarjetaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiaClaveTarjeta">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/CambiaClaveTarjeta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LeeTodasTarjetasById">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/LeeTodasTarjetasById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdPrin">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByIdPrin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjeta">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ConsultaTarjeta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambioClaveDefinitivo">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/CambioClaveDefinitivo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaIdC">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/BloquearTarjetaIdC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByTarjetasActivasVS">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByTarjetasActivasVS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TarjetasActVigEnt">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/TarjetasActVigEnt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignaTarjetaInnominada">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/AsignaTarjetaInnominada" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignaCuentaTarjeta">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/AsignaCuentaTarjeta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AnulaTarjetaxId">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/AnulaTarjetaxId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaClavexId">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaClavexId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTarjetaNew">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/CrearTarjetaNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaDatosTarjetas">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ConsultaDatosTarjetas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MantenimientoDatosTarjetas">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/MantenimientoDatosTarjetas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaPinIVRL">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaPinIVRL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaClaveUltDigitos">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaClaveUltDigitos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiaClaveUltDigitos">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/CambiaClaveUltDigitos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdPin">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByIdPin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivaTarjetaxId">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ActivaTarjetaxId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivaTarjetaxNum">
+      <soap:operation soapAction="http://AlexSoft/ExtremeWebServices/ActivaTarjetaxNum" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceSoap12" type="tns:ServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SiFunciona">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/SiFunciona" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Valida">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/Valida" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaById">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdActivas">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByIdActivas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaByID">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/BloquearTarjetaByID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaByIDActivas">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/BloquearTarjetaByIDActivas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjeta_ID_Anio">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/BloquearTarjeta_ID_Anio" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaxNum">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/BloquearTarjetaxNum" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LeerIdentificacion">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/LeerIdentificacion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LeeUnaTarjetaxId">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/LeeUnaTarjetaxId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdActivasL">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByIdActivasL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaPinbyTarjeta">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ConsultaPinbyTarjeta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByTarjetasActivas">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByTarjetasActivas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SuspendeByActivasxPin">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/SuspendeByActivasxPin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjetaPrincipalxId">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ConsultaTarjetaPrincipalxId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaCuentaPrinxTarjeta">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ConsultaCuentaPrinxTarjeta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AnulaRenuevaTarjeta">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/AnulaRenuevaTarjeta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LeeTarjetasxIdActivas">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/LeeTarjetasxIdActivas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DesbloqueaTarjetaById">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/DesbloqueaTarjetaById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiaClaveTarjeta">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/CambiaClaveTarjeta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LeeTodasTarjetasById">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/LeeTodasTarjetasById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdPrin">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByIdPrin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjeta">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ConsultaTarjeta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambioClaveDefinitivo">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/CambioClaveDefinitivo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BloquearTarjetaIdC">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/BloquearTarjetaIdC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByTarjetasActivasVS">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByTarjetasActivasVS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TarjetasActVigEnt">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/TarjetasActVigEnt" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignaTarjetaInnominada">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/AsignaTarjetaInnominada" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignaCuentaTarjeta">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/AsignaCuentaTarjeta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AnulaTarjetaxId">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/AnulaTarjetaxId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaClavexId">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaClavexId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTarjetaNew">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/CrearTarjetaNew" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaDatosTarjetas">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ConsultaDatosTarjetas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MantenimientoDatosTarjetas">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/MantenimientoDatosTarjetas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaPinIVRL">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaPinIVRL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaClaveUltDigitos">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaClaveUltDigitos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiaClaveUltDigitos">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/CambiaClaveUltDigitos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaByIdPin">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ValidaByIdPin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivaTarjetaxId">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ActivaTarjetaxId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivaTarjetaxNum">
+      <soap12:operation soapAction="http://AlexSoft/ExtremeWebServices/ActivaTarjetaxNum" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceHttpGet" type="tns:ServiceHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="SiFunciona">
+      <http:operation location="/SiFunciona" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjetaPrincipalxId">
+      <http:operation location="/ConsultaTarjetaPrincipalxId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaCuentaPrinxTarjeta">
+      <http:operation location="/ConsultaCuentaPrinxTarjeta" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DesbloqueaTarjetaById">
+      <http:operation location="/DesbloqueaTarjetaById" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiaClaveTarjeta">
+      <http:operation location="/CambiaClaveTarjeta" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LeeTodasTarjetasById">
+      <http:operation location="/LeeTodasTarjetasById" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjeta">
+      <http:operation location="/ConsultaTarjeta" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TarjetasActVigEnt">
+      <http:operation location="/TarjetasActVigEnt" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignaTarjetaInnominada">
+      <http:operation location="/AsignaTarjetaInnominada" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignaCuentaTarjeta">
+      <http:operation location="/AsignaCuentaTarjeta" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTarjetaNew">
+      <http:operation location="/CrearTarjetaNew" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaDatosTarjetas">
+      <http:operation location="/ConsultaDatosTarjetas" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MantenimientoDatosTarjetas">
+      <http:operation location="/MantenimientoDatosTarjetas" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceHttpPost" type="tns:ServiceHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="SiFunciona">
+      <http:operation location="/SiFunciona" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjetaPrincipalxId">
+      <http:operation location="/ConsultaTarjetaPrincipalxId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaCuentaPrinxTarjeta">
+      <http:operation location="/ConsultaCuentaPrinxTarjeta" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DesbloqueaTarjetaById">
+      <http:operation location="/DesbloqueaTarjetaById" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiaClaveTarjeta">
+      <http:operation location="/CambiaClaveTarjeta" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LeeTodasTarjetasById">
+      <http:operation location="/LeeTodasTarjetasById" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaTarjeta">
+      <http:operation location="/ConsultaTarjeta" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TarjetasActVigEnt">
+      <http:operation location="/TarjetasActVigEnt" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignaTarjetaInnominada">
+      <http:operation location="/AsignaTarjetaInnominada" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignaCuentaTarjeta">
+      <http:operation location="/AsignaCuentaTarjeta" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTarjetaNew">
+      <http:operation location="/CrearTarjetaNew" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaDatosTarjetas">
+      <http:operation location="/ConsultaDatosTarjetas" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MantenimientoDatosTarjetas">
+      <http:operation location="/MantenimientoDatosTarjetas" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Service">
+    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">WebService Validacion Tarjeta</wsdl:documentation>
+    <wsdl:port name="ServiceSoap" binding="tns:ServiceSoap">
+      <soap:address location="http://10.1.198.243/ExtremeWebServices/service.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServiceSoap12" binding="tns:ServiceSoap12">
+      <soap12:address location="http://10.1.198.243/ExtremeWebServices/service.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServiceHttpGet" binding="tns:ServiceHttpGet">
+      <http:address location="http://10.1.198.243/ExtremeWebServices/service.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServiceHttpPost" binding="tns:ServiceHttpPost">
+      <http:address location="http://10.1.198.243/ExtremeWebServices/service.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

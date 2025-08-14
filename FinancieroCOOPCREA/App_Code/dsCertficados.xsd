@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsCertficados" targetNamespace="http://tempuri.org/dsCertficados.xsd" xmlns:mstns="http://tempuri.org/dsCertficados.xsd" xmlns="http://tempuri.org/dsCertficados.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsCertficados" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="dsCertficados" msprop:Generator_UserDSName="dsCertficados">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtCertificados" msprop:Generator_TableClassName="dtCertificadosDataTable" msprop:Generator_TableVarName="tabledtCertificados" msprop:Generator_TablePropName="dtCertificados" msprop:Generator_RowDeletingName="dtCertificadosRowDeleting" msprop:Generator_RowChangingName="dtCertificadosRowChanging" msprop:Generator_RowEvHandlerName="dtCertificadosRowChangeEventHandler" msprop:Generator_RowDeletedName="dtCertificadosRowDeleted" msprop:Generator_UserTableName="dtCertificados" msprop:Generator_RowChangedName="dtCertificadosRowChanged" msprop:Generator_RowEvArgName="dtCertificadosRowChangeEvent" msprop:Generator_RowClassName="dtCertificadosRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="num_Certificado" msprop:Generator_ColumnVarNameInTable="columnnum_Certificado" msprop:Generator_ColumnPropNameInRow="num_Certificado" msprop:Generator_ColumnPropNameInTable="num_CertificadoColumn" msprop:Generator_UserColumnName="num_Certificado" type="xs:string" minOccurs="0" />
+              <xs:element name="Sucursal_Destino" msprop:Generator_ColumnVarNameInTable="columnSucursal_Destino" msprop:Generator_ColumnPropNameInRow="Sucursal_Destino" msprop:Generator_ColumnPropNameInTable="Sucursal_DestinoColumn" msprop:Generator_UserColumnName="Sucursal_Destino" type="xs:string" minOccurs="0" />
+              <xs:element name="Oficina_Destino" msprop:Generator_ColumnVarNameInTable="columnOficina_Destino" msprop:Generator_ColumnPropNameInRow="Oficina_Destino" msprop:Generator_ColumnPropNameInTable="Oficina_DestinoColumn" msprop:Generator_UserColumnName="Oficina_Destino" type="xs:string" minOccurs="0" />
+              <xs:element name="Fecha_Ingreso" msprop:Generator_ColumnVarNameInTable="columnFecha_Ingreso" msprop:Generator_ColumnPropNameInRow="Fecha_Ingreso" msprop:Generator_ColumnPropNameInTable="Fecha_IngresoColumn" msprop:Generator_UserColumnName="Fecha_Ingreso" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtAperturaCheques" msprop:Generator_TableClassName="dtAperturaChequesDataTable" msprop:Generator_TableVarName="tabledtAperturaCheques" msprop:Generator_RowChangedName="dtAperturaChequesRowChanged" msprop:Generator_TablePropName="dtAperturaCheques" msprop:Generator_RowDeletingName="dtAperturaChequesRowDeleting" msprop:Generator_RowChangingName="dtAperturaChequesRowChanging" msprop:Generator_RowEvHandlerName="dtAperturaChequesRowChangeEventHandler" msprop:Generator_RowDeletedName="dtAperturaChequesRowDeleted" msprop:Generator_RowClassName="dtAperturaChequesRow" msprop:Generator_UserTableName="dtAperturaCheques" msprop:Generator_RowEvArgName="dtAperturaChequesRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Efec" msprop:Generator_ColumnVarNameInTable="columnEfec" msprop:Generator_ColumnPropNameInRow="Efec" msprop:Generator_ColumnPropNameInTable="EfecColumn" msprop:Generator_UserColumnName="Efec" type="xs:string" minOccurs="0" />
+              <xs:element name="Dias" msprop:Generator_ColumnVarNameInTable="columnDias" msprop:Generator_ColumnPropNameInRow="Dias" msprop:Generator_ColumnPropNameInTable="DiasColumn" msprop:Generator_UserColumnName="Dias" type="xs:string" minOccurs="0" />
+              <xs:element name="Bco" msprop:Generator_ColumnVarNameInTable="columnBco" msprop:Generator_ColumnPropNameInRow="Bco" msprop:Generator_ColumnPropNameInTable="BcoColumn" msprop:Generator_UserColumnName="Bco" type="xs:string" minOccurs="0" />
+              <xs:element name="Nombre_del_Banco" msprop:Generator_ColumnVarNameInTable="columnNombre_del_Banco" msprop:Generator_ColumnPropNameInRow="Nombre_del_Banco" msprop:Generator_ColumnPropNameInTable="Nombre_del_BancoColumn" msprop:Generator_UserColumnName="Nombre_del_Banco" type="xs:string" minOccurs="0" />
+              <xs:element name="Nro_Cheque" msprop:Generator_ColumnVarNameInTable="columnNro_Cheque" msprop:Generator_ColumnPropNameInRow="Nro_Cheque" msprop:Generator_ColumnPropNameInTable="Nro_ChequeColumn" msprop:Generator_UserColumnName="Nro_Cheque" type="xs:string" minOccurs="0" />
+              <xs:element name="Nro_Cuenta" msprop:Generator_ColumnVarNameInTable="columnNro_Cuenta" msprop:Generator_ColumnPropNameInRow="Nro_Cuenta" msprop:Generator_ColumnPropNameInTable="Nro_CuentaColumn" msprop:Generator_UserColumnName="Nro_Cuenta" type="xs:string" minOccurs="0" />
+              <xs:element name="Valor" msprop:Generator_ColumnVarNameInTable="columnValor" msprop:Generator_ColumnPropNameInRow="Valor" msprop:Generator_ColumnPropNameInTable="ValorColumn" msprop:Generator_UserColumnName="Valor" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtAperturaEfectivo" msprop:Generator_TableClassName="dtAperturaEfectivoDataTable" msprop:Generator_TableVarName="tabledtAperturaEfectivo" msprop:Generator_RowChangedName="dtAperturaEfectivoRowChanged" msprop:Generator_TablePropName="dtAperturaEfectivo" msprop:Generator_RowDeletingName="dtAperturaEfectivoRowDeleting" msprop:Generator_RowChangingName="dtAperturaEfectivoRowChanging" msprop:Generator_RowEvHandlerName="dtAperturaEfectivoRowChangeEventHandler" msprop:Generator_RowDeletedName="dtAperturaEfectivoRowDeleted" msprop:Generator_RowClassName="dtAperturaEfectivoRow" msprop:Generator_UserTableName="dtAperturaEfectivo" msprop:Generator_RowEvArgName="dtAperturaEfectivoRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Codigo" msprop:Generator_ColumnVarNameInTable="columnCodigo" msprop:Generator_ColumnPropNameInRow="Codigo" msprop:Generator_ColumnPropNameInTable="CodigoColumn" msprop:Generator_UserColumnName="Codigo" type="xs:string" minOccurs="0" />
+              <xs:element name="Denominacion" msprop:Generator_ColumnVarNameInTable="columnDenominacion" msprop:Generator_ColumnPropNameInRow="Denominacion" msprop:Generator_ColumnPropNameInTable="DenominacionColumn" msprop:Generator_UserColumnName="Denominacion" type="xs:string" minOccurs="0" />
+              <xs:element name="Valor" msprop:Generator_ColumnVarNameInTable="columnValor" msprop:Generator_ColumnPropNameInRow="Valor" msprop:Generator_ColumnPropNameInTable="ValorColumn" msprop:Generator_UserColumnName="Valor" type="xs:string" minOccurs="0" />
+              <xs:element name="Cantidad" msprop:Generator_ColumnVarNameInTable="columnCantidad" msprop:Generator_ColumnPropNameInRow="Cantidad" msprop:Generator_ColumnPropNameInTable="CantidadColumn" msprop:Generator_UserColumnName="Cantidad" type="xs:string" minOccurs="0" />
+              <xs:element name="Total" msprop:Generator_ColumnVarNameInTable="columnTotal" msprop:Generator_ColumnPropNameInRow="Total" msprop:Generator_ColumnPropNameInTable="TotalColumn" msprop:Generator_UserColumnName="Total" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtDesEfecArqueo" msprop:Generator_TableClassName="dtDesEfecArqueoDataTable" msprop:Generator_TableVarName="tabledtDesEfecArqueo" msprop:Generator_TablePropName="dtDesEfecArqueo" msprop:Generator_RowDeletingName="dtDesEfecArqueoRowDeleting" msprop:Generator_RowChangingName="dtDesEfecArqueoRowChanging" msprop:Generator_RowEvHandlerName="dtDesEfecArqueoRowChangeEventHandler" msprop:Generator_RowDeletedName="dtDesEfecArqueoRowDeleted" msprop:Generator_UserTableName="dtDesEfecArqueo" msprop:Generator_RowChangedName="dtDesEfecArqueoRowChanged" msprop:Generator_RowEvArgName="dtDesEfecArqueoRowChangeEvent" msprop:Generator_RowClassName="dtDesEfecArqueoRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Denominacion" msprop:Generator_ColumnVarNameInTable="columnDenominacion" msprop:Generator_ColumnPropNameInRow="Denominacion" msprop:Generator_ColumnPropNameInTable="DenominacionColumn" msprop:Generator_UserColumnName="Denominacion" type="xs:string" minOccurs="0" />
+              <xs:element name="Cantidad" msprop:Generator_ColumnVarNameInTable="columnCantidad" msprop:Generator_ColumnPropNameInRow="Cantidad" msprop:Generator_ColumnPropNameInTable="CantidadColumn" msprop:Generator_UserColumnName="Cantidad" type="xs:string" minOccurs="0" />
+              <xs:element name="Valor" msprop:Generator_ColumnVarNameInTable="columnValor" msprop:Generator_ColumnPropNameInRow="Valor" msprop:Generator_ColumnPropNameInTable="ValorColumn" msprop:Generator_UserColumnName="Valor" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtDesCheqArqueo" msprop:Generator_TableClassName="dtDesCheqArqueoDataTable" msprop:Generator_TableVarName="tabledtDesCheqArqueo" msprop:Generator_TablePropName="dtDesCheqArqueo" msprop:Generator_RowDeletingName="dtDesCheqArqueoRowDeleting" msprop:Generator_RowChangingName="dtDesCheqArqueoRowChanging" msprop:Generator_RowEvHandlerName="dtDesCheqArqueoRowChangeEventHandler" msprop:Generator_RowDeletedName="dtDesCheqArqueoRowDeleted" msprop:Generator_UserTableName="dtDesCheqArqueo" msprop:Generator_RowChangedName="dtDesCheqArqueoRowChanged" msprop:Generator_RowEvArgName="dtDesCheqArqueoRowChangeEvent" msprop:Generator_RowClassName="dtDesCheqArqueoRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Nombre_del_Banco" msprop:Generator_ColumnVarNameInTable="columnNombre_del_Banco" msprop:Generator_ColumnPropNameInRow="Nombre_del_Banco" msprop:Generator_ColumnPropNameInTable="Nombre_del_BancoColumn" msprop:Generator_UserColumnName="Nombre_del_Banco" type="xs:string" minOccurs="0" />
+              <xs:element name="Valor" msprop:Generator_ColumnVarNameInTable="columnValor" msprop:Generator_ColumnPropNameInRow="Valor" msprop:Generator_ColumnPropNameInTable="ValorColumn" msprop:Generator_UserColumnName="Valor" type="xs:string" minOccurs="0" />
+              <xs:element name="Nro_Cheque" msprop:Generator_ColumnVarNameInTable="columnNro_Cheque" msprop:Generator_ColumnPropNameInRow="Nro_Cheque" msprop:Generator_ColumnPropNameInTable="Nro_ChequeColumn" msprop:Generator_UserColumnName="Nro_Cheque" type="xs:string" minOccurs="0" />
+              <xs:element name="Nro_Cuenta" msprop:Generator_ColumnVarNameInTable="columnNro_Cuenta" msprop:Generator_ColumnPropNameInRow="Nro_Cuenta" msprop:Generator_ColumnPropNameInTable="Nro_CuentaColumn" msprop:Generator_UserColumnName="Nro_Cuenta" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtCheqGuia" msprop:Generator_TableClassName="dtCheqGuiaDataTable" msprop:Generator_TableVarName="tabledtCheqGuia" msprop:Generator_RowChangedName="dtCheqGuiaRowChanged" msprop:Generator_TablePropName="dtCheqGuia" msprop:Generator_RowDeletingName="dtCheqGuiaRowDeleting" msprop:Generator_RowChangingName="dtCheqGuiaRowChanging" msprop:Generator_RowEvHandlerName="dtCheqGuiaRowChangeEventHandler" msprop:Generator_RowDeletedName="dtCheqGuiaRowDeleted" msprop:Generator_RowClassName="dtCheqGuiaRow" msprop:Generator_UserTableName="dtCheqGuia" msprop:Generator_RowEvArgName="dtCheqGuiaRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Ord" msprop:Generator_ColumnVarNameInTable="columnOrd" msprop:Generator_ColumnPropNameInRow="Ord" msprop:Generator_ColumnPropNameInTable="OrdColumn" msprop:Generator_UserColumnName="Ord" type="xs:string" minOccurs="0" />
+              <xs:element name="Banco" msprop:Generator_ColumnVarNameInTable="columnBanco" msprop:Generator_ColumnPropNameInRow="Banco" msprop:Generator_ColumnPropNameInTable="BancoColumn" msprop:Generator_UserColumnName="Banco" type="xs:string" minOccurs="0" />
+              <xs:element name="Nro_Cuenta" msprop:Generator_ColumnVarNameInTable="columnNro_Cuenta" msprop:Generator_ColumnPropNameInRow="Nro_Cuenta" msprop:Generator_ColumnPropNameInTable="Nro_CuentaColumn" msprop:Generator_UserColumnName="Nro_Cuenta" type="xs:string" minOccurs="0" />
+              <xs:element name="Nro_Cheque" msprop:Generator_ColumnVarNameInTable="columnNro_Cheque" msprop:Generator_ColumnPropNameInRow="Nro_Cheque" msprop:Generator_ColumnPropNameInTable="Nro_ChequeColumn" msprop:Generator_UserColumnName="Nro_Cheque" type="xs:string" minOccurs="0" />
+              <xs:element name="Valor" msprop:Generator_ColumnVarNameInTable="columnValor" msprop:Generator_ColumnPropNameInRow="Valor" msprop:Generator_ColumnPropNameInTable="ValorColumn" msprop:Generator_UserColumnName="Valor" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtAmortiza" msprop:Generator_TableClassName="dtAmortizaDataTable" msprop:Generator_TableVarName="tabledtAmortiza" msprop:Generator_TablePropName="dtAmortiza" msprop:Generator_RowDeletingName="dtAmortizaRowDeleting" msprop:Generator_RowChangingName="dtAmortizaRowChanging" msprop:Generator_RowEvHandlerName="dtAmortizaRowChangeEventHandler" msprop:Generator_RowDeletedName="dtAmortizaRowDeleted" msprop:Generator_UserTableName="dtAmortiza" msprop:Generator_RowChangedName="dtAmortizaRowChanged" msprop:Generator_RowEvArgName="dtAmortizaRowChangeEvent" msprop:Generator_RowClassName="dtAmortizaRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Orden_Cuota" msprop:Generator_ColumnVarNameInTable="columnOrden_Cuota" msprop:Generator_ColumnPropNameInRow="Orden_Cuota" msprop:Generator_ColumnPropNameInTable="Orden_CuotaColumn" msprop:Generator_UserColumnName="Orden_Cuota" type="xs:string" minOccurs="0" />
+              <xs:element name="Fecha_Vence" msprop:Generator_ColumnVarNameInTable="columnFecha_Vence" msprop:Generator_ColumnPropNameInRow="Fecha_Vence" msprop:Generator_ColumnPropNameInTable="Fecha_VenceColumn" msprop:Generator_UserColumnName="Fecha_Vence" type="xs:string" minOccurs="0" />
+              <xs:element name="Valor_Cuota" msprop:Generator_ColumnVarNameInTable="columnValor_Cuota" msprop:Generator_ColumnPropNameInRow="Valor_Cuota" msprop:Generator_ColumnPropNameInTable="Valor_CuotaColumn" msprop:Generator_UserColumnName="Valor_Cuota" type="xs:string" minOccurs="0" />
+              <xs:element name="Valor_Acumulado" msprop:Generator_ColumnVarNameInTable="columnValor_Acumulado" msprop:Generator_ColumnPropNameInRow="Valor_Acumulado" msprop:Generator_ColumnPropNameInTable="Valor_AcumuladoColumn" msprop:Generator_UserColumnName="Valor_Acumulado" type="xs:string" minOccurs="0" />
+              <xs:element name="Interes" msprop:Generator_ColumnVarNameInTable="columnInteres" msprop:Generator_ColumnPropNameInRow="Interes" msprop:Generator_ColumnPropNameInTable="InteresColumn" msprop:Generator_UserColumnName="Interes" type="xs:string" minOccurs="0" />
+              <xs:element name="Total" msprop:Generator_ColumnVarNameInTable="columnTotal" msprop:Generator_ColumnPropNameInRow="Total" msprop:Generator_ColumnPropNameInTable="TotalColumn" msprop:Generator_UserColumnName="Total" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

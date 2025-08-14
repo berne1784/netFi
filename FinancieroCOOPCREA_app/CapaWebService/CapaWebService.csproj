@@ -1,0 +1,291 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{534DEF00-3745-461D-92D7-BAE6883942DA}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CapaWebService</RootNamespace>
+    <AssemblyName>CapaWebService</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="log4net, Version=2.0.12.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.12\lib\net45\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Oracle.DataAccess, Version=2.121.1.0, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\app\product\12.1.0\client_1\odp.net\bin\4\Oracle.DataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.ManagedDataAccess, Version=4.122.19.1, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
+      <HintPath>..\packages\Oracle.ManagedDataAccess.19.3.1\lib\net40\Oracle.ManagedDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="clsCoopFunciones.cs" />
+    <Compile Include="clsEmpresaElectrica.cs" />
+    <Compile Include="clsUserPassword.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\AnulacionCierreCaja\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\AnulacionPago\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\CierreCaja\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\ConsultaMultiple\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\ConsultaPartidasAbiertas\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\DetalleUltimaFactura\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Pago\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="WsdlAuthRef\AnulaCierreCaja.cs" />
+    <Compile Include="WsdlAuthRef\AnulaPago.cs" />
+    <Compile Include="WsdlAuthRef\CierreCaja.cs" />
+    <Compile Include="WsdlAuthRef\Consulta.cs" />
+    <Compile Include="WsdlAuthRef\ConsultaMultiple.cs" />
+    <Compile Include="WsdlAuthRef\ConsultaUltimaFactura.cs" />
+    <Compile Include="WsdlAuthRef\Pago.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\AnulacionCierreCaja\CashPointClosingDocumentERPCancelNotification_Out.wsdl" />
+    <None Include="Web References\AnulacionCierreCaja\DT_CashPtClsgDcmntERPCancNotifMsg_InRETURN.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\AnulacionCierreCaja\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\AnulacionPago\CashPointPaymentReverseNotification_Out.wsdl" />
+    <None Include="Web References\AnulacionPago\DT_PaymentReverse_InRETURN.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\AnulacionPago\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\CierreCaja\CashPointClosingDocumentNotification_Out.wsdl" />
+    <None Include="Web References\CierreCaja\DT_CashPointClosingDocument_In.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\CierreCaja\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\ConsultaMultiple\DT_opensummary_InOpen_Summary.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ConsultaMultiple\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\ConsultaMultiple\SI_OpenSummary_Sync_Out.wsdl" />
+    <None Include="Web References\ConsultaPartidasAbiertas\DT_opensummary_In.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ConsultaPartidasAbiertas\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\ConsultaPartidasAbiertas\SI_OpenSummary_Sync_Out.wsdl" />
+    <None Include="Web References\DetalleUltimaFactura\DT_detaillastinvoice_In.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\DetalleUltimaFactura\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\DetalleUltimaFactura\SI_DetailLastInvoice_Sync_Out.wsdl" />
+    <None Include="Web References\Pago\CashPointPaymentCreateNotification_Out.wsdl" />
+    <None Include="Web References\Pago\DT_CreatePaymnet_InRETURN.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Pago\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Wsdl\CashPointClosingDocumentERPCancelNotification_Out_QAS%28dpower-https%29.wsdl" />
+    <None Include="Wsdl\CashPointClosingDocumentNotification_Out_QAS%28dpower-https%29.wsdl" />
+    <None Include="Wsdl\CashPointPaymentCreateNotification_Out_QAS%28dpower-https%29.wsdl" />
+    <None Include="Wsdl\CashPointPaymentReverseNotification_Out_QAS%28dpower-https%29.wsdl" />
+    <None Include="Wsdl\SI_DetailLastInvoice_Sync_Out_QAS%28dpower-https%29.wsdl" />
+    <None Include="Wsdl\SI_MultipleOpenSummary_Sync_Out_QAS%28dpower-https%29.wsdl" />
+    <None Include="Wsdl\SI_OpenSummary_Sync_Out_QAS%28dpower-https%29.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\CashPointClosingDocumentERPCancelNotification_Out_QAS%28dpower-https%29.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\AnulacionCierreCaja\</RelPath>
+      <UpdateFromURL>C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\CashPointClosingDocumentERPCancelNotification_Out_QAS%28dpower-https%29.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>CapaWebService_AnulacionCierreCaja_CashPointClosingDocumentERPCancelNotification_OutService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\CashPointClosingDocumentNotification_Out_QAS%28dpower-https%29.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\CierreCaja\</RelPath>
+      <UpdateFromURL>C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\CashPointClosingDocumentNotification_Out_QAS%28dpower-https%29.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>CapaWebService_CierreCaja_CashPointClosingDocumentNotification_OutService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\CashPointPaymentCreateNotification_Out_QAS%28dpower-https%29.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Pago\</RelPath>
+      <UpdateFromURL>C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\CashPointPaymentCreateNotification_Out_QAS%28dpower-https%29.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>CapaWebService_Pago_CashPointPaymentCreateNotification_OutService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\CashPointPaymentReverseNotification_Out_QAS%28dpower-https%29.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\AnulacionPago\</RelPath>
+      <UpdateFromURL>C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\CashPointPaymentReverseNotification_Out_QAS%28dpower-https%29.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>CapaWebService_AnulacionPago_CashPointPaymentReverseNotification_OutService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\SI_DetailLastInvoice_Sync_Out_QAS%28dpower-https%29.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\DetalleUltimaFactura\</RelPath>
+      <UpdateFromURL>C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\SI_DetailLastInvoice_Sync_Out_QAS%28dpower-https%29.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>CapaWebService_DetalleUltimaFactura_SI_DetailLastInvoice_Sync_OutService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\SI_OpenSummary_Sync_Out_QAS%28dpower-https%29.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ConsultaPartidasAbiertas\</RelPath>
+      <UpdateFromURL>C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\SI_OpenSummary_Sync_Out_QAS%28dpower-https%29.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>CapaWebService_ConsultaPartidasAbiertas_SI_OpenSummary_Sync_OutService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\SI_MultipleOpenSummary_Sync_Out_QAS%28dpower-https%29.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ConsultaMultiple\</RelPath>
+      <UpdateFromURL>C:\repositorio\VimaCoopCREA\FinancieroCOOPCREA_app\CapaWebService\Wsdl\SI_MultipleOpenSummary_Sync_Out_QAS%28dpower-https%29.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>CapaWebService_ConsultaMultiple_SI_OpenSummary_Sync_OutService</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CapaDatosObjetos\CapaDatosObjetos.csproj">
+      <Project>{c149030e-521e-4c82-a075-ac09d6e3d9a3}</Project>
+      <Name>CapaDatosObjetos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CapaDeDatos\CapaDeDatos.csproj">
+      <Project>{79586215-d8b3-4f5c-a46d-4f22a134714d}</Project>
+      <Name>CapaDeDatos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CapaRepositoryDB\CapaRepositoryDB.csproj">
+      <Project>{D3C200BE-F71C-4F31-9C31-6B3EFADBC6B6}</Project>
+      <Name>CapaRepositoryDB</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

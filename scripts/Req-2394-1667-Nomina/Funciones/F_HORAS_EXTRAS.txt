@@ -1,0 +1,52 @@
+--==NUEVA FUNCION
+FUNCTION F_HORAS_EXTRAS (Pn_codigo_empleado in number) return number 
+  is
+    Ln_NumeroHoras number(16,2):=0;
+    Ln_ValorHoras number(16,2):=0;
+    Ld_FechaIniRol date:=null;
+    Ld_FechafinRol date:=null;
+    Ln_Bonificaciones number(16,2):=0;
+    Ln_Sueldo number(16,2):=0;
+    Result number;
+  begin
+    select (select trunc(add_months(trunc(fecha_ultimo_rol),1),'MM') 
+            from Nom_Tipos_De_Rol where tipo_rol=1),
+           (select trunc(add_months(trunc(fecha_ultimo_rol),1)) 
+            from Nom_Tipos_De_Rol where tipo_rol=1)            
+    into Ld_FechaIniRol,Ld_FechafinRol 
+    from dual;
+
+    select nvl(sum(numero_horas_extraordinaria),0) into Ln_NumeroHoras from nom_horas_extraor_suple
+    where estado='A'
+    and codigo_empleado=Pn_codigo_empleado
+    and trunc(fecha_sistema_autoriza) between Ld_FechaIniRol and Ld_FechaFinRol
+    and codigo_empresa=1;
+
+    begin
+      select (select remuneracion from act_cargos where codigo_cargo=nom_empleados.codigo_cargo)
+      into Ln_Sueldo
+      from Nom_Empleados
+      where codigo_empleado=Pn_codigo_empleado
+      and codigo_empresa=1;
+    exception when no_data_found then
+      Ln_Sueldo:=0;
+    end;
+
+    --bonificacion: estudios, responsabilidad, antiguedad
+    select nvl(sum(valor),0) into Ln_Bonificaciones from nom_rol_calculado
+    where fecha_rol=(select add_months(trunc(fecha_ultimo_rol),1) from Nom_Tipos_De_Rol where tipo_rol=1 )
+    and codigo_empleado=pn_codigo_empleado
+    and rub_codigo in (11,12,18)
+    and tipo_rol=1--pordefecto para q saque los valores
+    and tipo_empleado=1
+    and codigo_empresa=1;
+    
+    select round((((nvl(Ln_Sueldo,0)+nvl(Ln_Bonificaciones,0))/240)*2)*Ln_NumeroHoras,2) into Ln_ValorHoras from dual;
+
+    
+    Result:=Ln_ValorHoras;
+    return (Result);
+
+  EXCEPTION WHEN OTHERS THEN
+       RETURN NULL;
+  end F_HORAS_EXTRAS;

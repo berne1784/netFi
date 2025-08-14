@@ -1,0 +1,172 @@
+--==CREACION DE TABLAS
+-- Create table
+create table CAPTA_LICITUD_DATOS_DESTINO
+(
+  secuencia             NUMBER not null,
+  cuen_numero_cuenta    NUMBER not null,
+  inv_prod_servicio     VARCHAR2(500),
+  adq_equipo_maquinaria VARCHAR2(500),
+  pago_publicidad       VARCHAR2(500),
+  sueldo                VARCHAR2(400),
+  bonificaciones        VARCHAR2(400),
+  decimo_xiii           VARCHAR2(400),
+  decimo_xiv            VARCHAR2(400)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255;
+-- Add comments to the columns 
+comment on column CAPTA_LICITUD_DATOS_DESTINO.secuencia
+  is 'secuencia de la licitud';
+comment on column CAPTA_LICITUD_DATOS_DESTINO.cuen_numero_cuenta
+  is 'cuenta en la cual se origino la licitud';
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CAPTA_LICITUD_DATOS_DESTINO
+  add constraint PK_LICITUD_DAT_DESTINO primary key (SECUENCIA)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255;
+
+--=====
+--=====
+-- Create table
+create table CAPTA_CONF_USU_PERMISO_REPORT_LICITUD
+(
+  codigo_usu_rep  NUMBER not null,
+  codigo_usuario  NUMBER(5),
+  codigo_rol      VARCHAR2(50),
+  estado          VARCHAR2(1),
+  tipo_permiso    VARCHAR2(3),
+  tipo_reporte    VARCHAR2(3),
+  codigo_sucursal NUMBER(4)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Add comments to the columns 
+comment on column CAPTA_CONF_USU_PERMISO_REPORT_LICITUD.codigo_usu_rep
+  is 'CODIGO DEL REGISTRO DE LA TABLA';
+comment on column CAPTA_CONF_USU_PERMISO_REPORT_LICITUD.codigo_usuario
+  is 'CODIGO DEL USUARIO';
+comment on column CAPTA_CONF_USU_PERMISO_REPORT_LICITUD.codigo_rol
+  is 'CODIGO DEL ROL';
+comment on column CAPTA_CONF_USU_PERMISO_REPORT_LICITUD.estado
+  is 'A = ACTIVO, I = INACTIVO';
+comment on column CAPTA_CONF_USU_PERMISO_REPORT_LICITUD.tipo_permiso
+  is 'ROL = CUANDO SE DA EL PERMISO POR ROL, USU = CUANDO SE DA EL PERMISO A UN USUARIO';
+comment on column CAPTA_CONF_USU_PERMISO_REPORT_LICITUD.tipo_reporte
+  is 'CON = CONSOLIDADO, SUC = POR SUCURSAL';
+comment on column CAPTA_CONF_USU_PERMISO_REPORT_LICITUD.codigo_sucursal
+  is 'CODIGO DE SUCURSAL A LA PERTENECE EL SOCIO';
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CAPTA_CONF_USU_PERMISO_REPORT_LICITUD
+  add constraint PK_COD_USU_REP primary key (CODIGO_USU_REP)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+alter table CAPTA_CONF_USU_PERMISO_REPORT_LICITUD
+  add constraint UN_USU_ROL_REPORTE unique (CODIGO_USUARIO, CODIGO_ROL)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+  --==FIN CREACION DE TABLAS
+--=========================
+--=========================
+
+
+--====RESPALDO DE INFORMACION
+--==1 Respaldamso los datos de la tabla
+create table CONF_TIPOS_FONDOS_RES
+as
+select * from CONF_TIPOS_FONDOS
+where codigo in (23, 25, 28)
+and TIPO = 2
+AND ESTADO ='A';
+
+--==2 eliminamos la informacion
+delete from CONF_TIPOS_FONDOS
+where codigo in (23, 25, 28)
+and TIPO = 2
+AND ESTADO ='A';
+commit;
+
+--==3 insertamos los nuevos registros con los nuevos cambios
+insert into CONF_TIPOS_FONDOS values (23, 'INMUEBLES', 2, 'A', NULL);
+insert into CONF_TIPOS_FONDOS values (25, 'LIQUIDACION, JUBILACION', 2, 'A', NULL);
+insert into CONF_TIPOS_FONDOS values (28, 'COBRO DE DEUDA', 2, 'A', NULL);
+
+insert into CONF_TIPOS_FONDOS values (31, 'INGRESO DEL NEGOCIO', 2, 'A', NULL);
+insert into CONF_TIPOS_FONDOS values (32, 'AHORRO DE TRABAJO', 2, 'A', NULL);
+insert into CONF_TIPOS_FONDOS values (33, 'POLIZA', 2, 'A', NULL);
+insert into CONF_TIPOS_FONDOS values (34, 'PRESTAMOS PERSONAL', 2, 'A', NULL);
+
+insert into CONF_TIPOS_FONDOS values (19, 'GIRO DEL NEGOCIO, PROVEEDORES', 1, 'A', NULL);
+insert into CONF_TIPOS_FONDOS values (20, 'PAGO EMPLEADOS', 1, 'A', NULL);
+insert into CONF_TIPOS_FONDOS values (21, 'PAGO DEUDAS', 1, 'A', NULL);
+commit;
+--====FIN RESPALDO DE INFORMACION
+
+
+
+--===CREACION DE NUEVMOS CAPOS.
+-- Add/modify columns 
+alter table CAPTA_LICITUD_DATOS_ORIGEN add actividad_eco_nego varchar2(200);
+alter table CAPTA_LICITUD_DATOS_ORIGEN add lugar_negocio varchar2(200);
+alter table CAPTA_LICITUD_DATOS_ORIGEN add periodo_venta varchar2(200);
+alter table CAPTA_LICITUD_DATOS_ORIGEN add ins_mant_inversion varchar2(200);
+alter table CAPTA_LICITUD_DATOS_ORIGEN add nombre_prestamista varchar2(200);
+--===
+--===
+-- Add/modify columns 
+alter table CAPTA_LICITUD_DATOS_ORIGEN_AUDI add actividad_eco_nego VARCHAR2(200);
+alter table CAPTA_LICITUD_DATOS_ORIGEN_AUDI add lugar_negocio VARCHAR2(200);
+alter table CAPTA_LICITUD_DATOS_ORIGEN_AUDI add periodo_venta VARCHAR2(200);
+alter table CAPTA_LICITUD_DATOS_ORIGEN_AUDI add ins_mant_inversion VARCHAR2(200);
+alter table CAPTA_LICITUD_DATOS_ORIGEN_AUDI add nombre_prestamista VARCHAR2(200);
+--====
+--====
+
+-- Add/modify columns 
+alter table CAPTA_LICITUD_DATOS add mismo_ingreso varchar2(1);
+alter table CAPTA_LICITUD_DATOS add descripcion_nuevo_ingreso varchar2(200);
+-- Add comments to the columns 
+comment on column CAPTA_LICITUD_DATOS.mismo_ingreso
+  is 'S = Mantiene mismo Ingreso, N = No matiene el mismo ingreso';
+comment on column CAPTA_LICITUD_DATOS.descripcion_nuevo_ingreso
+  is 'Nombre de nuevo ingreso';
+  
+--===FIN CREACION DE NUEVMOS CAPOS.  
+
+
+--==INSERTAMOS EL REGOSTRO PARA LA NUEVA OPCION
+insert into sifv_opciones_del_sistema values ('CAJA_REP_LICITUD', 'Impresión Reporte Licitud de Fondos', 'C', '148', 'Caja/CajaImpresionReporteLicitud.aspx', null, null, null, 0);
+commit;

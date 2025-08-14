@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+            font-family: "Montserrat", sans-serif
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        p {
+            font-size: 14px
+        }
+
+        .mail-container {
+            width: 100%;
+            padding: 20px
+        }
+
+            .mail-container .mail {
+                margin: 0 auto;
+                width: 100%;
+                max-width: 650px;
+            }
+
+                .mail-container .mail .content {
+                    width: 100%;
+                    display: block;
+                    margin: 35px 0
+                }
+
+                .mail-container .mail .border-mail {
+                    width: 100%;
+                    padding: 8px 12px;
+                    border: 1px solid #0f76bc;
+                    line-height: 23px;
+                    font-size: 14px;
+                    color: #3b3f44
+                }
+
+                .mail-container .mail .content .socio {
+                    display: block;
+                    margin-bottom: 15px;
+                    text-align: center;
+                }
+
+                .mail-container .mail .content .title {
+                    display: block;
+                    text-align: center;
+                    color: #FFF;
+                    width: 100%;
+                    padding: 6px 12px;
+                    background: #0f76bc;
+                    font-weight: 600;
+                    font-size: 15px
+                }
+
+                .mail-container .mail .content .text {
+                    width: 100%;
+                    padding: 8px 12px;
+                    /*border: 1px solid #0f76bc;*/
+                    line-height: 23px;
+                    font-size: 14px;
+                    color: #3b3f44;
+                    text-align: justify;
+                }
+
+                .mail-container .mail .footer {
+                    width: 100%;
+                    display: -webkit-box;
+                    display: -ms-flexbox;
+                    display: flex;
+                    -ms-flex-wrap: nowrap;
+                    flex-wrap: nowrap;
+                    justify-content: center;
+                }
+
+                    .mail-container .mail .footer img {
+                        width: 100%;
+                        display: block
+                    }
+
+                        .mail-container .mail .footer img:first-child {
+                            width: 75%
+                        }
+
+                        .mail-container .mail .footer img:last-child {
+                            width: 25%
+                        }
+
+                .mail-container .mail .info-footer {
+                    max-width: 100%;
+                    font-size: 9.5px;
+                    display: block;
+                    margin-top: 7px;
+                    color: #0f76bc;
+                }
+
+        .center {
+            text-align: center;
+        }
+
+        .justify {
+            text-align: justify;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .left {
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mail-container">
+        <div class="mail">
+            <img src="https://ws.crea.fin.ec/CDN/header-correo.jpeg">
+            <div class="border-mail">
+                <div class="content">
+                    <p class="socio">[title]</p>
+                    <div class="text">[body]</div>
+                </div>
+
+                <div class="footer">
+                    <img style="width:75%;" src="https://ws.crea.fin.ec/CDN/footer-correo.png" class="header">
+                    <img style="width:25%;" src="https://ws.crea.fin.ec/CDN/tarjeta-animacion.gif" class="header">
+                </div>
+                <p class="info-footer">
+                    Ll&eacutevela a todas partes, pague donde quiera y controle sus consumos de inmediato.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

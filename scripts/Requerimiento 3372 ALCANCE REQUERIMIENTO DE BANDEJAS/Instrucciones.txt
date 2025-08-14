@@ -1,0 +1,4 @@
+1.- Ejecutar el script (Script_Creacion_Campos_Tablas) de la carpeta script
+2.- Copiar los pocedimientos en los respectivos paquetes.
+3.- Copiar las dll de la carpeta bin
+4.- Copiar las formas en las respectivas carpetas.

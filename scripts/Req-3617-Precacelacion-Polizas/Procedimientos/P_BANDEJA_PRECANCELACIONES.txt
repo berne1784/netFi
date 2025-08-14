@@ -1,0 +1,119 @@
+   
+PROCEDURE P_BANDEJA_PRECANCELACIONES(pn_codigo_sucursal   IN NUMBER,
+                                     pn_codigo_usuario    IN NUMBER,
+                                     pn_codigo_plazo      IN NUMBER,
+                                     pn_codigo_socio      IN NUMBER,
+                                     pd_fecha_precancelacion IN DATE,  
+                                     pv_razon_precancela  VARCHAR2,  
+                                     pv_clase_poliza      VARCHAR2,
+                                     pv_observaciones     in varchar,
+                                     pv_estado_bandeja    in varchar2,
+                                     LN_SECUECIA_BANDEJA  OUT VARCHAR2,
+                                     Pv_mensaje           out varchar2,
+                                     pv_error             OUT VARCHAR2) 
+            
+    IS 
+     LN_SEC_BANDEJA NUMBER:=0;
+     lv_estado_cred  varchar2(2):=null;
+     ln_coactivas   number;
+     LV_ESTADO varchar2(2):=null;
+     LN_BANDEJA_PENDIENTE number; 
+     lv_email_enviocorreo varchar2(200):=null;
+     lv_mensaje_correo varchar2(500):=null;
+    BEGIN      
+    
+      for nc in(select numero_credito
+            from cred_garantias_polizas g
+            where g.codigo_plazo =  Pn_Codigo_Plazo
+            and nvl(g.num_formaliza,0) > 0)
+      loop
+        select estado_cred 
+        into lv_estado_cred
+        from cred_creditos
+        where numero_credito = nc.numero_credito;
+       if lv_estado_cred not in('C','E') then
+        Pv_mensaje:=('No se puede continuar con la precancelacion de poliza ya que la misma  es garantia del credito: ' || nc.numero_credito);
+        return;
+       end if;
+      end loop;
+        
+      
+      select count(*) into ln_coactivas from capta_cuentas_bloqueadas b
+      inner join capta_cuentas_socios  c on b.cuen_numero_cuenta = c.cuen_numero_cuenta and b.codigo_producto= c.codigo_producto
+      where codigo_bloqueo =11
+      and valor_bloqueo >0
+      and c.codigo_socio =pn_codigo_socio;
+      
+       if nvl(ln_coactivas,0) >0 then
+        Pv_mensaje:=('No se puede continuar con la precancelacion de poliza ya que el socio tiene COACTIVAS... ' );
+        return;
+       end if;
+       
+       SELECT DEP.ESTADO INTO LV_ESTADO FROM CAPTA_CERTIFICADOS_DEPOSITO DEP
+       WHERE DEP.CODIGO_PLAZO = pn_codigo_plazo;
+       
+       if LV_ESTADO ='T' then
+        Pv_mensaje:=('No se puede continuar con la precancelacion de poliza es de CESION... ' );
+        return;
+       end if;
+       
+       
+       if LV_ESTADO ='C' then
+        Pv_mensaje:=('Poliza se encuentra vencido ' );
+        return;
+       end if;
+       
+        SELECT MAX(SECUENCIA_BANDEJA) INTO LN_SEC_BANDEJA 
+        FROM  CAPTA_CERTDEP_BANDEJA
+        WHERE CODIGO_PLAZO = pn_codigo_plazo
+        AND PROCESADO ='N';
+        
+        IF pv_estado_bandeja = 'P' then
+          
+          SELECT COUNT(*) INTO LN_BANDEJA_PENDIENTE
+          FROM  CAPTA_CERTDEP_BANDEJA B
+          WHERE CODIGO_PLAZO = pn_codigo_plazo
+          AND PROCESADO ='N'
+          AND B.ESTADO_BANDEJA ='P';
+          
+          IF LN_BANDEJA_PENDIENTE > 0 THEN
+              Pv_mensaje:=('Poliza ya se encuentra con solicitud de bandeja pendiente...' );
+               return;
+          END IF;
+        END IF;
+        
+        IF LN_SEC_BANDEJA IS NULL THEN
+          SELECT MAX(NVL(SECUENCIA_BANDEJA,0)) +1  INTO LN_SEC_BANDEJA 
+          FROM  CAPTA_CERTDEP_BANDEJA;
+          IF LN_SEC_BANDEJA IS NULL THEN
+            LN_SEC_BANDEJA:=1;
+          END IF;
+        END IF;
+      
+        INSERT INTO CAPTA_CERTDEP_BANDEJA VALUES 
+        (LN_SEC_BANDEJA,
+         pn_codigo_plazo,
+         pn_codigo_sucursal,
+         pn_codigo_usuario,
+         pv_estado_bandeja, 
+         SYSDATE,
+         pv_observaciones,
+         pd_fecha_precancelacion,  
+         pv_razon_precancela,  
+         pv_clase_poliza,  
+         pn_codigo_socio,'N');
+         
+         IF pv_estado_bandeja IN ('N','A') THEN
+          UPDATE CAPTA_CERTDEP_BANDEJA B SET B.PROCESADO = 'S' 
+          WHERE  B.SECUENCIA_BANDEJA = LN_SEC_BANDEJA
+          AND B.CODIGO_PLAZO = pn_codigo_plazo;
+         END IF;  
+         
+         LN_SECUECIA_BANDEJA := LN_SEC_BANDEJA;
+         
+         
+        EXCEPTION WHEN OTHERS THEN 
+            pv_error:='... ' || sqlerrm;
+            return;    
+    END P_BANDEJA_PRECANCELACIONES;
+      

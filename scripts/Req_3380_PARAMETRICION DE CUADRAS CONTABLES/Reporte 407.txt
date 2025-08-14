@@ -1,0 +1,24 @@
+select cm.codigo_conta_masiva,
+       cm.com_numero,
+       cm.cue_codigo,
+       cp.cue_descripcion,
+       ccc.com_fecha,
+       cm.com_cred_deb,
+       cdc.com_concepto,
+       cm.com_valor,
+       cm.codigo_sucursal,
+       suc.descripcion sucursal,
+       cm.num_registro
+from CON_DETALLE_CONTA_MASIVA cm
+inner join con_detalle_comprobantes cdc on cdc.com_numero = cm.com_numero 
+                                        and cdc.codigo_sucursal = cm.codigo_sucursal
+                                        and cdc.cue_codigo = cm.cue_codigo
+inner join con_cabecera_comprobantes ccc on ccc.com_numero = cm.com_numero 
+                                         and ccc.com_numero = cdc.com_numero 
+                                         and ccc.per_codigo = cdc.per_codigo
+                                         and ccc.codigo_sucursal = cdc.codigo_sucursal                                        
+inner join con_plan cp on cp.cue_codigo = cm.cue_codigo and cp.codigo_sucursal = cm.codigo_sucursal and cp.per_codigo = cdc.per_codigo
+inner join sifv_sucursales suc on suc.codigo_sucursal  = cm.codigo_sucursal
+where cdc.per_codigo = &periodo&
+and trunc(ccc.com_fecha) between &fecha_ini& and &fecha_fin&
+order by cm.codigo_conta_masiva, cm.codigo_sucursal

@@ -1,0 +1,233 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2A4E9FFF-ED1B-4F79-8FEF-432FD1360840}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CapaDatosExtremeMediator</RootNamespace>
+    <AssemblyName>CapaDatosExtremeMediator</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="log4net, Version=2.0.12.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.12\lib\net45\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.1.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\FinancieroCOOPCREA\Dependencias\NewtonSoft\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.DataAccess, Version=2.121.1.0, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\app\product\12.1.0\client_1\odp.net\bin\4\Oracle.DataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="clsConsultas.cs" />
+    <Compile Include="clsEnvioNotificaciones.cs" />
+    <Compile Include="clsExtremeMediator.cs" />
+    <Compile Include="clsExtremeMediatorHttps.cs" />
+    <Compile Include="clsPagosReverso.cs" />
+    <Compile Include="Connected Services\WSDebugEM\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\wsDesarrolloEM\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\WSExtremeMediatorHttps\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\WSExtremeVentanilla\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Modelos\Cisnergia\ParametrosCisnergia.cs" />
+    <Compile Include="Modelos\Cisnergia\RespuestaCisnergia.cs" />
+    <Compile Include="Modelos\CityCom\RespuestaServicioCC.cs" />
+    <Compile Include="Modelos\Generales\CabeceraExtreme.cs" />
+    <Compile Include="Modelos\Generales\DetalleCabecera.cs" />
+    <Compile Include="Modelos\MunicipioGualaceo\Respuesta.cs" />
+    <Compile Include="Modelos\MunicipioGualaceo\Proceso.cs" />
+    <Compile Include="Modelos\MunicipioGualaceo\Mensaje.cs" />
+    <Compile Include="Modelos\MunicipioGualaceo\Empresa.cs" />
+    <Compile Include="Modelos\MunicipioGualaceo\Detalles.cs" />
+    <Compile Include="Modelos\MunicipioGualaceo\Detalle.cs" />
+    <Compile Include="Modelos\MunicipioGualaceo\Contribuyente.cs" />
+    <Compile Include="Modelos\MunicipioGualaceo\RespuestaProceso.cs" />
+    <Compile Include="Modelos\PagoAgil\DetalleConsultaAgil.cs" />
+    <Compile Include="Modelos\PagoAgil\ConsultaAgil.cs" />
+    <Compile Include="Modelos\Etapa\RespuestaPago.cs" />
+    <Compile Include="Modelos\Generales\SecuenciaPagos.cs" />
+    <Compile Include="Modelos\Generales\DatosTransaRevePago.cs" />
+    <Compile Include="Modelos\Etapa\RespuestaConsulta.cs" />
+    <Compile Include="Modelos\Generales\RubrosAPagar.cs" />
+    <Compile Include="Modelos\MunicipioMacas\RespuestaConsultaMacas.cs" />
+    <Compile Include="Modelos\MunicipioMacas\RespuestaImpuestosMacas.cs" />
+    <Compile Include="Modelos\MunicipioMacas\RespuestaPago.cs" />
+    <Compile Include="Modelos\MunicipioMacas\ReversoMacas.cs" />
+    <Compile Include="Modelos\Notificaciones\DataNotificacionEmailSms.cs" />
+    <Compile Include="Modelos\PagoAgil\RespuestaConsultaServicios.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Connected Services\WSDebugEM\Service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\WSDebugEM\Service1.wsdl" />
+    <None Include="Connected Services\WSDebugEM\Service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\wsDesarrolloEM\Service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\wsDesarrolloEM\Service1.wsdl" />
+    <None Include="Connected Services\wsDesarrolloEM\Service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\WSExtremeMediatorHttps\Service1.wsdl" />
+    <None Include="Connected Services\WSExtremeMediatorHttps\ServiceVent.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\WSExtremeMediatorHttps\ServiceVent1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\WSExtremeVentanilla\Service11.wsdl" />
+    <None Include="Connected Services\WSExtremeVentanilla\Service2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\WSExtremeVentanilla\Service21.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\WSDebugEM\" />
+    <WCFMetadataStorage Include="Connected Services\wsDesarrolloEM\" />
+    <WCFMetadataStorage Include="Connected Services\WSExtremeMediatorHttps\" />
+    <WCFMetadataStorage Include="Connected Services\WSExtremeVentanilla\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSExtremeVentanilla\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSExtremeVentanilla\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSExtremeVentanilla\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSExtremeVentanilla\Service1.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSDebugEM\Service.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSDebugEM\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSDebugEM\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSDebugEM\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSExtremeMediatorHttps\ServiceVent.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSExtremeMediatorHttps\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSExtremeMediatorHttps\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WSExtremeMediatorHttps\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsDesarrolloEM\Service.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsDesarrolloEM\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsDesarrolloEM\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsDesarrolloEM\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CapaCorreos\CapaCorreos.csproj">
+      <Project>{b5a35212-44fe-4109-8f15-d51496824160}</Project>
+      <Name>CapaCorreos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CapaDatosObjetos\CapaDatosObjetos.csproj">
+      <Project>{c149030e-521e-4c82-a075-ac09d6e3d9a3}</Project>
+      <Name>CapaDatosObjetos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CapaDeDatos\CapaDeDatos.csproj">
+      <Project>{79586215-d8b3-4f5c-a46d-4f22a134714d}</Project>
+      <Name>CapaDeDatos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CapaRepositoryDB\CapaRepositoryDB.csproj">
+      <Project>{d3c200be-f71c-4f31-9c31-6b3efadbc6b6}</Project>
+      <Name>CapaRepositoryDB</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

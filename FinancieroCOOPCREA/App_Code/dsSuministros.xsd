@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsSuministros" targetNamespace="http://tempuri.org/dsSuministros.xsd" xmlns:mstns="http://tempuri.org/dsSuministros.xsd" xmlns="http://tempuri.org/dsSuministros.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsSuministros" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="dsSuministros" msprop:Generator_DataSetName="dsSuministros">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtDetalleSuministros" msprop:Generator_TableClassName="dtDetalleSuministrosDataTable" msprop:Generator_TableVarName="tabledtDetalleSuministros" msprop:Generator_TablePropName="dtDetalleSuministros" msprop:Generator_RowDeletingName="dtDetalleSuministrosRowDeleting" msprop:Generator_RowChangingName="dtDetalleSuministrosRowChanging" msprop:Generator_RowEvHandlerName="dtDetalleSuministrosRowChangeEventHandler" msprop:Generator_RowDeletedName="dtDetalleSuministrosRowDeleted" msprop:Generator_UserTableName="dtDetalleSuministros" msprop:Generator_RowChangedName="dtDetalleSuministrosRowChanged" msprop:Generator_RowEvArgName="dtDetalleSuministrosRowChangeEvent" msprop:Generator_RowClassName="dtDetalleSuministrosRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PROD_CODIGO" msprop:Generator_ColumnVarNameInTable="columnPROD_CODIGO" msprop:Generator_ColumnPropNameInRow="PROD_CODIGO" msprop:Generator_ColumnPropNameInTable="PROD_CODIGOColumn" msprop:Generator_UserColumnName="PROD_CODIGO" type="xs:string" minOccurs="0" />
+              <xs:element name="PROD_DESCRIPCION" msprop:Generator_ColumnVarNameInTable="columnPROD_DESCRIPCION" msprop:Generator_ColumnPropNameInRow="PROD_DESCRIPCION" msprop:Generator_ColumnPropNameInTable="PROD_DESCRIPCIONColumn" msprop:Generator_UserColumnName="PROD_DESCRIPCION" type="xs:string" minOccurs="0" />
+              <xs:element name="CANTIDAD" msprop:Generator_ColumnVarNameInTable="columnCANTIDAD" msprop:Generator_ColumnPropNameInRow="CANTIDAD" msprop:Generator_ColumnPropNameInTable="CANTIDADColumn" msprop:Generator_UserColumnName="CANTIDAD" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtDetalleSumiTramiCompras" msprop:Generator_TableClassName="dtDetalleSumiTramiComprasDataTable" msprop:Generator_TableVarName="tabledtDetalleSumiTramiCompras" msprop:Generator_RowChangedName="dtDetalleSumiTramiComprasRowChanged" msprop:Generator_TablePropName="dtDetalleSumiTramiCompras" msprop:Generator_RowDeletingName="dtDetalleSumiTramiComprasRowDeleting" msprop:Generator_RowChangingName="dtDetalleSumiTramiComprasRowChanging" msprop:Generator_RowEvHandlerName="dtDetalleSumiTramiComprasRowChangeEventHandler" msprop:Generator_RowDeletedName="dtDetalleSumiTramiComprasRowDeleted" msprop:Generator_RowClassName="dtDetalleSumiTramiComprasRow" msprop:Generator_UserTableName="dtDetalleSumiTramiCompras" msprop:Generator_RowEvArgName="dtDetalleSumiTramiComprasRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PROV_CODIGO" msprop:Generator_ColumnVarNameInTable="columnPROV_CODIGO" msprop:Generator_ColumnPropNameInRow="PROV_CODIGO" msprop:Generator_ColumnPropNameInTable="PROV_CODIGOColumn" msprop:Generator_UserColumnName="PROV_CODIGO" type="xs:string" minOccurs="0" />
+              <xs:element name="PROV_NOMBRES_RAZON_SOC" msprop:Generator_ColumnVarNameInTable="columnPROV_NOMBRES_RAZON_SOC" msprop:Generator_ColumnPropNameInRow="PROV_NOMBRES_RAZON_SOC" msprop:Generator_ColumnPropNameInTable="PROV_NOMBRES_RAZON_SOCColumn" msprop:Generator_UserColumnName="PROV_NOMBRES_RAZON_SOC" type="xs:string" minOccurs="0" />
+              <xs:element name="VALOR" msprop:Generator_ColumnVarNameInTable="columnVALOR" msprop:Generator_ColumnPropNameInRow="VALOR" msprop:Generator_ColumnPropNameInTable="VALORColumn" msprop:Generator_UserColumnName="VALOR" type="xs:string" minOccurs="0" />
+              <xs:element name="OBSERVACIONES" msprop:Generator_ColumnVarNameInTable="columnOBSERVACIONES" msprop:Generator_ColumnPropNameInRow="OBSERVACIONES" msprop:Generator_ColumnPropNameInTable="OBSERVACIONESColumn" msprop:Generator_UserColumnName="OBSERVACIONES" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtDetalleAsigSumiSocio" msprop:Generator_TableClassName="dtDetalleAsigSumiSocioDataTable" msprop:Generator_TableVarName="tabledtDetalleAsigSumiSocio" msprop:Generator_RowChangedName="dtDetalleAsigSumiSocioRowChanged" msprop:Generator_TablePropName="dtDetalleAsigSumiSocio" msprop:Generator_RowDeletingName="dtDetalleAsigSumiSocioRowDeleting" msprop:Generator_RowChangingName="dtDetalleAsigSumiSocioRowChanging" msprop:Generator_RowEvHandlerName="dtDetalleAsigSumiSocioRowChangeEventHandler" msprop:Generator_RowDeletedName="dtDetalleAsigSumiSocioRowDeleted" msprop:Generator_RowClassName="dtDetalleAsigSumiSocioRow" msprop:Generator_UserTableName="dtDetalleAsigSumiSocio" msprop:Generator_RowEvArgName="dtDetalleAsigSumiSocioRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PROD_CODIGO" msprop:Generator_ColumnVarNameInTable="columnPROD_CODIGO" msprop:Generator_ColumnPropNameInRow="PROD_CODIGO" msprop:Generator_ColumnPropNameInTable="PROD_CODIGOColumn" msprop:Generator_UserColumnName="PROD_CODIGO" type="xs:string" minOccurs="0" />
+              <xs:element name="PROD_DESCRIPCION" msprop:Generator_ColumnVarNameInTable="columnPROD_DESCRIPCION" msprop:Generator_ColumnPropNameInRow="PROD_DESCRIPCION" msprop:Generator_ColumnPropNameInTable="PROD_DESCRIPCIONColumn" msprop:Generator_UserColumnName="PROD_DESCRIPCION" type="xs:string" minOccurs="0" />
+              <xs:element name="CANTIDAD" msprop:Generator_ColumnVarNameInTable="columnCANTIDAD" msprop:Generator_ColumnPropNameInRow="CANTIDAD" msprop:Generator_ColumnPropNameInTable="CANTIDADColumn" msprop:Generator_UserColumnName="CANTIDAD" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtSucursalesAsigPremiosSocios">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="codigo_sucursal" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtSucursalesPremios">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CODIGO_SUCURSAL" type="xs:string" minOccurs="0" />
+              <xs:element name="PROD_CODIGO" type="xs:string" minOccurs="0" />
+              <xs:element name="DESCRIPCION" type="xs:string" minOccurs="0" />
+              <xs:element name="CANTIDAD_SOLICITA" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtSocios">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="codigo_socio" type="xs:string" minOccurs="0" />
+              <xs:element name="mcli_numero_id" type="xs:string" minOccurs="0" />
+              <xs:element name="nombres" type="xs:string" minOccurs="0" />
+              <xs:element name="fecha_carga" type="xs:string" minOccurs="0" />
+              <xs:element name="estado" type="xs:string" minOccurs="0" />
+              <xs:element name="codigo_premio" type="xs:string" minOccurs="0" />
+              <xs:element name="total_plazos_fijos" type="xs:string" minOccurs="0" />
+              <xs:element name="sucursal_socio" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtSociosPremios">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CODIGO_SOCIO" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_PREMIO" type="xs:string" minOccurs="0" />
+              <xs:element name="PROD_CODIGO" type="xs:string" minOccurs="0" />
+              <xs:element name="SUCURSAL_SOCIO" type="xs:string" minOccurs="0" />
+              <xs:element name="CANTIDAD" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

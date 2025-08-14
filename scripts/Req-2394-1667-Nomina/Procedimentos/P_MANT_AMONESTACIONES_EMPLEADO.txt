@@ -1,0 +1,23 @@
+Procedure P_MANT_AMONESTACIONES_EMPLEADO (Pn_Codigo_Empresa          in number,  
+                                                Pn_Codigo_usuario          in number,
+                                                Pn_Codigo_Empleado         in number,
+                                                Pd_fecha_amonestacion      in date,
+                                                Pn_Tipo_Amonestacion       in number,
+                                                Pv_Motivo                  in varchar2,
+                                                Pn_Porc_Amonestacion       in number,
+                                                pv_error                   out varchar)
+      is
+        Ln_Secuencia number:=0;
+      begin
+        select max(nvl(secuencia,0))+1 into Ln_Secuencia
+        from nom_empl_amonestaciones 
+        where codigo_empleado=Pn_Codigo_Empleado 
+        and codigo_empresa=Pn_Codigo_Empresa;
+        
+        insert into nom_empl_amonestaciones
+        values
+          (sysdate, Pn_codigo_usuario, Pn_codigo_empresa, Pn_codigo_empleado, 
+           Pd_fecha_amonestacion, Pn_tipo_amonestacion, Pv_motivo, Ln_secuencia,Pn_Porc_Amonestacion);
+      Exception when others then
+        PV_ERROR:= 'PROCEDIMIENTO: P_MANT_DESEMPENO_EMPLEADOS<br>' || sqlerrm;
+      end P_MANT_AMONESTACIONES_EMPLEADO;

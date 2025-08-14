@@ -1,0 +1,1 @@
+drop table CAPTA_ROL_CESION;

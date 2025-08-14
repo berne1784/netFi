@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsSRP" targetNamespace="http://tempuri.org/dsSRP.xsd" xmlns:mstns="http://tempuri.org/dsSRP.xsd" xmlns="http://tempuri.org/dsSRP.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsSRP" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtTransaferenciasDebitar">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CODIGO_MONEDA" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_SOCIO" type="xs:string" minOccurs="0" />
+              <xs:element name="CUEN_NUMERO_CUENTA" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_PRODUCTO" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_TRANSACCION" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_CONCEPTO" type="xs:string" minOccurs="0" />
+              <xs:element name="MOVI_TOTAL_EFEC" type="xs:string" minOccurs="0" />
+              <xs:element name="COSTO_TRAN" type="xs:string" minOccurs="0" />
+              <xs:element name="MOVI_NUMERO_COMPROB" type="xs:string" minOccurs="0" />
+              <xs:element name="MOVI_OBSERVAC" type="xs:string" minOccurs="0" />
+              <xs:element name="SUCURSALT" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_AGENCIA" type="xs:string" minOccurs="0" />
+              <xs:element name="SUCURSALS" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_USUARIO" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_MAQUINA" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_BANCO" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_MOVIMIENTO" type="xs:string" minOccurs="0" />
+              <xs:element name="CUENTA_DEP" type="xs:string" minOccurs="0" />
+              <xs:element name="DUENIO_DEP" type="xs:string" minOccurs="0" />
+              <xs:element name="NOMBRE_BANCO" type="xs:string" minOccurs="0" />
+              <xs:element name="TIPCUE_DEP" type="xs:string" minOccurs="0" />
+              <xs:element name="FECHA_VALOR" type="xs:string" minOccurs="0" />
+              <xs:element name="MOVI_FECHA_TRANSA" type="xs:string" minOccurs="0" />
+              <xs:element name="MOVI_TOTAL_CHEQ" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

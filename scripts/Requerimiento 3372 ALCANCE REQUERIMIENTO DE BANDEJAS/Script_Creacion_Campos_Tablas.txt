@@ -1,0 +1,428 @@
+-- Create table
+create table CRED_ACTAS_BANDEJAS_CAB
+(
+  codigo_acta     NUMBER not null,
+  observaciones   VARCHAR2(500),
+  estado_acta     VARCHAR2(1),
+  codigo_empresa  NUMBER(4),
+  codigo_agencia  NUMBER(4),
+  codigo_sucursal NUMBER(4),
+  codigo_usuario  NUMBER(5),
+  nombre_maquina  VARCHAR2(200),
+  fecha_sistema   DATE,
+  firma_completa  VARCHAR2(1)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Add comments to the columns 
+comment on column CRED_ACTAS_BANDEJAS_CAB.codigo_acta
+  is 'Codigo de acta se genera automaticamente';
+comment on column CRED_ACTAS_BANDEJAS_CAB.observaciones
+  is 'Observaciones del acta';
+comment on column CRED_ACTAS_BANDEJAS_CAB.estado_acta
+  is 'A = ACTIVO, I = INACTIVO';
+comment on column CRED_ACTAS_BANDEJAS_CAB.codigo_empresa
+  is 'Codigo empresa';
+comment on column CRED_ACTAS_BANDEJAS_CAB.codigo_agencia
+  is 'Codigo de agencia donde se realiza el registro, en caso de que estado sea I = INACTIVO se actualizara con informacion de la agencia donde se realiza la actualizacion';
+comment on column CRED_ACTAS_BANDEJAS_CAB.codigo_sucursal
+  is 'Codigo de sucursal donde se realiza el registro en caso de que estado sea I = INACTIVO se actualizara con informacion de la sucursal donde se realiza la actualizacion';
+comment on column CRED_ACTAS_BANDEJAS_CAB.codigo_usuario
+  is 'Codigo de usuario que realiza el registro, en caso de que estado sea I = INACTIVO se actualizara con informacion del usuario que realiza la actualizacion';
+comment on column CRED_ACTAS_BANDEJAS_CAB.nombre_maquina
+  is 'Nombre de la maquina donde se realizar el registro, en caso de que estado sea I = INACTIVO se actualizara con informacion de la maquina que realiza la actualizacion';
+comment on column CRED_ACTAS_BANDEJAS_CAB.fecha_sistema
+  is 'Fecha se registro, en caso de que estado sea I = INACTIVO se actualizara con la fecha de la actualizacion.';
+comment on column CRED_ACTAS_BANDEJAS_CAB.firma_completa
+  is 'S = Se completaron las firmas, N = Firmas incompleas';
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CRED_ACTAS_BANDEJAS_CAB
+  add constraint PK_CODIGO_ACTA_CAB primary key (CODIGO_ACTA)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+
+
+-- Create table
+create table CRED_ACTAS_BANDEJAS_DET
+(
+  codigo_acta    NUMBER not null,
+  numero_credito NUMBER(13) not null,
+  estado_det     VARCHAR2(1),
+  num_registro   NUMBER
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Add comments to the columns 
+comment on column CRED_ACTAS_BANDEJAS_DET.estado_det
+  is 'A = ACTIVO, I = INACTIVO';
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CRED_ACTAS_BANDEJAS_DET
+  add constraint PK_ACT_DET_CRED primary key (CODIGO_ACTA, NUMERO_CREDITO)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+alter table CRED_ACTAS_BANDEJAS_DET
+  add constraint FK_ACT_DET_CRED foreign key (CODIGO_ACTA)
+  references CRED_ACTAS_BANDEJAS_CAB (CODIGO_ACTA);
+
+
+-- Create table
+create table CRED_BANDEJAS_DOC_FIRMADOS
+(
+  codigo_acta     NUMBER not null,
+  firma           VARCHAR2(2) not null,
+  documento       CLOB,
+  codigo_rol      VARCHAR2(20),
+  codigo_empresa  NUMBER(4),
+  codigo_sucursal NUMBER(4),
+  codigo_agencia  NUMBER(4),
+  codigo_usuario  NUMBER(5) not null,
+  nombre_maquina  VARCHAR2(100),
+  fecha_sistema   DATE,
+  estado          VARCHAR2(1)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Add comments to the columns 
+comment on column CRED_BANDEJAS_DOC_FIRMADOS.codigo_acta
+  is 'Codigo del acta generada.';
+comment on column CRED_BANDEJAS_DOC_FIRMADOS.firma
+  is 'F1 = FIRMA 1, F2 = FIRMA 2, F3 = FIRMA 3';
+comment on column CRED_BANDEJAS_DOC_FIRMADOS.documento
+  is 'Docuemento con la firma digital.';
+comment on column CRED_BANDEJAS_DOC_FIRMADOS.codigo_rol
+  is 'Codigo del rol del usuario';
+comment on column CRED_BANDEJAS_DOC_FIRMADOS.estado
+  is 'A = ACTIVO, I = INACTIVO';
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CRED_BANDEJAS_DOC_FIRMADOS
+  add constraint PK_DOC_FIRMADO primary key (CODIGO_ACTA, FIRMA)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+  
+-- Create table
+create table CRED_ESTADOS_CREDITO
+(
+  codigo      VARCHAR2(5) not null,
+  descripcion VARCHAR2(30),
+  estado      CHAR(1)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255;
+-- Add comments to the columns 
+comment on column CRED_ESTADOS_CREDITO.codigo
+  is 'P, C, T, R, FG, EG, A ,N,L,S,E,X,V';
+comment on column CRED_ESTADOS_CREDITO.descripcion
+  is 'DESCRIPCION DEL ESTADO DE CREDITO';
+comment on column CRED_ESTADOS_CREDITO.estado
+  is 'ESTADO A= ACTIVO, I = INACTIVO';
+  
+  
+-- Create table
+create table CRED_ESTADOS_BANDEJA
+(
+  codigo_est_ban VARCHAR2(5) not null,
+  descripcion    VARCHAR2(30),
+  estado         VARCHAR2(1)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CRED_ESTADOS_BANDEJA
+  add constraint PK_CRED_EST_BAN primary key (CODIGO_EST_BAN)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+
+
+-- Create table
+create table CRED_RELA_ESTADOS_BANDEJA
+(
+  codigo_est_ban VARCHAR2(5) not null,
+  codigo_bandeja VARCHAR2(2) not null,
+  estado         VARCHAR2(1)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CRED_RELA_ESTADOS_BANDEJA
+  add constraint PK_CRED_REB primary key (CODIGO_EST_BAN, CODIGO_BANDEJA)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+alter table CRED_RELA_ESTADOS_BANDEJA
+  add constraint FK_CRED_ foreign key (CODIGO_BANDEJA)
+  references CRED_BANDEJAS (CODIGO_BANDEJA);
+alter table CRED_RELA_ESTADOS_BANDEJA
+  add constraint FK_CRED_EST_BANDEJA foreign key (CODIGO_EST_BAN)
+  references CRED_ESTADOS_BANDEJA (CODIGO_EST_BAN);
+
+
+
+
+-- Create table
+create table CRED_BANDEJAS
+(
+  codigo_bandeja VARCHAR2(5) not null,
+  descripcion    VARCHAR2(30),
+  estado         CHAR(1)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CRED_BANDEJAS
+  add constraint FK_CRED_BANDEJAS primary key (CODIGO_BANDEJA)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+
+-- Create table
+create table CRED_CREDITOS_BANDEJAS
+(
+  cod_cred_bandeja    NUMBER not null,
+  numero_credito      NUMBER(10) not null,
+  codigo_bandeja      VARCHAR2(5),
+  estado_cred_bandeja VARCHAR2(2),
+  observaciones       VARCHAR2(500),
+  codigo_empresa      NUMBER(4),
+  codigo_agencia      NUMBER(4),
+  codigo_sucursal     NUMBER(4),
+  codigo_usuario      NUMBER(5),
+  nombre_maquina      VARCHAR2(200),
+  fecha_registro      DATE
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255;
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CRED_CREDITOS_BANDEJAS
+  add constraint PK_COD_CRED_BANDEJA primary key (COD_CRED_BANDEJA)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255;
+alter table CRED_CREDITOS_BANDEJAS
+  add constraint UN_COD_CRED_BANDEJA unique (NUMERO_CREDITO)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255;
+
+-- Create table
+create table CRED_HITORIAL_CRED_BANDEJAS
+(
+  cod_cred_bandeja    NUMBER not null,
+  numero_credito      NUMBER(10) not null,
+  codigo_bandeja      VARCHAR2(5),
+  estado_cred_bandeja VARCHAR2(2),
+  observaciones       VARCHAR2(500),
+  codigo_empresa      NUMBER(4),
+  codigo_agencia      NUMBER(4),
+  codigo_sucursal     NUMBER(4),
+  codigo_usuario      NUMBER(5),
+  nombre_maquina      VARCHAR2(200),
+  fecha_registro      DATE,
+  user_oracle         VARCHAR2(50),
+  terminal            VARCHAR2(50),
+  nombre_equipo       VARCHAR2(50),
+  proceso             VARCHAR2(50)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255;
+
+-- Create/Recreate check constraints 
+alter table CRED_CREDITOS
+  drop constraint CK_CP_ESTADOCRE;
+alter table CRED_CREDITOS
+  add constraint CK_CP_ESTADOCRE
+  check (estado_cred in('P',
+'C', 'T','R','A','N','L','S','E','X','V','B'));
+
+insert into CRED_BANDEJAS (CODIGO_BANDEJA, DESCRIPCION, ESTADO)
+values ('BA', 'BANDEJA ANALISTA', 'A');
+
+insert into CRED_BANDEJAS (CODIGO_BANDEJA, DESCRIPCION, ESTADO)
+values ('BJ', 'BANDEJA JURIDICO', 'A');
+
+insert into CRED_BANDEJAS (CODIGO_BANDEJA, DESCRIPCION, ESTADO)
+values ('BG', 'BANDEJA GERENCIA', 'A');
+commit;
+
+insert into CRED_ESTADOS_CREDITO (CODIGO, DESCRIPCION, ESTADO)
+values ('P', 'PENDIENTE', 'A');
+
+insert into CRED_ESTADOS_CREDITO (CODIGO, DESCRIPCION, ESTADO)
+values ('T', 'TECNICO APROBADO', 'A');
+
+insert into CRED_ESTADOS_CREDITO (CODIGO, DESCRIPCION, ESTADO)
+values ('R', 'REVISION', 'A');
+
+insert into CRED_ESTADOS_CREDITO (CODIGO, DESCRIPCION, ESTADO)
+values ('A', 'APROBACION', 'A');
+
+insert into CRED_ESTADOS_CREDITO (CODIGO, DESCRIPCION, ESTADO)
+values ('L', 'LIQUIDACION', 'A');
+
+insert into CRED_ESTADOS_CREDITO (CODIGO, DESCRIPCION, ESTADO)
+values ('C', 'CANCELADO', 'A');
+
+insert into CRED_ESTADOS_CREDITO (CODIGO, DESCRIPCION, ESTADO)
+values ('N', 'NEGADO', 'A');
+
+insert into CRED_ESTADOS_CREDITO (CODIGO, DESCRIPCION, ESTADO)
+values ('E', 'ELIMINADO', 'A');
+
+insert into CRED_ESTADOS_CREDITO (CODIGO, DESCRIPCION, ESTADO)
+values ('V', 'VINCULADO', 'A');
+commit;
+
+
+insert into CRED_ESTADOS_BANDEJA (CODIGO_EST_BAN, DESCRIPCION, ESTADO)
+values ('RS', 'REESTRUCTURADOS', 'A');
+
+insert into CRED_ESTADOS_BANDEJA (CODIGO_EST_BAN, DESCRIPCION, ESTADO)
+values ('RF', 'REFINANCIADOS', 'A');
+
+insert into CRED_ESTADOS_BANDEJA (CODIGO_EST_BAN, DESCRIPCION, ESTADO)
+values ('DE', 'DEVUELTO', 'A');
+
+insert into CRED_ESTADOS_BANDEJA (CODIGO_EST_BAN, DESCRIPCION, ESTADO)
+values ('RE', 'REVISION', 'A');
+
+insert into CRED_ESTADOS_BANDEJA (CODIGO_EST_BAN, DESCRIPCION, ESTADO)
+values ('ED', 'ELABORACION DOCUMENTOS', 'A');
+commit;
+
+insert into CRED_RELA_ESTADOS_BANDEJA (CODIGO_EST_BAN, CODIGO_BANDEJA, ESTADO)
+values ('RF', 'BG', 'A');
+
+insert into CRED_RELA_ESTADOS_BANDEJA (CODIGO_EST_BAN, CODIGO_BANDEJA, ESTADO)
+values ('RS', 'BG', 'A');
+
+insert into CRED_RELA_ESTADOS_BANDEJA (CODIGO_EST_BAN, CODIGO_BANDEJA, ESTADO)
+values ('RF', 'BA', 'A');
+
+insert into CRED_RELA_ESTADOS_BANDEJA (CODIGO_EST_BAN, CODIGO_BANDEJA, ESTADO)
+values ('RS', 'BA', 'A');
+commit;
+
+insert into sifv_opciones_del_sistema values ('CRED_BAN_CRED_GER', 'Bandeja de Creditos GERENCIA', 'D', '252', 'Credito/CredBandejaCreditosGerencia.aspx', null, null, null, 0)
+commit;    
+

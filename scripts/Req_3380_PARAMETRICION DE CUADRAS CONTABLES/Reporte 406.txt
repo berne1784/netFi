@@ -1,0 +1,18 @@
+select cab.codigo_conta_masiva,
+       cab.com_fecha,
+       det.com_concepto,
+       det.codigo_sucursal,
+       suc.descripcion sucursal,
+       det.cue_codigo,
+       cp.cue_descripcion,
+       det.com_cred_deb,
+       det.com_valor,
+       det.com_numero
+from CON_CABECERA_CONTA_MASIVA cab 
+inner join CON_DETALLE_CONTA_MASIVA det on det.codigo_conta_masiva = cab.codigo_conta_masiva
+inner join con_plan cp on cp.cue_codigo = det.cue_codigo and cp.codigo_sucursal = det.codigo_sucursal
+inner join sifv_sucursales suc on suc.codigo_sucursal  = det.codigo_sucursal
+where cp.per_codigo = &periodo&
+and cab.estado = 'G'
+and trunc(cab.com_fecha) between &fecha_ini& and &fecha_fin&
+order by det.codigo_conta_masiva, det.codigo_sucursal

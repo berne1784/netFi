@@ -1,0 +1,13 @@
+-- Add/modify columns 
+alter table CAPTA_CUENTAS_SOCIOS add codigo_sucursal number(4);
+-- Add comments to the columns 
+comment on column CAPTA_CUENTAS_SOCIOS.codigo_sucursal
+  is 'Codigo de sucursal en la que se genera la cuenta';
+
+
+--Permiste actualizar el código de la sucursal con el código donde se creo a la persona.
+update capta_cuentas_socios cc
+set cc.codigo_sucursal = (select codigo_agencia
+                      from vimacoop.pers_personas
+                      where codigo_persona = cc.codigo_socio)
+where cc.codigo_sucursal is null;

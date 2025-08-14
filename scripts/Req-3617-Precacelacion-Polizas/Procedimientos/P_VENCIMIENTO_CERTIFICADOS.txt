@@ -1,0 +1,987 @@
+ PROCEDURE P_VENCIMIENTO_CERTIFICADOS(PN_CODIGO_EMPRESA IN NUMBER,
+                                        LV_FECHA IN DATE,
+                                        PV_CODIGO_ERROR OUT VARCHAR2)
+   IS
+       ln_retencion_pagada             NUMBER:=0;
+       ln_Sucursal_Socio               NUMBER:=0;
+       Ln_numero_trx                   NUMBER:=0;
+       ln_interes                      NUMBER:=0;
+       ln_interes_Saldo                NUMBER:=0;
+       ln_impuesto_renta               NUMBER:=0;
+       lv_cliente_cedula               VARCHAR2(13);
+       lv_error_transaccion            VARCHAR2(100):=NULL;
+       ln_total                        NUMBER:=0;
+       ln_nro_pago                     NUMBER;
+       ln_interes_pagado               NUMBER:=0;
+       LV_ES_SOCIO                     VARCHAR2(1);
+       LV_ESTADO                       VARCHAR2(1);
+       LN_CUEN_NUMERO_CUENTA           NUMBER;
+       ln_tran_capital                 NUMBER; 
+       ln_concep_capital               NUMBER;
+       ln_tran_interes                 NUMBER; 
+       ln_concep_interes               NUMBER;
+       ln_codigo_prod_vence_poliza     number;
+       ln_tran_ret_int_1               number; 
+       ln_concep_ret_int_1             number;   
+       ln_tran_ret_int_2               number; 
+       ln_concep_ret_int_2             number;   
+       --agregado el 3/02/2021
+       ln_num_cuotas                   number:=0; 
+       ln_tasa_capitaliza              number:=0;
+       ln_valor_capitaliza             number:=0;
+       ln_total_capitaliza             number:=0;
+       ln_tran_capitaliza              number:=0; 
+       ln_concep_capitaliza            number:=0;
+       ln_cuenta_certificados          number:=0;
+       ln_cuenta_acredita_int          number:=0;
+       ln_codigo_socio                 number:=0;
+       Lv_tipo_cuenta                  varchar2(4);
+       ln_codigo_repre                 number:=0;
+       ln_sucursal_socio_rep           number:=0;   
+       LN_PRENCAN_PLAZO_FIJO           number:=0; 
+       LN_TASA_INT_AHO_VISTA           number:=0;
+       ln_int_acreditado_plazo_fijo    number:=0;
+       ln_interes_x_acreditar          number:=0;
+
+   BEGIN
+               
+      FOR C IN (SELECT A.CODIGO_PLAZO, A.CODIGO_ACT_FINANCIERA, A.CODIGO_TIPO_CLI, A.CODIGO_PRODUCTO,
+                      A.CODIGO_TRANSA_ACRED, A.CONCEPTO_TRANSA_ACRED, A.CODIGO_MONEDA, A.CAPITAL,
+                      A.TASA_INTERES, A.DIASPLAZO, A.INTERES, A.TOTAL, A.FECHA_CAPTACION, A.FECHA_VENCIMIENTO,
+                      A.FORMA_LIQUIDACION, --A.CODIGO_SOCIO,
+                      A.CODIGO_SUCURSAL,A.FORMA_PAGO_INTERES,A.INTERES_MENSUAL,
+                      A.ESTADO,TIENE_RETENCION,PORCENTAJE_IMPUESTO_RENTA, A.BASE_CALCULO, --,B.CUEN_NUMERO_CUENTA, B.ACREDITA
+                      nvl(A.tasa_capitaliza,0) tasa_capitaliza , A.valor_capitaliza,
+                      a.clase_poliza
+                      FROM CAPTA_CERTIFICADOS_DEPOSITO A--, CUENTAS_TRANSFIERE_PLAZO B
+                      WHERE --A.CODIGO_PLAZO = B.CODIGO_PLAZO
+                      A.ESTADO IN ('P','T')
+                      AND trunc(a.fecha_vencimiento)=trunc(LV_FECHA) --quitar 
+                      --and a.codigo_plazo=92661 --quitar
+                      AND   A.CODIGO_ACT_FINANCIERA=3
+                      AND   A.CODIGO_PRODUCTO=2
+                      ORDER BY CODIGO_PLAZO ) 
+      LOOP
+                
+                --==============================================
+                --==============================================
+                --COMIENZA VENCIMIENTO POLIZAS NORMALES
+                --==============================================
+                --==============================================
+          if c.clase_poliza = 'N' then
+                      
+              --if c.codigo_plazo=63912 then 
+              --  LV_ES_SOCIO:='S';
+              --end if; 
+              
+              -- Actualiza el Plazo fijo como cancelado cuando este ha vencido.
+              BEGIN
+                 --  DBMS_OUTPUT.put_line('ESTADO '||C.ESTADO);
+                   IF (C.ESTADO='T') THEN
+                      SELECT TR.ES_SOCIO
+                      INTO LV_ES_SOCIO
+                      FROM CAPTA_TRANSFERENCIA_CERTDEP TR
+                      WHERE TR.CODIGO_PLAZO=C.CODIGO_PLAZO and TR.ESTADO = 'V';
+                   ELSE
+                       LV_ES_SOCIO:='S';
+                   END IF;
+                   IF (LV_ES_SOCIO='S') THEN
+                      LV_ESTADO:='C';
+                   ELSE
+                       LV_ESTADO:='V';
+                   END IF;
+                       
+                   BEGIN
+                       UPDATE CAPTA_CERTIFICADOS_DEPOSITO
+                       SET    estado=LV_ESTADO
+                       WHERE  trunc(fecha_vencimiento) <= to_date('2025-05-01','yyyy-mm-dd')--trunc(LV_FECHA)
+                       AND    codigo_plazo      = c.codigo_plazo
+                       --AND    codigo_socio      = ln_codigo_socio
+                       AND    codigo_empresa    = Pn_Codigo_Empresa;
+                   EXCEPTION
+                   WHEN OTHERS THEN
+                       ROLLBACK;
+                       PV_Codigo_Error := 'Atencion. Error '||sqlerrm;
+                       INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito','No cambio estado de certificado de deposito '||c.codigo_plazo,LV_FECHA);
+                       COMMIT;
+                       RETURN;
+                   END;
+                --   dbms_output.put_line(lv_estado);
+                   IF (c.forma_pago_interes LIKE 'VC') THEN
+                        SELECT NVL(SUM(re.retencion_imp_renta),0),NVL(SUM(re.interes_acreditado),0) --Calcula la retencion que ya se ha pagado mensualmente
+                        INTO ln_retencion_pagada,ln_interes_pagado
+                        FROM CAJA_REGISTRA_PAGO_INTERES re
+                        WHERE re.codigo_plazo=c.codigo_plazo;
+
+                        ln_interes:=c.interes;
+                        ln_interes:=ln_interes-ln_interes_pagado;
+
+                          if C.TIENE_RETENCION='N' then
+                           ln_impuesto_renta:=0;
+                        else
+                           ln_impuesto_renta:=ROUND((c.interes*round(c.PORCENTAJE_IMPUESTO_RENTA/100,2)),2);
+                           ln_impuesto_renta:=ln_impuesto_renta-ln_retencion_pagada;
+                        end if;
+                            
+                   ELSIF (c.forma_pago_interes LIKE 'IA') THEN
+                         ln_interes:=0;
+                         ln_impuesto_renta:=0;
+                   --MENSUAL      
+                   ELSIF (c.forma_pago_interes LIKE 'ME') THEN
+                      ln_retencion_pagada:=0;
+                      ln_interes_pagado:=0;
+
+                      SELECT SUM(re.retencion_imp_renta),SUM(re.interes_acreditado) --Calcula la retencion que ya se ha pagado mensualmente
+                      INTO ln_retencion_pagada,ln_interes_pagado
+                      FROM CAJA_REGISTRA_PAGO_INTERES re
+                      WHERE re.codigo_plazo=c.codigo_plazo;
+                         
+                      IF (ln_retencion_pagada IS NULL) THEN
+                         ln_retencion_pagada:=0;
+                         ln_interes_pagado:=0;
+                      END IF;
+                      -------------------
+                          
+                      Ln_Interes := 0;
+                      ln_impuesto_renta := 0;
+
+                      Ln_Interes := ROUND((c.capital*(c.Tasa_Interes/100) * c.Diasplazo)/c.base_calculo,2);
+
+                      --el saldo a acreditar del interes y para realizar el calculo de la retencion final
+                      ln_interes_Saldo:= Ln_Interes-ln_interes_pagado;
+                      ln_interes:=ln_interes_Saldo;
+                          
+                      -- calcula el saldo de la retencion
+                      if C.TIENE_RETENCION='N' then
+                          ln_impuesto_renta:=0;
+                      else
+                          ln_impuesto_renta := ROUND(NVL(Ln_Interes,0) * NVL(c.PORCENTAJE_IMPUESTO_RENTA,0) / 100,2);
+                      end if;
+                   END IF;
+                 --  dbms_output.put_line('interes '||ln_interes);
+              EXCEPTION WHEN OTHERS THEN
+                ROLLBACK;
+                PV_CODIGO_ERROR:='1 Ha ocurrido un error '||sqlerrm;
+                INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito',' No se ha podido registrar el vencimiento del plazo fijo Nro.: ' || c.CODIGO_PLAZO,LV_FECHA);
+                commit;
+                return;
+              END;
+
+              BEGIN
+              --AUMENTADO AQUI POR TRANSFERENCIAS A NO SOCIOS
+              IF (C.ESTADO='P') THEN
+                  null;
+                  /*comento el 4/02/2021
+                  SELECT mcli_numero_id,codigo_sucursal
+                  INTO lv_cliente_cedula,ln_Sucursal_Socio
+                  FROM SOCIOS
+                  WHERE codigo_socio=c.codigo_socio;
+                  */
+              ELSIF (C.ESTADO='T') THEN
+                   IF (LV_ES_SOCIO='S') THEN
+                      begin 
+                        SELECT DISTINCT p.numero_identificacion,(SELECT ss.CODIGO_AGENCIA FROM table(VIMACOOP.PK_HELPERS_NUEVO_CORE.F_OBTENER_AGENCIA_SOCIO(p.codigo_persona)) ss)  CODIGO_SUCURSAL 
+                        INTO lv_cliente_cedula,ln_Sucursal_Socio
+                        FROM vimacoop.pers_personas p 
+                        inner join CAPTA_TRANSFERENCIA_CERTDEP tr on tr.codigo_socio = p.codigo_persona
+                        inner join capta_cuentas_socios cu on cu.codigo_socio=p.codigo_tipo_persona
+                        where  tr.codigo_plazo=c.codigo_plazo
+                        and cu.codigo_estado=1
+                        and tr.estado = 'V';
+
+                        
+                      exception when others then
+                        ROLLBACK;
+                        PV_CODIGO_ERROR:='0 Ha ocurrido un error '||sqlerrm;
+                        INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito',' error al localizar socio del  plazo fijo Nro.: ' || c.CODIGO_PLAZO ,LV_FECHA);
+                        commit;  
+                      end;
+                          
+                   ELSE
+                      SELECT TC.NUM_IDENTIFICACION
+                      INTO   LV_CLIENTE_CEDULA
+                      FROM CAPTA_TRANSFERENCIA_CERTDEP tC
+                      WHERE TC.CODIGO_PLAZO=C.CODIGO_PLAZO 
+                      AND tC.estado = 'V';
+                   END IF;
+              END IF;
+              -----============================
+              IF (LV_ES_SOCIO='S') THEN
+              BEGIN
+                   /*antes 4/02/2021
+                   begin
+                     SELECT CUEN_NUMERO_CUENTA, CODIGO_PRODUCTO
+                     INTO LN_CUEN_NUMERO_CUENTA, ln_codigo_prod_vence_poliza
+                     FROM CAPTA_CUENTAS_CERT_DEPOSITO
+                     WHERE CODIGO_PLAZO=C.CODIGO_PLAZO
+                     AND ACREDITA=1;
+                   exception when others then
+                      PV_CODIGO_ERROR:='-PK_PROCESOS_AUTOMATICOS.P_VENCIMIENTO_CERTIFICADOS- No existe la cuenta para acreditar el certificado de deposito.. ' || sqlerrm;
+                      return;               
+                   end;   
+                   */
+                   --obtiene el codigo y cuenta del socio a quien pertenece la poliza
+                   --nuevo el 4/02/2021
+                   BEGIN
+                        SELECT s.codigo_persona,s.numero_identificacion,
+                        (SELECT ss.codigo_agencia FROM table(VIMACOOP.PK_HELPERS_NUEVO_CORE.F_OBTENER_AGENCIA_SOCIO(s.codigo_persona)) ss) codigo_sucursal,
+                        cc.cuen_numero_cuenta, cc.codigo_producto, cu.cod_menor_edad
+                        INTO ln_codigo_socio, lv_cliente_cedula,ln_Sucursal_Socio, LN_CUEN_NUMERO_CUENTA,ln_codigo_prod_vence_poliza,ln_codigo_repre
+                        FROM VIMACOOP.PERS_PERSONAS S, CAPTA_CUENTAS_CERT_DEPOSITO CC,
+                        capta_cuentas_socios cu
+                        WHERE codigo_plazo=c.codigo_plazo -- 26627-- codigo_socio=20085; 
+                        and s.codigo_persona=cu.codigo_socio
+                        and cu.cuen_numero_cuenta=cc.cuen_numero_cuenta
+                        and cc.codigo_producto=1 --ahorros
+                        and cu.codigo_producto=cc.codigo_producto
+                        and cu.codigo_estado not in (2);                                         
+                   EXCEPTION 
+                         
+                       
+                   WHEN OTHERS THEN
+                     PV_CODIGO_ERROR:='Ha ocurrido un error '||sqlerrm;
+                     ROLLBACK;
+                     INSERT INTO PROCESOS_DIARIOS_EXITO VALUES ('P_ACREDITA_INT_MENSUAL_CERTDEP','No se ha encontrado los datos del socio para la acreditacion del interes mensual' || c.CODIGO_PLAZO,LV_FECHA);
+                     COMMIT;
+                     return;                          
+                   END;                            
+                   --fin nuevo 4/02/2021
+                       
+                   --mod. el 8/08/2018 mv.
+                   begin 
+                      SELECT codigo_transaccion, codigo_concepto 
+                      into ln_tran_capital, ln_concep_capital
+                      FROM CONF_CODIGO_CONCEPTOS_TRAN_TN 
+                      where codigo_producto=ln_codigo_prod_vence_poliza
+                      and id_transa=13; --13=vencimientos capital certificados plazo
+                          
+                   exception when others then
+                      PV_CODIGO_ERROR:='-PK_PROCESOS_AUTOMATICOS.P_VENCIMIENTO_CERTIFICADOS- No existe configrado el tipo de transaccion para vencimiento de Certificados.. ' || sqlerrm;
+                      return;
+                   end;
+                       
+                             PK_GENERA_MOVIMIENTOS.P_TRANSACCION(PN_CODIGO_EMPRESA,
+                                                          1,
+                                                          1,
+                                                          ln_codigo_prod_vence_poliza,
+                                                          1,
+                                                          ln_concep_capital, --cod concepto acred. capital
+                                                          LN_CUEN_NUMERO_CUENTA,
+                                                          --c.cuen_numero_cuenta,
+                                                          lv_cliente_cedula,
+                                                          ln_tran_capital, --transaccion de acred. de capital
+                                                          c.codigo_plazo,
+                                                          c.capital,
+                                                          0,
+                                                          'Vencimiento de Certificado de Deposito (Capital) #: '||c.codigo_plazo,
+                                                          ln_sucursal_socio,
+                                                          1,
+                                                          'Proceso Automatico',
+                                                          3, 
+                                                          ln_sucursal_socio,
+                                                          null, --cuenta contable que mod. en transa
+                                                          Ln_numero_trx,
+                                                          lv_error_transaccion);
+                         EXCEPTION
+                         WHEN OTHERS THEN
+                              ROLLBACK;
+                              PV_CODIGO_ERROR:='2 Ha ocurrido un error '||sqlerrm;
+                              INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito','No se ha podido registrar la transaccion del vencimiento del plazo fijo Nro.: xx' || c.CODIGO_PLAZO,LV_FECHA);
+                              COMMIT;
+                              return;
+                         END;
+                         IF lv_error_transaccion IS NOT NULL THEN
+                            ROLLBACK;
+                            PV_CODIGO_ERROR:='3 Ha ocurrido un error '||sqlerrm;
+                            INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito','No se ha podido registrar la transaccion del vencimiento del plazo fijo Nro.: p1' || c.CODIGO_PLAZO,LV_FECHA);
+                            COMMIT;
+                            return;
+                         END IF;
+                         BEGIN
+                             --mod. el 8/08/2018 mv.
+                             begin --obtiene transaccion de vencimiento de intereses
+                                SELECT codigo_transaccion, codigo_concepto 
+                                into ln_tran_interes, ln_concep_interes
+                                FROM CONF_CODIGO_CONCEPTOS_TRAN_TN 
+                                where codigo_producto=ln_codigo_prod_vence_poliza
+                                and id_transa=15; --1=vencimientos de interes
+                                    
+                             exception when others then
+                                PV_CODIGO_ERROR:='-PK_PROCESOS_AUTOMATICOS.P_VENCIMIENTO_CERTIFICADOS- No existe configrado el tipo de transaccion para pagar Interes de Certificados.. ' || sqlerrm;
+                                return;
+                             end;   
+                                                   
+                             IF ln_interes>0 then
+                                 if c.tasa_capitaliza<=0 then  --si la tasa es mayor a 0 hace la capitalizacion.
+                                     ln_total_capitaliza:=0;  
+                                     ln_valor_capitaliza:=0;          
+                                 else    
+                                     --mod. 3/02/2021
+                                     --01/02/2021 calcula el valor de capitalizaci?n para certificados de aportaci?n.
+                                     ln_tasa_capitaliza:=c.tasa_capitaliza;
+                                         
+                                     select count(orden_cuota)
+                                     into ln_num_cuotas 
+                                     FROM CAPTA_TABLA_PLAZOFIJO 
+                                     where codigo_plazo=c.codigo_plazo;
+                                         
+                                     if ln_num_cuotas>0 then 
+                                        ln_total_capitaliza:=round((c.capital*(ln_tasa_capitaliza/100/c.base_calculo)*c.diasplazo),2);
+                                        ln_valor_capitaliza:=round(ln_total_capitaliza/ln_num_cuotas,2);
+                                     end if;
+                                         
+                                     begin --obtiene transaccion de vencimiento de intereses
+                                         SELECT codigo_transaccion, codigo_concepto 
+                                         into ln_tran_capitaliza, ln_concep_capitaliza
+                                         FROM CONF_CODIGO_CONCEPTOS_TRAN_TN 
+                                         where codigo_producto=c.codigo_producto
+                                         and id_transa=23; 
+                                                             
+                                     exception when others then
+                                         PV_CODIGO_ERROR:='-PK_PROCESOS_AUTOMATICOS.P_ACREDITA_INT_MENSUAL_CERTDEP- No existe configrado el tipo de transaccion para Acreditar Interes a Cert. Aportacion.. ' || sqlerrm;
+                                         return;
+                                     end;  
+                                           
+                                     --obtiene la cuenta de certificados del socio
+                                     begin
+                                       SELECT CUEN_NUMERO_CUENTA
+                                       INTO ln_cuenta_certificados
+                                       FROM capta_cuentas_socios
+                                       where codigo_socio=ln_codigo_socio
+                                       and codigo_producto=2
+                                       and codigo_estado not in (2);
+                                     exception WHEN NO_DATA_FOUND THEN
+                                         SELECT CUEN_NUMERO_CUENTA
+                                         INTO ln_cuenta_certificados
+                                         FROM capta_cuentas_socios
+                                         where codigo_socio=ln_codigo_repre
+                                         and codigo_producto=2
+                                         and codigo_estado not in (2);
+                                         
+                                        SELECT 
+                                        (SELECT ss.codigo_agencia FROM 
+                                         table(VIMACOOP.PK_HELPERS_NUEVO_CORE.F_OBTENER_AGENCIA_SOCIO(ln_codigo_repre)) ss)
+                                         codigo_sucursal
+                                         INTO ln_sucursal_socio_rep
+                                         FROM DUAL ; 
+                                      
+                                       when others then
+                                        PV_CODIGO_ERROR:='-PK_PROCESOS_AUTOMATICOS.P_VENCIMIENTO_CERTIFICADOS- No existe la cuenta para acreditar el certificado de deposito.. socio: ' || ln_codigo_socio || 'Err: ' ||  sqlerrm;
+                                        return;               
+                                     end;  
+                                                                             
+                                     BEGIN
+                                         PK_GENERA_MOVIMIENTOS.P_TRANSACCION(PN_CODIGO_EMPRESA,
+                                                                             1,
+                                                                             1,
+                                                                             c.codigo_producto,
+                                                                             1,
+                                                                             ln_concep_capitaliza,
+                                                                             ln_cuenta_certificados,
+                                                                             lv_cliente_cedula,
+                                                                             ln_tran_capitaliza,
+                                                                             c.codigo_plazo,
+                                                                             ln_valor_capitaliza,
+                                                                             0,
+                                                                             'Capitalizaci?n Plazo Fijo Nro: ' || c.codigo_plazo,
+                                                                             case when nvl(ln_sucursal_socio_rep,0) =0 then
+                                                                              ln_sucursal_socio
+                                                                              else ln_sucursal_socio_rep end  ,
+                                                                             1,
+                                                                             'Proceso Automatico',
+                                                                             3,
+                                                                             case when nvl(ln_sucursal_socio_rep,0) =0 then
+                                                                              ln_sucursal_socio
+                                                                            else ln_sucursal_socio_rep end  ,
+                                                                             null, --cuenta contable que mod. en transa
+                                                                             Ln_numero_trx,
+                                                                             lv_error_transaccion);                                                        
+                                     EXCEPTION WHEN OTHERS THEN
+                                               ROLLBACK;
+                                               PV_CODIGO_ERROR:='Ha ocurrido un error '||sqlerrm;
+                                               INSERT INTO PROCESOS_DIARIOS_EXITO VALUES ('P_ACREDITA_INT_MENSUAL_CERTDEP','No se ha podido registrar capitalizacion a certificados de plazo fijo Nro.: ' || c.CODIGO_PLAZO,LV_FECHA);
+                                               COMMIT;
+                                               return;                     
+                                     END;          
+                                     --fin 01/02/2021
+                                     ln_interes:=round(ln_interes-ln_valor_capitaliza,2);
+                                     --fin 3/02/2021
+                                 end if; --c.tasa_capitaliza<=0
+                                     
+                                 PK_GENERA_MOVIMIENTOS.P_TRANSACCION(PN_CODIGO_EMPRESA,
+                                                              1,
+                                                              1,
+                                                              ln_codigo_prod_vence_poliza,
+                                                              1,
+                                                              ln_concep_interes,
+                                                              LN_CUEN_NUMERO_CUENTA,
+                                                              --c.cuen_numero_cuenta,
+                                                              lv_cliente_cedula,
+                                                              ln_tran_interes, --transaccion de interes
+                                                              c.codigo_plazo,
+                                                              ln_interes,
+                                                              0,
+                                                              'Vencimiento de Certificado de Deposito (Interes) #: '||c.codigo_plazo,
+                                                              ln_sucursal_socio,
+                                                              1,
+                                                              'Proceso Automatico',
+                                                              3,
+                                                              ln_sucursal_socio,
+                                                              null, --cuenta contable que mod. en transa
+                                                              Ln_numero_trx,
+                                                              lv_error_transaccion);
+                             end if;
+                          EXCEPTION
+                          WHEN OTHERS THEN
+                              ROLLBACK;
+                              PV_CODIGO_ERROR:='4 Ha ocurrido un error '||sqlerrm;
+                              INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito','No se ha podido registrar la transaccion del vencimiento del plazo fijo Nro.: ' || c.CODIGO_PLAZO,LV_FECHA);
+                              COMMIT;
+                              return;
+                          END;
+
+                          BEGIN
+                             IF (ln_impuesto_renta<0) THEN
+                                ln_impuesto_renta:=0;
+                             END IF;
+                             if ln_impuesto_renta > 0 and C.PORCENTAJE_IMPUESTO_RENTA = 1 then
+                                 --mod. el 8/08/2018 mv.
+                                 begin --obtiene transaccion de vencimiento de intereses
+                                    SELECT codigo_transaccion, codigo_concepto 
+                                    into ln_tran_ret_int_1, ln_concep_ret_int_1
+                                    FROM CONF_CODIGO_CONCEPTOS_TRAN_TN 
+                                    where codigo_producto=ln_codigo_prod_vence_poliza
+                                    and id_transa=16; --16=Retencion int. 1%
+                                        
+                                 exception when others then
+                                    PV_CODIGO_ERROR:='-PK_PROCESOS_AUTOMATICOS.P_VENCIMIENTO_CERTIFICADOS- No existe configrado el tipo de transaccion para retencio Interes 1%.. ' || sqlerrm;
+                                    return;
+                                 end;                         
+                                 PK_GENERA_MOVIMIENTOS.P_TRANSACCION(PN_CODIGO_EMPRESA,
+                                                              1,
+                                                              1,
+                                                              ln_codigo_prod_vence_poliza,
+                                                              1,
+                                                              ln_concep_ret_int_1,
+                                                              LN_CUEN_NUMERO_CUENTA,
+                                                             -- c.cuen_numero_cuenta,
+                                                              lv_cliente_cedula,
+                                                              ln_tran_ret_int_1,
+                                                              c.codigo_plazo,
+                                                              ln_impuesto_renta,  --aqui cambie 27/04/2007
+                                                              0,
+                                                              'Retencion Impuesto a la Renta. CD #: '||c.codigo_plazo,
+                                                              ln_sucursal_socio,
+                                                              1,
+                                                              'Proceso Automatico',
+                                                              3,
+                                                              ln_sucursal_socio,
+                                                              null, --cuenta contable que mod. en transa
+                                                              Ln_numero_trx,
+                                                              lv_error_transaccion);
+                             end if;
+
+                             if ln_impuesto_renta > 0 and c.PORCENTAJE_IMPUESTO_RENTA = 2 then
+
+                                 --mod. el 8/08/2018 mv.
+                                 begin --obtiene transaccion de vencimiento de intereses
+                                    SELECT codigo_transaccion, codigo_concepto 
+                                    into ln_tran_ret_int_2, ln_concep_ret_int_2
+                                    FROM CONF_CODIGO_CONCEPTOS_TRAN_TN 
+                                    where codigo_producto=ln_codigo_prod_vence_poliza
+                                    and id_transa=17; --17=Retencion int. 2%
+                                        
+                                 exception when others then
+                                    PV_CODIGO_ERROR:='-PK_PROCESOS_AUTOMATICOS.P_VENCIMIENTO_CERTIFICADOS- No existe configrado el tipo de transaccion para retencio Interes 1%.. ' || sqlerrm;
+                                    return;
+                                 end; 
+                                                              
+                                 PK_GENERA_MOVIMIENTOS.P_TRANSACCION(PN_CODIGO_EMPRESA,
+                                                              1,
+                                                              1,
+                                                              ln_codigo_prod_vence_poliza,
+                                                              1,
+                                                              ln_concep_ret_int_2,
+                                                              LN_CUEN_NUMERO_CUENTA,
+                                                             -- c.cuen_numero_cuenta,
+                                                              lv_cliente_cedula,
+                                                              ln_tran_ret_int_2,
+                                                              c.codigo_plazo,
+                                                              ln_impuesto_renta,  --aqui cambie 27/04/2007
+                                                              0,
+                                                              'Retencion Impuesto a la Renta. CD #: '||c.codigo_plazo,
+                                                              ln_sucursal_socio,
+                                                              1,
+                                                              'Proceso Automatico',
+                                                              3,
+                                                              ln_sucursal_socio,
+                                                              null, --cuenta contable que mod. en transa
+                                                              Ln_numero_trx,
+                                                              lv_error_transaccion);
+                             end if;
+                          EXCEPTION
+                          WHEN OTHERS THEN
+                              ROLLBACK;
+                              PV_CODIGO_ERROR:='5 Ha ocurrido un error '||sqlerrm;
+                              INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito','No se ha podido registrar la transaccion del vencimiento del plazo fijo Nro.: ' || c.CODIGO_PLAZO,LV_FECHA);
+                              COMMIT;
+                              return;
+                          END;
+                    ELSE
+                    --AQUI AUMENTAR PROCESOS CONTABLES
+                           INSERT INTO CAPTA_CAB_CONTABILIZA_DIARIA VALUES(3,
+                                                                     'VENCIMIENTO NO SOCIO',
+                                                                     'P',
+                                                                     1,
+                                                                     524,
+                                                                     3,
+                                                                     2,
+                                                                     NULL,
+                                                                     NULL,
+                                                                     1,
+                                                                     1,
+                                                                     0,
+                                                                     2008,
+                                                                     3,
+                                                                     C.CODIGO_PLAZO,
+                                                                     LV_FECHA,
+                                                                     C.CODIGO_SUCURSAL);
+                                                                         
+                  INSERT INTO CAPTA_DET_CONTABILIZA_DIARIA VALUES(0, --COM_REINGRESO,
+                                                               3, --TIP_CUE_CODIGO,
+                                                               '21030505', --CUE_CODIGO,
+                                                               'VENCIMIENTO NO SOCIO', -- COM_CONCEPTO,
+                                                               'D', -- COM_CRE_DEB,
+                                                               c.codigo_sucursal, -- COM_COMPROMISO,
+                                                               0, -- COM_DEVEN_GA,
+                                                               0, -- COM_DEVEN_IN,
+                                                               1, -- NUMERO_LINEA,
+                                                               1, -- CODIGO_EMPRESA,
+                                                               524, -- CODIGO_TRANSACCION,
+                                                               3, -- CODIGO_ACT_FINANCIERA,
+                                                               2, -- CODIGO_PRODUCTO,
+                                                               NULL, -- CODIGO_RUBRO,
+                                                               1, -- CODIGO_MONEDA,
+                                                               0, -- CODIGO_CONCEPTO,
+                                                               1, -- CODIGO_TIPO_CLI,
+                                                               2008, -- PER_CODIGO,
+                                                               c.codigo_plazo,
+                                                               c.capital,
+                                                               LV_FECHA, -- COM_FECHA,
+                                                               c.codigo_sucursal, --DC.CODIGO_SUCURSAL,
+                                                               'N');
+                      INSERT INTO CAPTA_DET_CONTABILIZA_DIARIA VALUES(0, --COM_REINGRESO,
+                                                               3, --TIP_CUE_CODIGO,
+                                                               '25011505', --CUE_CODIGO,
+                                                               'VENCIMIENTO NO SOCIO', -- COM_CONCEPTO,
+                                                               'D', -- COM_CRE_DEB,
+                                                               c.codigo_sucursal, -- COM_COMPROMISO,
+                                                               0, -- COM_DEVEN_GA,
+                                                               0, -- COM_DEVEN_IN,
+                                                               1, -- NUMERO_LINEA,
+                                                               1, -- CODIGO_EMPRESA,
+                                                               524, -- CODIGO_TRANSACCION,
+                                                               3, -- CODIGO_ACT_FINANCIERA,
+                                                               2, -- CODIGO_PRODUCTO,
+                                                               NULL, -- CODIGO_RUBRO,
+                                                               1, -- CODIGO_MONEDA,
+                                                               0, -- CODIGO_CONCEPTO,
+                                                               1, -- CODIGO_TIPO_CLI,
+                                                               2008, -- PER_CODIGO,
+                                                               c.codigo_plazo,
+                                                               ln_interes,
+                                                               LV_FECHA, -- COM_FECHA,
+                                                               c.codigo_sucursal, --DC.CODIGO_SUCURSAL,
+                                                               'N');
+                      INSERT INTO CAPTA_DET_CONTABILIZA_DIARIA VALUES(0, --COM_REINGRESO,
+                                                               3, --TIP_CUE_CODIGO,
+                                                               '25040510', --CUE_CODIGO,
+                                                               'VENCIMIENTO NO SOCIO', -- COM_CONCEPTO,
+                                                               'C', -- COM_CRE_DEB,
+                                                               c.codigo_sucursal, -- COM_COMPROMISO,
+                                                               0, -- COM_DEVEN_GA,
+                                                               0, -- COM_DEVEN_IN,
+                                                               1, -- NUMERO_LINEA,
+                                                               1, -- CODIGO_EMPRESA,
+                                                               524, -- CODIGO_TRANSACCION,
+                                                               3, -- CODIGO_ACT_FINANCIERA,
+                                                               2, -- CODIGO_PRODUCTO,
+                                                               NULL, -- CODIGO_RUBRO,
+                                                               1, -- CODIGO_MONEDA,
+                                                               0, -- CODIGO_CONCEPTO,
+                                                               1, -- CODIGO_TIPO_CLI,
+                                                               2008, -- PER_CODIGO,
+                                                               c.codigo_plazo,
+                                                               ln_impuesto_renta,
+                                                               LV_FECHA, -- COM_FECHA,
+                                                               c.codigo_sucursal, --DC.CODIGO_SUCURSAL,
+                                                               'N');
+                      INSERT INTO CAPTA_DET_CONTABILIZA_DIARIA VALUES(0, --COM_REINGRESO,
+                                                               3, --TIP_CUE_CODIGO,
+                                                               '25909090', --CUE_CODIGO,
+                                                               'VENCIMIENTO NO SOCIO', -- COM_CONCEPTO,
+                                                               'C', -- COM_CRE_DEB,
+                                                               c.codigo_sucursal, -- COM_COMPROMISO,
+                                                               0, -- COM_DEVEN_GA,
+                                                               0, -- COM_DEVEN_IN,
+                                                               1, -- NUMERO_LINEA,
+                                                               1, -- CODIGO_EMPRESA,
+                                                               524, -- CODIGO_TRANSACCION,
+                                                               3, -- CODIGO_ACT_FINANCIERA,
+                                                               2, -- CODIGO_PRODUCTO,
+                                                               NULL, -- CODIGO_RUBRO,
+                                                               1, -- CODIGO_MONEDA,
+                                                               0, -- CODIGO_CONCEPTO,
+                                                               1, -- CODIGO_TIPO_CLI,
+                                                               2008, -- PER_CODIGO,
+                                                               c.codigo_plazo,
+                                                               (c.capital+ln_interes-ln_impuesto_renta),
+                                                               LV_FECHA, -- COM_FECHA,
+                                                               c.codigo_sucursal, --DC.CODIGO_SUCURSAL,
+                                                               'N');
+                    END IF;
+                    BEGIN
+                    ----- SE AUMENTO AQUI PARA REGISTRAR EL VENCIMIENTO EN LA TABLA QUE REGISTRA EL INTERES MENSUAL
+                         SELECT NVL(MAX(RG.NRO_PAGO),0)+1
+                         INTO ln_nro_pago
+                         FROM CAJA_REGISTRA_PAGO_INTERES RG,CAPTA_CERTIFICADOS_DEPOSITO PL
+                         WHERE PL.CODIGO_PLAZO=C.CODIGO_PLAZO
+                         AND   RG.CODIGO_PLAZO(+)=PL.CODIGO_PLAZO;
+                             
+                         ln_total:=ln_interes-ln_impuesto_renta;
+                                                  
+                         INSERT INTO CAJA_REGISTRA_PAGO_INTERES VALUES(ln_nro_pago,
+                                             1,
+                                             c.codigo_plazo,
+                                             LV_FECHA,
+                                             round(ln_interes+nvl(ln_valor_capitaliza,0),2), --ln_interes  antes solo esto mod. 6/04/2021
+                                             ln_impuesto_renta,
+                                             ln_total,
+                                             NULL,
+                                             NULL,
+                                             NULL,
+                                             NULL,
+                                             'N',
+                                             ln_valor_capitaliza,
+                                             c.clase_poliza);
+                    EXCEPTION
+                    WHEN OTHERS THEN
+                        ROLLBACK;
+                        PV_CODIGO_ERROR:='Ha ocurrido un error en registro de interes '||sqlerrm;
+                        INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito',' No se ha podido registrar el vencimiento del plazo fijo Nro.: ' || c.CODIGO_PLAZO,LV_FECHA);
+                        commit;
+                        return;
+                    END;
+                EXCEPTION
+                   WHEN OTHERS THEN
+                           ROLLBACK;
+                          PV_CODIGO_ERROR:=' 6 Ha ocurrido un error '||sqlerrm;
+                          INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito',' No se ha podido registrar el vencimiento del plazo fijo Nro.: ' || c.CODIGO_PLAZO,LV_FECHA);
+                          commit;
+                          return;
+                END;
+                dbms_output.put_line(c.codigo_plazo);
+
+          ELSE
+              --==============================================
+              --==============================================
+              --COMIENZA POLIZA DESMATERIALIZADAS
+              --==============================================
+              --==============================================
+               BEGIN
+                 UPDATE CAPTA_CERTIFICADOS_DEPOSITO
+                 SET    estado='C'
+                 WHERE  trunc(fecha_vencimiento) <= trunc(LV_FECHA)
+                 AND    codigo_plazo      = c.codigo_plazo
+                 AND    codigo_empresa    = Pn_Codigo_Empresa;
+               EXCEPTION WHEN OTHERS THEN
+                 ROLLBACK;
+                 PV_Codigo_Error := 'Atencion. Error '||sqlerrm;
+                 INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito','No cambio estado de certificado de deposito '||c.codigo_plazo,LV_FECHA);
+                 COMMIT;
+                 RETURN;
+               END;
+
+               IF (c.forma_pago_interes LIKE 'VC') THEN
+                  SELECT NVL(SUM(re.retencion_imp_renta),0),NVL(SUM(re.interes_acreditado),0) --Calcula la retencion que ya se ha pagado mensualmente
+                  INTO ln_retencion_pagada,ln_interes_pagado
+                  FROM CAJA_REGISTRA_PAGO_INTERES re
+                  WHERE re.codigo_plazo=c.codigo_plazo;
+
+                  ln_interes:=c.interes;
+                  ln_interes:=ln_interes-ln_interes_pagado;
+
+                  if C.TIENE_RETENCION='N' then
+                   ln_impuesto_renta:=0;
+                  else
+                     ln_impuesto_renta:=ROUND((c.interes*round(c.PORCENTAJE_IMPUESTO_RENTA/100,2)),2);
+                     ln_impuesto_renta:=ln_impuesto_renta-ln_retencion_pagada;
+                  end if;
+                            
+               ELSIF (c.forma_pago_interes LIKE 'IA') THEN
+                     ln_interes:=0;
+                     ln_impuesto_renta:=0;
+               --MENSUAL      
+               ELSIF (c.forma_pago_interes LIKE 'ME') THEN
+                  ln_retencion_pagada:=0;
+                  ln_interes_pagado:=0;
+
+                  SELECT SUM(re.retencion_imp_renta),SUM(re.interes_acreditado) --Calcula la retencion que ya se ha pagado mensualmente
+                  INTO ln_retencion_pagada,ln_interes_pagado
+                  FROM CAJA_REGISTRA_PAGO_INTERES re
+                  WHERE re.codigo_plazo=c.codigo_plazo;
+                         
+                  IF (ln_retencion_pagada IS NULL) THEN
+                     ln_retencion_pagada:=0;
+                     ln_interes_pagado:=0;
+                  END IF;
+                  -------------------
+                          
+                  Ln_Interes := 0;
+                  ln_impuesto_renta := 0;
+
+                  Ln_Interes := ROUND((c.capital*(c.Tasa_Interes/100) * c.Diasplazo)/c.base_calculo,2);
+
+                  --el saldo a acreditar del interes y para realizar el calculo de la retencion final
+                  ln_interes_Saldo:= Ln_Interes-ln_interes_pagado;
+                  ln_interes:=ln_interes_Saldo;
+                          
+                  -- calcula el saldo de la retencion
+                  if C.TIENE_RETENCION='N' then
+                      ln_impuesto_renta:=0;
+                  else
+                      ln_impuesto_renta := ROUND(NVL(Ln_Interes,0) * NVL(c.PORCENTAJE_IMPUESTO_RENTA,0) / 100,2);
+                  end if;
+               END IF;
+
+               BEGIN
+                    SELECT s.codigo_persona,s.numero_identificacion,
+                    (SELECT ss.codigo_agencia FROM table(VIMACOOP.PK_HELPERS_NUEVO_CORE.F_OBTENER_AGENCIA_SOCIO(s.codigo_persona)) ss) codigo_sucursal,
+                    cc.cuen_numero_cuenta, cc.codigo_producto, cu.cod_menor_edad
+                    INTO ln_codigo_socio, lv_cliente_cedula,ln_Sucursal_Socio, LN_CUEN_NUMERO_CUENTA,ln_codigo_prod_vence_poliza,ln_codigo_repre
+                    FROM VIMACOOP.PERS_PERSONAS S, CAPTA_CUENTAS_CERT_DEPOSITO CC,
+                    capta_cuentas_socios cu
+                    WHERE codigo_plazo=99921--c.codigo_plazo -- 26627-- codigo_socio=20085; 
+                    and s.codigo_persona=cu.codigo_socio
+                    and cu.cuen_numero_cuenta=cc.cuen_numero_cuenta
+                    and cc.codigo_producto=1 --ahorros
+                    and cu.codigo_producto=cc.codigo_producto
+                    and cu.codigo_estado not in (2);                                         
+               EXCEPTION WHEN OTHERS THEN
+                 PV_CODIGO_ERROR:='Ha ocurrido un error '||sqlerrm;
+                 ROLLBACK;
+                 INSERT INTO PROCESOS_DIARIOS_EXITO VALUES ('P_ACREDITA_INT_MENSUAL_CERTDEP','No se ha encontrado los datos del socio para la acreditacion del interes mensual' || c.CODIGO_PLAZO,LV_FECHA);
+                 COMMIT;
+                 return;                          
+               END;                            
+                                                   
+               --CONTA DEL capital
+               Begin
+                  if c.capital <> 0 then
+
+                    SELECT secuencia3.nextval
+                    INTO   ln_numero_trx
+                    FROM   sys.dual;
+                    if ln_numero_trx = 0 then
+                       PV_CODIGO_ERROR := 'Atencion. No existe registro de secuencias ...';
+                       return;
+                    end if;
+
+                    PK_GENERA_MOVIMIENTOS.P_PROCESOS_CONTABILIZA (1502, --ESTO ES EL CODIGO_TRANSACCION
+                                                                  1, --ActividadFinanciera,
+                                                                  1, --producto
+                                                                  1, --moneda
+                                                                  1,--TipoCliente,
+                                                                  1,--Este es el codigo_concepto
+                                                                  ln_Sucursal_Socio,
+                                                                  1,--Este es el codigo_empresa
+                                                                  3,--codigo_usuario
+                                                                  ln_numero_trx,
+                                                                  c.capital,
+                                                                  1553,--ACREDITACION DE INTERES)
+                                                                  PV_CODIGO_ERROR  );
+                    if PV_CODIGO_ERROR is not null then
+                      PV_CODIGO_ERROR := PV_CODIGO_ERROR;
+                      return;
+                    end if;
+                  end if;  
+               EXCEPTION WHEN OTHERS THEN
+                  PV_CODIGO_ERROR := 'Error en Cont. acreditacion DPF desmaterializados' || sqlerrm;
+                  rollback;
+                  insert into PROCESOS_DIARIOS_ERRORES values('P_ACREDITA_INT_MENSUAL_CERTDEP','Error en Cont. acreditacion DPF desmaterializados..',PV_CODIGO_ERROR,sysdate);
+                  commit;
+                  return;
+               END;
+
+               IF ln_interes>0 then
+                   if c.tasa_capitaliza<=0 then  --si la tasa es mayor a 0 hace la capitalizacion.
+                       ln_total_capitaliza:=0;  
+                       ln_valor_capitaliza:=0;          
+                   else    
+                       --mod. 3/02/2021
+                       --01/02/2021 calcula el valor de capitalizaci?n para certificados de aportaci?n.
+                       ln_tasa_capitaliza:=c.tasa_capitaliza;
+                                         
+                       select count(orden_cuota)
+                       into ln_num_cuotas 
+                       FROM CAPTA_TABLA_PLAZOFIJO 
+                       where codigo_plazo=c.codigo_plazo;
+                                         
+                       if ln_num_cuotas>0 then 
+                          ln_total_capitaliza:=round((c.capital*(ln_tasa_capitaliza/100/c.base_calculo)*c.diasplazo),2);
+                          ln_valor_capitaliza:=round(ln_total_capitaliza/ln_num_cuotas,2);
+                       end if;
+                                         
+                       --fin 01/02/2021
+                       ln_interes:=round(ln_interes-ln_valor_capitaliza,2);
+                       --fin 3/02/2021
+                   end if; --c.tasa_capitaliza<=0
+                                     
+               end if;
+
+               --CONTA DEL INTERES
+               Begin
+                  if ln_interes <> 0 then
+
+                    SELECT secuencia3.nextval
+                    INTO   ln_numero_trx
+                    FROM   sys.dual;
+                    if ln_numero_trx = 0 then
+                       PV_CODIGO_ERROR := 'Atencion. No existe registro de secuencias ...';
+                       return;
+                    end if;
+
+                    PK_GENERA_MOVIMIENTOS.P_PROCESOS_CONTABILIZA (1501, --ESTO ES EL CODIGO_TRANSACCION
+                                                                  1, --ActividadFinanciera,
+                                                                  1, --producto
+                                                                  1, --moneda
+                                                                  1,--TipoCliente,
+                                                                  1,--Este es el codigo_concepto
+                                                                  ln_Sucursal_Socio,
+                                                                  1,--Este es el codigo_empresa
+                                                                  3,--codigo_usuario
+                                                                  ln_numero_trx,
+                                                                  ln_interes,
+                                                                  1555,--ACREDITACION DE INTERES)
+                                                                  PV_CODIGO_ERROR  );
+                    if PV_CODIGO_ERROR is not null then
+                      PV_CODIGO_ERROR := PV_CODIGO_ERROR;
+                      return;
+                    end if;
+                  end if;  
+               EXCEPTION WHEN OTHERS THEN
+                  PV_CODIGO_ERROR := 'Error en Cont. acreditacion DPF desmaterializados' || sqlerrm;
+                  rollback;
+                  insert into PROCESOS_DIARIOS_ERRORES values('P_ACREDITA_INT_MENSUAL_CERTDEP','Error en Cont. acreditacion DPF desmaterializados..',PV_CODIGO_ERROR,sysdate);
+                  commit;
+                  return;
+               END;
+
+               ----- SE AUMENTO AQUI PARA REGISTRAR EL VENCIMIENTO EN LA TABLA QUE REGISTRA EL INTERES MENSUAL
+               SELECT NVL(MAX(RG.NRO_PAGO),0)+1
+               INTO ln_nro_pago
+               FROM CAJA_REGISTRA_PAGO_INTERES RG,CAPTA_CERTIFICADOS_DEPOSITO PL
+               WHERE PL.CODIGO_PLAZO=C.CODIGO_PLAZO
+               AND   RG.CODIGO_PLAZO(+)=PL.CODIGO_PLAZO;
+                             
+               ln_total:=ln_interes-ln_impuesto_renta;
+                                                  
+               begin
+                   INSERT INTO CAJA_REGISTRA_PAGO_INTERES VALUES(ln_nro_pago,
+                                                                 1,
+                                                                 c.codigo_plazo,
+                                                                 LV_FECHA,
+                                                                 round(ln_interes+nvl(ln_valor_capitaliza,0),2), --ln_interes  antes solo esto mod. 6/04/2021
+                                                                 ln_impuesto_renta,
+                                                                 ln_total,
+                                                                 NULL,
+                                                                 NULL,
+                                                                 NULL,
+                                                                 NULL,
+                                                                 'N',
+                                                                 ln_valor_capitaliza,
+                                                                 c.clase_poliza);
+              EXCEPTION
+              WHEN OTHERS THEN
+                  ROLLBACK;
+                  PV_CODIGO_ERROR:='Ha ocurrido un error en registro de interes '||sqlerrm;
+                  INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito',' No se ha podido registrar el vencimiento del plazo fijo Nro.: ' || c.CODIGO_PLAZO,LV_FECHA);
+                  commit;
+                  return;
+              END;
+          END IF;--terminacion del if de clase de poliza.
+          
+          --- castigo de interes por precancelacion de plazos fijos---
+        
+        ------------me---
+        SELECT COUNT(*) INTO LN_PRENCAN_PLAZO_FIJO FROM CAPTA_CERTDEP_PRECANCELA
+        WHERE CODIGO_PLAZO = C.CODIGO_PLAZO;
+
+        IF  NVL(LN_PRENCAN_PLAZO_FIJO,0) > 0 THEN
+          
+            SELECT MAX(TASA)  INTO LN_TASA_INT_AHO_VISTA
+            FROM   CONF_RANGOS_CALC_INTERES_CAPTA
+            WHERE  codigo_producto            = 1
+            AND    trunc(sysdate)             >= trunc(fecha_vigencia_inicial)
+            AND    trunc(sysdate)             <= trunc(fecha_vigencia_final)
+            AND    CANAL ='T'
+            AND    C.CAPITAL BETWEEN RANGO_INICIAL AND RANGO_FINAL;
+            
+            select sum(pag.interes_acreditado) into  ln_int_acreditado_plazo_fijo
+            from caja_registra_pago_interes pag
+            where codigo_plazo = C.CODIGO_PLAZO;
+            
+            ln_interes_x_acreditar := ln_int_acreditado_plazo_fijo - (C.CAPITAL * LN_TASA_INT_AHO_VISTA/100 * (trunc(current_Date+3)-TRUNC(C.FECHA_CAPTACION)) /C.BASE_CALCULO);
+            
+            
+            if NVL(ln_interes_x_acreditar,0) >0 then
+            
+              PK_GENERA_MOVIMIENTOS.P_TRANSACCION (Pn_Codigo_Empresa,
+                                                 1,--actividad_Financiera,
+                                                 1,--Pn_Codigo_Tipo_cli,
+                                                 1,--Pn_Codigo_Producto,--producto,
+                                                 1,--Pn_Codigo_Moneda,
+                                                 23,--ln_concep_capital,--codigo_concepto,
+                                                 LN_CUEN_NUMERO_CUENTA,
+                                                 lv_cliente_cedula,
+                                                 4,-- ln_tran_capital,--codigo_transaccion,
+                                                 'Cert.Deposito#:'||C.CODIGO_PLAZO,--num_comprobante,
+                                                 ln_interes_x_acreditar,
+                                                 0,--Valor_Cheque,
+                                                 'PENALIZACION DE INTERES POR PRENCANCELACION DE PLAZO FIJO # '||C.CODIGO_PLAZO,--.Observaciones,
+                                                 ln_sucursal_socio,
+                                                 1,
+                                                 'SERVER',
+                                                 3,--Pn_Codigo_Usuario,
+                                                 ln_sucursal_socio,
+                                                 null, --cuenta contable que mod. en transa
+                                                 Ln_numero_trx,
+                                                 lv_error_transaccion );
+             if lv_error_transaccion is not null then
+                lv_error_transaccion := (lv_error_transaccion);
+                return;
+             end if;
+          
+            end if;
+       END IF;     
+        ---------------
+      END LOOP;
+
+
+      INSERT INTO PROCESOS_DIARIOS_EXITO VALUES ('P_VENCIMIENTO_CERTIFICADOS',' Conluyo satisfactoriamente vencimiento de certificados de deposito' ,LV_FECHA);
+   EXCEPTION WHEN OTHERS THEN
+       ROLLBACK;
+       PV_Codigo_Error := 'Atencion. Error '||sqlerrm;
+       INSERT INTO PROCESOS_DIARIOS_ERRORES VALUES ('P_VENCIMIENTO_CERTIFICADOS','Vence Certificados de Deposito',' Ha ocurrido un error' ,LV_FECHA);
+       RETURN;
+    /*
+    set serveroutput on
+    declare
+    e  varchar2(200);
+    begin
+    PK_PROCESOS_AUTOMATICOS.P_VENCIMIENTO_CERTIFICADOS ( 1,e );
+    dbms_output.put_line(e);
+    end;
+    */
+   END P_VENCIMIENTO_CERTIFICADOS;
+   

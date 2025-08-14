@@ -1,0 +1,1023 @@
+PROCEDURE P_TABLAS(Pn_Codigo_Empresa        in number,
+                     Pn_Codigo_Sucursal     in number,
+                     Pn_Codigo_Agencia      in number,
+                     Pn_Codigo_Moneda       in number,
+                     Pn_Codigo_Usuario      in number,
+                     Pn_Tasa_Interes        in number,
+                     Pn_Num_Cuotas          in number,
+                     Pn_Dias_Plazo          in number,
+                     Pn_Plazo_Meses         in number,
+                     Pn_Cantidad_Sol        in number,
+                     Pn_Codigo_Producto     in number,
+                     Pv_MismoDia            in varchar2,
+                     Pn_NumDias             in number,
+                     Pn_Per_Gracia          in number,
+                     Pn_Per_Gracia1         out number,
+                     Pv_Tipo_Tabla_Amortiza in varchar2,
+                     Pn_Total_Rubros        in number,
+                     Pn_TotalRub_SV         in number,
+                     Pd_fecha               in date,
+                     Pn_codigo_socio        in number,
+                     Pv_tipo_operacion      in varchar2,--N=nueva, V=novada, E=reestructurada, F=refinanciada
+                     Pn_num_cred_novado     in number,
+                     Pn_porc_aporte_patri   in number,
+                     Pn_valor_distribuye    in number, --valor de interes normal que se va distribuir
+                     Pn_num_cuotas_distrib  in number, --numero de cuotas distribuye interes normal
+                     Pn_valor_distribuye_dif    in number, --valor de interes diferido que se va distribuir
+                     Pn_num_cuotas_distrib_dif  in number, --numero de cuotas distribuye interes diferido
+                     C_RUBROS               out ref_cursor,
+                     C_TABLA                out ref_cursor,
+                     PV_ERROR                out VARCHAR2,
+                     carga_tablas           in number)
+  IS
+
+    I NUMBER:=(Pn_Tasa_Interes/100)/360;
+    R NUMBER;
+    Ln_dias_int  number(16):=0;
+    suma_rubros NUMBER(10,2):=0;
+    Orden number(10):=1;
+    meses_adicion number(10):= Pn_Dias_Plazo/30;
+    Saldo NUMBER(10,2):=Pn_Cantidad_Sol;
+    fechapago date:=trunc(Pd_fecha);
+    fechaanterior date;
+    Ln_Boton  number;
+    LN_VALOR_DIST_TABLA NUMBER:=0;
+    LN_VALOR_RUBRO NUMBER(16,2):=0;
+    ln_valor_porc  NUMBER(16,4):=0;
+    --==================
+    Ln_Orden_tab      number:=0;
+    Ld_Fecha_tab      date:=null;
+    Ln_Saldo_tab      number(16,2):=0;
+    Ln_capital_tab    number(16,2):=0;
+    Ln_Interes_tab    number(16,2):=0;
+    Ln_Pago_Tab       number(16,2):=0;
+    LN_RUBRO NUMBER(16,2):=0;
+    LN_VALOR_TOTAL_DIST_SALCAP  number(16,2):=0;
+    LN_VALOR_DIST_SALCAP  number(16,2):=0;
+    LN_VALOR_TOTAL_DIST_CANSOL number(16,2):=0;
+    LN_VALOR_DIST_CANSOL number(16,2):=0;
+    LN_VALOR_TOTAL_FLAT  number(16,2):=0;
+    ln_coeficiente       number(16,10):=0;
+    ln_int_dias_prim_pag       number(16,2):=0;
+    ln_dia NUMBER:=0;
+    LN_MES NUMBER:=0;
+    ln_int_primera_cuota        number(16,2):=0;
+    ln_dias_periodo             number(16,2):=0;
+    Ln_dia_fijo                 number:=0;
+    ln_ultimo_dia_mes           number:=0;
+    lv_fin_dia_mes              varchar2(2);
+    lv_es_ultimo_dia_mes        varchar2(1);    
+    
+    LD_FECHA_VENCIMIENTO        DATE:=NULL;
+    LN_VAL_FON_INRRE_DIARIO     NUMBER:=0;
+    ln_dias_plazo               number:=0;
+    --
+    ln_edad                     number:=0;
+    ld_fecha_nacimiento         date;
+    ln_meses                    number;
+    ln_dias                     number;
+    lv_codigo_identifica        varchar2(2):=null;
+    ln_sing_tipopersona         number:=0;
+    ln_preaprobados             number:=0;
+    lv_numero_identifica        varchar2(13):=null;
+    ln_valor_parametro          number:=0;
+    ln_capital_pagado           number:=0;
+    ln_valor_cred_novado        number:=0;
+    ln_saldo_x_pagar            number:=0;
+    Ln_Plazo                    number:=Pn_Plazo_Meses-Pn_Per_Gracia;
+    Ln_Valor_Int_Cuo_gracia     number(16,2):=0;
+    Ln_PrimeraCuotaInteres      number:=Pn_Per_Gracia+1;
+    lv_calificacion             varchar2(5):=null;
+    lv_sin_rubros               varchar2(1):='N';
+    ln_seguro_acumula           number:=0;
+    ld_fecha_carga_seguro       date:=null;
+    ln_tot_seg_cuota            number:=0;
+    ld_fecha_inicia_seg         date:=null;
+    ln_reprograma               number:=0;
+    ln_dia_vencimiento          number:=0;
+    ln_total_cuotas_distrib     number:=0;  
+    ln_valor_distrib            number:=0;
+    ln_interes_1                number:=0;
+    Lv_tipo_operacion           varchar2(250);
+    Ln_credito_novado_1           number:=0;
+    Ln_credito_novado_2           number:=0;
+    Ln_credito_novado_3           number:=0;
+    LN_CAPITAL_NOVADO             number:=0;
+ 
+  BEGIN
+  
+   Lv_tipo_operacion:= Pv_tipo_operacion;
+
+   IF SUBSTR(NVL(Lv_tipo_operacion,'N'),1,1) = 'V' THEN
+    SELECT REGEXP_SUBSTR(Lv_tipo_operacion, '[^,]+', 1, 2) AS valor2,
+           REGEXP_SUBSTR(Lv_tipo_operacion, '[^,]+', 1, 3) AS valor3,
+           REGEXP_SUBSTR(Lv_tipo_operacion, '[^,]+', 1, 4) AS valor4
+         INTO Ln_credito_novado_1,Ln_credito_novado_2,Ln_credito_novado_3
+    FROM DUAL;
+    Lv_tipo_operacion := 'V';
+    
+    SELECT SUM(V.CAPITALCAL) INTO LN_CAPITAL_NOVADO 
+    FROM CRED_TABLA_AMORTIZA_VARIABLE V
+    WHERE V.NUMERO_CREDITO IN (NVL(Ln_credito_novado_1,0),NVL(Ln_credito_novado_2,0),NVL(Ln_credito_novado_3,0))
+    AND V.ESTADOCAL = 'P';
+    
+   END IF;
+       
+ --- RETURN;
+  IF Lv_tipo_operacion in ('E','F') THEN
+   IF Pn_Per_Gracia >3 THEN 
+      pv_error:='Los periodos de gracia no se puede exceder mayor a 3 cuotas....';
+      return;
+  END IF;
+  END IF;
+  
+    
+   begin 
+      select to_number(to_char((fechapago + Pn_NumDias), 'dd'))
+      into ln_dia_vencimiento
+      from dual;
+    exception when others then
+      pv_error:='Error al obtener la fecha de vecimiento: ' || sqlerrm;
+      return;
+    end;
+   
+   if ( Pn_Codigo_Producto  not in (33,61)) then
+      if ln_dia_vencimiento in(25,26,27,28,29,30,31) then
+          pv_error:='Estimado usuario no puede realizar Creditos con fecha de periocidad: ' || to_char(fechapago + Pn_NumDias,'dd/mm/yyyy') ||'<br>' ||
+                    'Por favor incremente o disminuya los D&iacute;as Plazo.';
+          return;
+      end if;
+    end if;  
+    
+    if ( Pn_Codigo_Producto = 32 and  Pn_Per_Gracia>12) then
+     PV_ERROR := 'No se puede generar Tabla de Amortizacion, Producto 32 Credito Convenio CONAFIPS no puede superar 12 cuotas de Gracia';
+    return;
+    end if;
+  
+    DELETE FROM CRED_TABLA_AMORTIZA_TEMP
+    WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+    AND CODIGO_MONEDA=Pn_Codigo_Moneda
+    AND CODIGO_EMPRESA=Pn_Codigo_Empresa;
+
+    DELETE FROM cred_rubros_temp
+    WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+    AND CODIGO_MONEDA=Pn_Codigo_Moneda
+    AND CODIGO_EMPRESA=Pn_Codigo_Empresa;
+
+    --COMMIT;
+    --MOD. EL 4/09/2017
+    if pv_mismodia='S' then  --es un pago no periodico, puede ser dias de 28,29,30 o 31
+       I:=(Pn_Tasa_Interes/100)/360;
+    else
+       --para pagos periodicos es decir el vencimiento es cada 30, 60, 90 dias exactos
+       I:=(Pn_Tasa_Interes/100)/360;
+    end if;
+    --FIN
+
+     --obtengo la fecha de nacimiento del socio.
+    begin
+         /*select mcli_fecnaci,codigo_identificacion,sing_tipopersona,mcli_numero_id
+         into ld_fecha_nacimiento,lv_codigo_identifica,ln_sing_tipopersona, lv_numero_identifica
+         from socios
+         where codigo_socio=Pn_codigo_socio;*/
+          SELECT pn.fecha_nacimiento          as mcli_fecnaci, 
+                 p.codigo_tipo_identificacion as codigo_identificacion,
+                 p.codigo_tipo_persona        as sing_tipopersona, 
+                 p.numero_identificacion      as mcli_numero_id
+          INTO ld_fecha_nacimiento, lv_codigo_identifica, ln_sing_tipopersona, lv_numero_identifica
+          FROM VIMACOOP.pers_personas p
+              left join VIMACOOP.pers_personas_naturales pn on pn.codigo_persona=p.codigo_persona
+              left  join VIMACOOP.pers_personas_no_naturales pnn on pnn.codigo_persona=p.codigo_persona        
+          WHERE p.codigo_persona = Pn_codigo_socio;           
+    exception when others then 
+         PV_ERROR:='Error al tratar de obtener el codigo del socio..';
+         return;
+    end;
+
+
+    Pn_Per_Gracia1:=Pn_Per_Gracia;
+    if Pn_Tasa_Interes=0 then
+      I :=0;
+    end if;
+
+    Saldo :=Pn_Cantidad_Sol;
+
+    IF carga_tablas = 0 THEN
+      fechapago:=trunc(Pd_fecha);
+      fechaanterior:=fechapago;
+    ELSE
+      fechaanterior:=trunc(Pd_fecha);
+    END IF;
+    
+
+    --================================================
+    --================================================
+    --tabla pago fijo
+    IF Pv_Tipo_Tabla_Amortiza='P' THEN --Pago Fijo
+      if Pn_Tasa_Interes <> 0 then
+         if Pv_MismoDia='S' then
+            ln_coeficiente:=360/360;
+         end if;
+         ln_coeficiente:=360/360;
+         
+         R:=Round(Pn_Cantidad_Sol * (((((Pn_Tasa_Interes*ln_coeficiente) / 100) / 12)) *
+         (((1 + ((((Pn_Tasa_Interes*ln_coeficiente) / 100) / 12))) ** (NVL(Ln_Plazo,1) - 0)) /
+         ((((((Pn_Tasa_Interes*ln_coeficiente) / 100) / 12)) + 1) ** (NVL(Ln_Plazo,1) - 0) - 1))), 2);
+
+         r:=r*meses_adicion;
+      else
+         R:=Pn_Cantidad_Sol / NVL(Pn_Num_Cuotas,1);
+      end if;
+
+
+      while(orden<=Pn_Num_Cuotas) loop
+       --- MOD EL 4/08/2017 mv.
+       IF orden=1 and Pn_NumDias<>0 THEN
+           fechapago := fechapago + Pn_NumDias;
+        ELSE
+            if Pv_MismoDia='S' then
+              fechapago := add_months(fechapago,meses_adicion);
+            else
+              fechapago := fechapago + Pn_Dias_Plazo;
+            end if;
+        END IF;
+        --
+        Ln_Orden_tab:=Orden;
+        Ld_Fecha_tab:=F_DIAHABIL(Pn_Codigo_Empresa,Pn_Codigo_Sucursal, fechapago);
+        Ln_Saldo_tab:=round(Saldo,2);
+        ----
+        Ln_dias_int:=trunc(Ld_Fecha_tab) - trunc(fechaanterior);
+        Ln_Interes_tab:=round(nvl(Saldo,0)* (I * Ln_dias_int),2);
+
+        Ln_Pago_Tab:=round(nvl(R,0),2);
+
+        if orden=Pn_Num_Cuotas then
+            Ln_capital_tab:=round(Saldo,2);
+            Ln_Pago_Tab:=round((Saldo + nvl(Ln_Interes_tab,0)),2);
+        end if;
+
+        Ln_capital_tab:=round(Ln_Pago_Tab-nvl(Ln_Interes_tab,0),2);        
+
+        IF ORDEN<=NVL(Pn_Per_Gracia,0) THEN
+          Ln_Capital_tab:=0;
+          Ln_Pago_Tab:=round(Ln_capital_tab+nvl(Ln_Interes_tab,0),2);
+        END IF;
+        
+        Saldo := Saldo -Ln_capital_tab;
+        orden:=orden+1;
+
+        insert into CRED_TABLA_AMORTIZA_TEMP
+        values (Ln_Orden_tab,Ld_Fecha_tab,Ln_Saldo_tab,Ln_capital_tab,Ln_Interes_tab+ln_int_primera_cuota,
+        Ln_Pago_Tab+ln_int_primera_cuota,0,Ln_Pago_Tab+ln_int_primera_cuota,Pn_Codigo_Usuario,Pn_Codigo_Empresa,Pn_Codigo_Moneda,null,
+        fechaanterior,0);
+
+        fechaanterior:=Ld_Fecha_tab;
+
+      end loop;
+      Pn_Per_Gracia1:=Pn_Per_Gracia;
+    end if;
+
+    --================================================
+    --================================================
+    --tabla pago fijo OPCION 1 (LOS MESES DE GRACIA NO PAGA INTERES)
+    IF Pv_Tipo_Tabla_Amortiza='G' AND Lv_tipo_operacion IN ('E','F','V') THEN
+      Ln_Plazo:=Ln_Plazo-1;
+      if Pn_Tasa_Interes <> 0 then
+         --miguel 21/11/2013
+         if Pv_MismoDia='S' then
+            ln_coeficiente:=360/360;
+         end if;
+
+         ln_coeficiente:=360/360;
+
+         R:=Round(Pn_Cantidad_Sol * (((((Pn_Tasa_Interes*ln_coeficiente) / 100) / 12)) *
+         (((1 + ((((Pn_Tasa_Interes*ln_coeficiente) / 100) / 12))) ** (NVL(Ln_Plazo,1) - 0)) /
+         ((((((Pn_Tasa_Interes*ln_coeficiente) / 100) / 12)) + 1) ** (NVL(Ln_Plazo,1) - 0) - 1))), 2);
+
+         r:=r*meses_adicion;
+      else
+         R:=Pn_Cantidad_Sol / NVL(Pn_Num_Cuotas,1);
+      end if;
+
+
+      while(orden<=Pn_Num_Cuotas) loop
+       --- MOD EL 4/08/2017 mv.
+        IF orden=1 and Pn_NumDias<>0 THEN
+           fechapago := fechapago + Pn_NumDias;
+        ELSE
+            if Pv_MismoDia='S' then
+              fechapago := add_months(fechapago,meses_adicion);
+            else
+              fechapago := fechapago + Pn_Dias_Plazo;
+            end if;
+        END IF;
+        --
+        Ln_Orden_tab:=Orden;
+        Ld_Fecha_tab:=F_DIAHABIL(Pn_Codigo_Empresa,Pn_Codigo_Sucursal, fechapago);
+        Ln_Saldo_tab:=round(Saldo,2);
+        ----
+        Ln_dias_int:=trunc(Ld_Fecha_tab) - trunc(fechaanterior);
+        Ln_Interes_tab:=round(nvl(Saldo,0)* (I * Ln_dias_int),2);
+
+        Ln_Pago_Tab:=round(nvl(R,0),2);
+        
+        if orden=Pn_Num_Cuotas then
+            Ln_capital_tab:=round(Saldo,2);
+            Ln_Pago_Tab:=round((Saldo + nvl(Ln_Interes_tab,0)),2);
+        end if;
+
+        Ln_capital_tab:=round(Ln_Pago_Tab-nvl(Ln_Interes_tab,0),2);        
+
+        --valido la cuota q suma el interes de la misma + las cuotas del periodo de gracia
+        if Ln_PrimeraCuotaInteres = orden then
+          Ln_Interes_tab:=Ln_Valor_Int_Cuo_gracia+Ln_Interes_tab;
+          Ln_Capital_tab:=0;
+          Ln_Pago_Tab:=round(Ln_capital_tab+nvl(Ln_Interes_tab,0),2);
+        end if;
+        --===========
+        
+        IF ORDEN<=NVL(Pn_Per_Gracia,0) THEN
+          Ln_Capital_tab:=0;
+          Ln_Valor_Int_Cuo_gracia:=Ln_Valor_Int_Cuo_gracia+Ln_Interes_tab;
+          Ln_Interes_tab:=0;
+          Ln_Pago_Tab:=round(Ln_capital_tab+nvl(Ln_Interes_tab,0),2);
+        END IF;
+        
+        Saldo := Saldo -Ln_capital_tab;
+        orden:=orden+1;
+
+        insert into CRED_TABLA_AMORTIZA_TEMP
+        values (Ln_Orden_tab,Ld_Fecha_tab,Ln_Saldo_tab,Ln_capital_tab,Ln_Interes_tab,
+        Ln_Pago_Tab,0,Ln_Pago_Tab,Pn_Codigo_Usuario,Pn_Codigo_Empresa,Pn_Codigo_Moneda,null,
+        fechaanterior,0);
+
+        fechaanterior:=Ld_Fecha_tab;
+
+      end loop;
+      Pn_Per_Gracia1:=Pn_Per_Gracia;
+    end if;
+
+    --================================================
+    --================================================
+    --tabla pago fijo OPCION 2 (LOS MESES DE GRACIA PAGA INTERES) 
+    IF Pv_Tipo_Tabla_Amortiza='H' AND Lv_tipo_operacion IN ('E','F') THEN
+
+      if Pn_Tasa_Interes <> 0 then
+         --miguel 21/11/2013
+         if Pv_MismoDia='S' then
+            ln_coeficiente:=360/360;
+         end if;
+
+         ln_coeficiente:=360/360;
+
+         R:=Round(Pn_Cantidad_Sol * (((((Pn_Tasa_Interes*ln_coeficiente) / 100) / 12)) *
+         (((1 + ((((Pn_Tasa_Interes*ln_coeficiente) / 100) / 12))) ** (NVL(Ln_Plazo,1) - 0)) /
+         ((((((Pn_Tasa_Interes*ln_coeficiente) / 100) / 12)) + 1) ** (NVL(Ln_Plazo,1) - 0) - 1))), 2);
+
+         r:=r*meses_adicion;
+      else
+         R:=Pn_Cantidad_Sol / NVL(Pn_Num_Cuotas,1);
+      end if;
+
+
+      while(orden<=Pn_Num_Cuotas) loop
+       --- MOD EL 4/08/2017 mv.
+       IF orden=1 and Pn_NumDias<>0 THEN
+           fechapago := fechapago + Pn_NumDias;
+        ELSE
+            if Pv_MismoDia='S' then
+              fechapago := add_months(fechapago,meses_adicion);
+            else
+              fechapago := fechapago + Pn_Dias_Plazo;
+            end if;
+        END IF;
+        --
+        Ln_Orden_tab:=Orden;
+        Ld_Fecha_tab:=F_DIAHABIL(Pn_Codigo_Empresa,Pn_Codigo_Sucursal, fechapago);
+        Ln_Saldo_tab:=round(Saldo,2);
+        ----
+        Ln_dias_int:=trunc(Ld_Fecha_tab) - trunc(fechaanterior);
+        Ln_Interes_tab:=round(nvl(Saldo,0)* (I * Ln_dias_int),2);
+
+        Ln_Pago_Tab:=round(nvl(R,0),2);
+
+        if orden=Pn_Num_Cuotas then
+            Ln_capital_tab:=round(Saldo,2);
+            Ln_Pago_Tab:=round((Saldo + nvl(Ln_Interes_tab,0)),2);
+        end if;
+
+        Ln_capital_tab:=round(Ln_Pago_Tab-nvl(Ln_Interes_tab,0),2);        
+
+        IF ORDEN<=NVL(Pn_Per_Gracia,0) THEN
+          Ln_Capital_tab:=0;
+          Ln_Pago_Tab:=round(Ln_capital_tab+nvl(Ln_Interes_tab,0),2);
+        END IF;
+        
+        Saldo := Saldo -Ln_capital_tab;
+        orden:=orden+1;
+
+        insert into CRED_TABLA_AMORTIZA_TEMP
+        values (Ln_Orden_tab,Ld_Fecha_tab,Ln_Saldo_tab,Ln_capital_tab,Ln_Interes_tab,
+        Ln_Pago_Tab,0,Ln_Pago_Tab,Pn_Codigo_Usuario,Pn_Codigo_Empresa,Pn_Codigo_Moneda,null,
+        fechaanterior,0);
+
+        fechaanterior:=Ld_Fecha_tab;
+
+      end loop;
+      Pn_Per_Gracia1:=Pn_Per_Gracia;
+    end if;
+
+    --================================================
+    --================================================
+    --tabla capital fijo
+    if Pv_Tipo_Tabla_Amortiza='C' then
+
+      while(orden<=Pn_Num_Cuotas) loop
+        --- MOD EL 4/08/2017 mv.
+        IF orden=1 and Pn_NumDias<>0 THEN
+           fechapago := fechapago + Pn_NumDias;
+        ELSE
+            if Pv_MismoDia='S' then
+              fechapago := add_months(fechapago,meses_adicion);
+            else
+              fechapago := fechapago + Pn_Dias_Plazo;
+            end if;
+        END IF;
+        --
+        Ln_Orden_tab:=Orden;
+        Ld_Fecha_tab:=F_DIAHABIL(Pn_Codigo_Empresa,Pn_Codigo_Sucursal, fechapago);
+        Ln_Saldo_tab:=round(Saldo,2);
+        Ln_capital_tab:=round(Pn_Cantidad_Sol/(Pn_Num_Cuotas-NVL(Pn_Per_Gracia,0)),2);
+
+        IF ORDEN<=NVL(Pn_Per_Gracia,0) THEN
+          Ln_Capital_tab:=0;
+        END IF;
+
+        if orden=Pn_Num_Cuotas then
+          Ln_capital_tab:=Ln_capital_tab +   (Saldo -Ln_capital_tab);
+        end if;
+        Ln_Interes_tab:=round(nvl(Saldo,0)* (I * trunc(Ld_Fecha_tab - fechaanterior)),2);
+        Ln_Pago_Tab:=round(Ln_capital_tab+nvl(Ln_Interes_tab,0),2);
+        Saldo := Saldo - Ln_capital_tab;
+        orden:=orden+1;
+        
+
+        insert into CRED_TABLA_AMORTIZA_TEMP
+        values (Ln_Orden_tab,Ld_Fecha_tab,Ln_Saldo_tab,Ln_capital_tab,Ln_Interes_tab,
+        Ln_Pago_Tab,0,Ln_Pago_Tab,Pn_Codigo_Usuario,Pn_Codigo_Empresa,Pn_Codigo_Moneda,null,
+        fechaanterior,0);
+
+        fechaanterior:=Ld_Fecha_tab;
+      end loop;
+      Pn_Per_Gracia1:=Pn_Per_Gracia;
+    end if;
+
+    DELETE FROM cred_rubros_tabla_temp WHERE CODIGO_USUARIO=Pn_Codigo_Usuario;
+    
+    --mod. 30/03/2020 por M.V.
+    /*
+    if Lv_tipo_operacion in ('E','F','V') then --N=nueva, V=novada, E=reestructurada, F=refinanciada
+        --verifica si tiene calificacion A
+        begin
+          select calificacion_propia
+          into lv_calificacion
+          from seps_historico_c02 c02
+          where c02.fecha_corte_reporte=to_date('29-02-2020','dd-mm-yyyy')
+          and numero_operacion=Pn_num_cred_novado
+          and enviado_seps='S';
+        exception when others then
+          --si no existe es un credito nuevo
+          lv_calificacion:='A';
+          lv_sin_rubros:='N';
+        end;
+
+        if substr(lv_calificacion,1,1) in ('B','C') then    
+           lv_sin_rubros:='S';
+        else 
+           lv_sin_rubros:='N';
+        end if;
+    end if;
+    */
+    lv_sin_rubros:='N';
+    
+    -- fin mod. 30/03/2020
+--    pv_error:='lv_sin_rubros ' || lv_sin_rubros || ' Nro. cred novado: ' || Pn_num_cred_novado || ' tipo oper: ' || Lv_tipo_operacion;
+--    return;
+
+    IF (Pn_TotalRub_SV = 0 OR Pn_TotalRub_SV IS NULL) OR (Pn_Total_Rubros = 0 OR Pn_Total_Rubros IS NULL ) THEN
+      --SOLO PARA EL RUBRO DISTRIBUIDO EN LA TABLA Y EL CALCULO SOBRE SALDO DE CAPITAL
+      for rub_sc in ( select FORMA_APLICA,CODIGO_OT_RUB_AD,DESCRIPCION,TABLA,CAMPO,PORC_VALOR,VALOR,
+                             TIPO_CALCULO,CUE_CODIGO,MODIFICA_VALOR,TIPO_CTA
+                      FROM CONF_COLOCA_OTROS_RUB_ADIC
+                      WHERE CODIGO_MONEDA=Pn_Codigo_Moneda
+                      AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                      AND CODIGO_PRODUCTO=Pn_Codigo_Producto
+                      AND CODIGO_ACT_FINANCIERA=2
+                      AND trunc(FECHA_INICIAL)<=trunc(Pd_fecha)
+                      AND trunc(FECHA_FINAL)>=trunc(Pd_fecha)
+                      AND FORMA_APLICA=1
+                      AND CALCULO_SALDO_INSOLUTO='SC'
+                      AND 1 =  
+                      CASE WHEN codigo_ot_rub_ad= 3 AND 
+                        F_CALCULA_EDAD_ANIOS(ld_fecha_nacimiento,trunc(sysdate))>=75
+                        AND  F_CALCULA_EDAD_DIAS(ld_fecha_nacimiento,trunc(sysdate))>1
+                      THEN 0 ELSE 1 END
+                      order by codigo_ot_rub_ad )
+      loop
+          LN_VALOR_TOTAL_DIST_SALCAP:=0;
+          for tab in (SELECT ORDEN_CUOTA,ROUND(SALDO,2) SALDO, FECHA_VENCE, CAPITAL, INTERES, FECHA_INICIAL
+                      FROM CRED_TABLA_AMORTIZA_TEMP
+                      WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+                      AND CODIGO_MONEDA=Pn_Codigo_Moneda
+                      AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                      order by orden_cuota)
+          loop
+              begin
+                select
+                  NVL(CASE WHEN PORC_VALOR='V' AND FORMA_APLICA=1 AND FORMA_CALCULO ='F' AND CALCULO_SALDO_INSOLUTO='SC' THEN
+                    round(NVL(round(VALOR,2)*NVL(Pn_Num_Cuotas,0),0),2)
+                  ELSE
+                    CASE WHEN PORC_VALOR='V' AND FORMA_APLICA=1 AND FORMA_CALCULO<>'F' AND CALCULO_SALDO_INSOLUTO='SC' THEN
+                      round(NVL(round(VALOR,2)*NVL(Pn_Plazo_Meses,0),0),2)
+                    ELSE
+                      CASE WHEN tab.Saldo IS NULL THEN
+                        0
+                      ELSE
+                        CASE WHEN PORC_VALOR='P' AND FORMA_APLICA=1 THEN
+                             CASE WHEN CALCULO_SALDO_INSOLUTO='SC' THEN
+                               round(nvl(tab.Saldo,0) * (VALOR/100),2)
+                             END
+                            END
+                          END
+                        END
+                  END,0), VALOR 
+                into LN_VALOR_DIST_SALCAP, ln_valor_porc
+                FROM CONF_COLOCA_OTROS_RUB_ADIC
+                WHERE CODIGO_MONEDA=Pn_Codigo_Moneda
+                AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                AND CODIGO_PRODUCTO=Pn_Codigo_Producto
+                AND CODIGO_ACT_FINANCIERA=2
+                AND trunc(FECHA_INICIAL)<=trunc(Pd_fecha)
+                AND trunc(FECHA_FINAL)>=trunc(Pd_fecha)
+                AND FORMA_APLICA=1
+                AND CALCULO_SALDO_INSOLUTO='SC'
+                AND codigo_ot_rub_ad=rub_sc.codigo_ot_rub_ad;
+              exception when no_data_found then
+                LN_VALOR_DIST_SALCAP:=0;
+              end;
+              
+              if  rub_sc.CODIGO_OT_RUB_AD<>3 then --diferente de seguro de desgravamen
+                  LN_VALOR_TOTAL_DIST_SALCAP:=LN_VALOR_TOTAL_DIST_SALCAP+LN_VALOR_DIST_SALCAP;
+              end if;
+
+              --Mod el 31/07/2019 seguro desgravamen
+              if rub_sc.CODIGO_OT_RUB_AD=3 then --3 es el rubro de seguro de desgravamen.
+
+                                  
+                 p_calcula_edad_completo(ld_fecha_nacimiento,
+                                         tab.fecha_vence,
+                                         ln_edad,
+                                         ln_meses,
+                                         ln_dias);
+
+
+                  --modificado el 31/03/2023 segun requerimiento Nro: 1788
+                  if tab.saldo>2500000 then
+                     LN_VALOR_DIST_SALCAP:=round(250000 * (ln_valor_porc/100),2);
+                  end if;                  
+                  --
+                  
+                  if ln_edad>=75 then
+                     if ln_edad=75 and ln_meses=0 and ln_dias=0 then
+                        null; --no hace nada porque el proceso ejecuta si tinene 70 a?os 1 dia.
+                     else 
+                          if ln_edad = 85 and ln_meses=0 and ln_dias=0 then
+                             ln_edad:=84;
+                          else
+                             if ln_edad>=85 then 
+                                LN_VALOR_DIST_SALCAP:=0;  --tiene mas de 85 a?os 1 dia.
+                             end if;
+                          end if;
+                                                      
+                          if ln_edad < 85 then 
+                              if tab.saldo>25000 then 
+                                 LN_VALOR_DIST_SALCAP:=round(25000 * (ln_valor_porc/100),2);
+                              end if;
+                          end if;
+                     end if; --ln_edad=70 and ln_meses=0 and ln_dias=0
+                  end if;  --ln_edad>=70
+
+                                                                
+                 --VALIDA QUE LOS PRODUCTOS CON GARANTIA CONTRA POLIZA Y CREDITO SOLUCION NO CALCULE SEGURO DESG.
+                 IF Pn_Codigo_Producto=33 OR Pn_Codigo_Producto=15 then 
+                    LN_VALOR_DIST_SALCAP:=0;
+                 end if;
+
+                 
+                 if ln_sing_tipopersona<>1 then 
+                    LN_VALOR_DIST_SALCAP:=0;
+                 end if;
+              end if;
+              --FIN Mod el 31/07/2019 seguro desgravamen
+
+              --agrega 9/04/2020
+              ld_fecha_inicia_seg:=trunc(tab.fecha_inicial);
+              
+              ld_fecha_carga_seguro:=trunc(add_months(trunc(ld_fecha_inicia_seg),1),'MM');
+              ln_tot_seg_cuota:=0;
+
+              while (trunc(tab.fecha_vence)>=trunc(ld_fecha_carga_seguro))
+              loop
+                  ln_tot_seg_cuota:=ln_tot_seg_cuota+LN_VALOR_DIST_SALCAP;
+                  ld_fecha_carga_seguro:=trunc(add_months(ld_fecha_carga_seguro,1),'MM');
+              end loop;                           
+              --fin nuevo 
+              
+              if tab.capital=0 and tab.interes=0 then 
+                  ln_seguro_acumula:=ln_seguro_acumula+ln_tot_seg_cuota;
+              else
+                  ln_seguro_acumula:=ln_seguro_acumula+ln_tot_seg_cuota;
+                  
+                  UPDATE CRED_TABLA_AMORTIZA_TEMP 
+                  SET RUBROS=RUBROS+ln_seguro_acumula, --LN_VALOR_DIST_SALCAP,
+                  TOTAL=TOTAL+RUBROS+ln_seguro_acumula --LN_VALOR_DIST_SALCAP
+                  WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+                  AND CODIGO_MONEDA=Pn_Codigo_Moneda
+                  AND ORDEN_CUOTA=tab.orden_cuota
+                  AND CODIGO_EMPRESA=Pn_Codigo_Empresa;
+
+                  --inserta cada uno de los rubros por cuota
+                  insert into cred_rubros_tabla_temp values
+                  (Pn_Codigo_Empresa,Pn_Codigo_Moneda,rub_sc.codigo_ot_rub_ad,Pn_Codigo_Usuario,tab.orden_cuota,ln_seguro_acumula);
+
+                  LN_VALOR_TOTAL_DIST_SALCAP:=LN_VALOR_TOTAL_DIST_SALCAP+ln_seguro_acumula;
+                  
+                  ln_seguro_acumula:=0;
+              end if;
+          end loop;
+          
+          INSERT INTO CRED_RUBROS_TEMP VALUES (rub_sc.FORMA_APLICA,rub_sc.CODIGO_OT_RUB_AD,rub_sc.DESCRIPCION,NULL,NULL,rub_sc.TABLA,rub_sc.CAMPO,rub_sc.PORC_VALOR,rub_sc.VALOR,
+                      0,0,LN_VALOR_TOTAL_DIST_SALCAP,rub_sc.TIPO_CALCULO,rub_sc.CUE_CODIGO,rub_sc.MODIFICA_VALOR,rub_sc.TIPO_CTA,
+                      Pn_Codigo_Usuario,Pn_Codigo_Empresa,Pn_Codigo_Moneda,null);
+                      
+      end loop;
+      --commit;
+      --return;
+
+      --SOLO PARA EL RUBRO DISTRIBUIDO EN LA TABLA Y EL CALCULO SOBRE CANTIDAD SOLICITADA
+
+      for rub_cs in ( select FORMA_APLICA,CODIGO_OT_RUB_AD,DESCRIPCION,TABLA,CAMPO,PORC_VALOR,VALOR,
+                             TIPO_CALCULO,CUE_CODIGO,MODIFICA_VALOR,TIPO_CTA
+                      FROM CONF_COLOCA_OTROS_RUB_ADIC
+                      WHERE CODIGO_MONEDA=Pn_Codigo_Moneda
+                      AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                      AND CODIGO_PRODUCTO=Pn_Codigo_Producto
+                      AND CODIGO_ACT_FINANCIERA=2
+                      AND trunc(FECHA_INICIAL)<=trunc(Pd_fecha)
+                      AND trunc(FECHA_FINAL)>=trunc(Pd_fecha)
+                      AND FORMA_APLICA=1
+                      AND CALCULO_SALDO_INSOLUTO='CS'
+                      order by codigo_ot_rub_ad )
+      loop
+          LN_VALOR_TOTAL_DIST_CANSOL:=0;
+
+          begin
+            select
+              NVL(CASE WHEN PORC_VALOR='V' AND FORMA_APLICA=1 AND FORMA_CALCULO ='F' AND CALCULO_SALDO_INSOLUTO='CS' THEN
+                    NVL(round(VALOR,2)*NVL(Pn_Num_Cuotas,0),0)
+                  ELSE
+                    CASE WHEN PORC_VALOR='V' AND FORMA_APLICA=1 AND FORMA_CALCULO<>'F' AND CALCULO_SALDO_INSOLUTO='CS' THEN
+                      NVL(round(VALOR,2)*NVL(Pn_Plazo_Meses,0),0)
+                    ELSE
+                      CASE WHEN Pn_Cantidad_Sol IS NULL THEN 0
+                      ELSE
+                        CASE WHEN PORC_VALOR='P' AND FORMA_APLICA=1 THEN
+                          CASE WHEN CALCULO_SALDO_INSOLUTO='CS' THEN
+                            NVL(ROUND(round(nvl(Pn_Cantidad_Sol,0) *  ((VALOR/100)),2)/Pn_Num_Cuotas,2)*Pn_Num_Cuotas,0)
+                          END
+                        END
+                      END
+                    END
+              END,0) INTO LN_VALOR_TOTAL_DIST_CANSOL
+            FROM CONF_COLOCA_OTROS_RUB_ADIC
+            WHERE CODIGO_MONEDA=Pn_Codigo_Moneda
+            AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+            AND CODIGO_PRODUCTO=Pn_Codigo_Producto
+            AND CODIGO_ACT_FINANCIERA=2
+            AND trunc(FECHA_INICIAL)<=trunc(Pd_fecha)
+            AND trunc(FECHA_FINAL)>=trunc(Pd_fecha)
+            AND FORMA_APLICA=1
+            AND CALCULO_SALDO_INSOLUTO='CS'
+            AND codigo_ot_rub_ad=rub_cs.codigo_ot_rub_ad;
+          exception when no_data_found then
+            LN_VALOR_DIST_CANSOL:=0;
+          end;
+          LN_VALOR_DIST_CANSOL:=LN_VALOR_TOTAL_DIST_CANSOL/Pn_Num_Cuotas;
+
+          for tab in (SELECT ORDEN_CUOTA,ROUND(SALDO,2) SALDO, CAPITAL, INTERES
+                      FROM CRED_TABLA_AMORTIZA_TEMP
+                      WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+                      AND CODIGO_MONEDA=Pn_Codigo_Moneda
+                      AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                      order by orden_cuota)
+          loop
+              if tab.capital=0 and tab.interes=0 then 
+                  ln_seguro_acumula:=ln_seguro_acumula+LN_VALOR_DIST_CANSOL;
+              else
+                  ln_seguro_acumula:=ln_seguro_acumula+LN_VALOR_DIST_CANSOL;
+                  UPDATE CRED_TABLA_AMORTIZA_TEMP 
+                  SET RUBROS=RUBROS+ln_seguro_acumula --LN_VALOR_DIST_CANSOL
+                  WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+                  AND CODIGO_MONEDA=Pn_Codigo_Moneda
+                  AND ORDEN_CUOTA=tab.orden_cuota
+                  AND CODIGO_EMPRESA=Pn_Codigo_Empresa;
+
+                  ln_seguro_acumula:=0;
+              end if;
+              
+              --inserta cada uno de los rubros por cuota
+              insert into cred_rubros_tabla_temp values
+              (Pn_Codigo_Empresa,Pn_Codigo_Moneda,rub_cs.codigo_ot_rub_ad,Pn_Codigo_Usuario,tab.orden_cuota,LN_VALOR_DIST_SALCAP);
+
+          end loop;
+
+          INSERT INTO CRED_RUBROS_TEMP VALUES (rub_cs.FORMA_APLICA,rub_cs.CODIGO_OT_RUB_AD,rub_cs.DESCRIPCION,NULL,NULL,rub_cs.TABLA,rub_cs.CAMPO,rub_cs.PORC_VALOR,rub_cs.VALOR,
+                      0,LN_VALOR_TOTAL_DIST_CANSOL,0,rub_cs.TIPO_CALCULO,rub_cs.CUE_CODIGO,rub_cs.MODIFICA_VALOR,rub_cs.TIPO_CTA,
+                      Pn_Codigo_Usuario,Pn_Codigo_Empresa,Pn_Codigo_Moneda,null);
+
+      end loop;
+
+      --SOLO PARA EL RUBRO FLAT
+      
+      --agregado esta condicion el 13/04/2020 por MV. a peticion de Lili.
+      --comento el 15/05/2020 por acuerdo con Mayrita Alvear.
+      /*
+      if Lv_tipo_operacion='V' AND lv_calificacion='A' then 
+         lv_sin_rubros:='S';    
+      end if;
+      */
+      --fin comentario 15/04/2020
+      --
+      --pone rubros
+      --b y c no tiene rubros
+      
+      if nvl(lv_sin_rubros,'N')='N' then  --mod. el 30/03/2020
+          for rub_cs in ( select FORMA_APLICA,CODIGO_OT_RUB_AD,DESCRIPCION,TABLA,CAMPO,PORC_VALOR,VALOR,
+                                 TIPO_CALCULO,CUE_CODIGO,MODIFICA_VALOR,TIPO_CTA
+                          FROM CONF_COLOCA_OTROS_RUB_ADIC a
+                          WHERE CODIGO_MONEDA=Pn_Codigo_Moneda
+                          AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                          AND CODIGO_PRODUCTO=Pn_Codigo_Producto
+                          AND CODIGO_ACT_FINANCIERA=2
+                          AND trunc(FECHA_INICIAL)<=trunc(Pd_fecha)
+                          AND trunc(FECHA_FINAL)>=trunc(Pd_fecha)
+                          AND FORMA_APLICA=2
+                          and a.codigo_ot_rub_ad = case when a.codigo_ot_rub_ad = 2 and Lv_tipo_operacion in ('F','E') then  0 
+                                                   else  a.codigo_ot_rub_ad end
+                          order by codigo_ot_rub_ad )
+          loop
+              LN_VALOR_TOTAL_DIST_CANSOL:=0;
+
+              begin
+                select
+                  NVL(CASE WHEN PORC_VALOR='V' AND FORMA_APLICA=2 THEN
+                    VALOR
+                  ELSE
+                    CASE WHEN Pn_Cantidad_Sol IS NULL THEN
+                      0
+                    ELSE
+                      CASE WHEN PORC_VALOR='P' AND FORMA_APLICA=2 THEN
+                        round(nvl(CASE WHEN Lv_tipo_operacion = 'V' THEN  Pn_Cantidad_Sol - LN_CAPITAL_NOVADO ELSE 0 END ,0) * ((VALOR/100)) ,2)
+                      END
+                    END
+                  END,0) INTO LN_VALOR_TOTAL_FLAT
+                FROM CONF_COLOCA_OTROS_RUB_ADIC
+                WHERE CODIGO_MONEDA=Pn_Codigo_Moneda
+                AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                AND CODIGO_PRODUCTO=Pn_Codigo_Producto
+                AND CODIGO_ACT_FINANCIERA=2
+                AND trunc(FECHA_INICIAL)<=trunc(Pd_fecha)
+                AND trunc(FECHA_FINAL)>=trunc(Pd_fecha)
+                AND FORMA_APLICA=2
+                AND codigo_ot_rub_ad=rub_cs.codigo_ot_rub_ad;
+              exception when no_data_found then
+                LN_VALOR_TOTAL_FLAT:=0;
+              end;
+              
+              --AQUI CALCULAR LA CONDICION DE FONDO IRREPARTIBLE
+              ln_valor_parametro:=rub_cs.VALOR;
+              
+                SELECT MAX(FECHA_VENCE) 
+                  INTO LD_FECHA_VENCIMIENTO
+                  FROM CRED_TABLA_AMORTIZA_TEMP 
+                  WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+                  AND CODIGO_MONEDA=Pn_Codigo_Moneda
+                  AND CODIGO_EMPRESA=Pn_Codigo_Empresa;
+
+              --mod. 15/05/2020 requerimiento: pedidos\rubros_credito\Req. Rubros creditos.xls
+              select count(*)
+              into ln_reprograma
+              from cred_tabla_reprograma
+              where numero_credito=Pn_num_cred_novado;
+              
+              if rub_cs.CODIGO_OT_RUB_AD=1 then --1=Asistencia Social 
+                 if trunc(sysdate)<=to_date('31/07/2020','dd/mm/yyyy') then 
+                     if Lv_tipo_operacion in ('V','E','F') then
+                        if ln_reprograma>0 then  
+                           ln_valor_parametro:=0;
+                           LN_VALOR_TOTAL_FLAT:=0;
+                        end if;
+                     end if;
+                  end if;
+              end if;         
+              --mod. 15/05/2020
+                       
+              if rub_cs.CODIGO_OT_RUB_AD=2 then --2=fondo irrepartible o aporte patrimonial
+                  --mod. el 18/05/2021 por M.V.
+                  /*--se comenta el 4/08/2021 por nuevo requerimiento que todos toman el 3%
+                  if Lv_tipo_operacion in ('V') then 
+                     ln_valor_parametro:=Pn_porc_aporte_patri;
+                     LN_VALOR_TOTAL_FLAT:=round(nvl(Pn_Cantidad_Sol,0) * ((ln_valor_parametro/100)) ,2);
+                  end if;
+                  */
+                  --fin mod el 18/05/2021
+                  
+                  --se habilita nuevamente el parametro de entrada para el porc. aporte patri. 25/11/2021 pide H.M.
+                  if nvl(Pn_porc_aporte_patri,0)<>0    then 
+                    ln_valor_parametro:=Pn_porc_aporte_patri;
+                    LN_VALOR_TOTAL_FLAT:=round(nvl(CASE WHEN Lv_tipo_operacion = 'V' THEN  Pn_Cantidad_Sol - LN_CAPITAL_NOVADO ELSE 0 END ,0) * ((ln_valor_parametro/100)) ,2);                 
+                   else
+                     if Pn_Codigo_Producto <> 61 then---credito smart toma la configura del producto
+                      ln_valor_parametro :=0;
+                      LN_VALOR_TOTAL_FLAT :=0;
+                     end if; 
+                  end if; 
+                  
+                  
+                  ln_dias_plazo:=trunc(ld_fecha_vencimiento)-trunc(Pd_fecha);
+                  if ln_dias_plazo<365 then 
+                     LN_VAL_FON_INRRE_DIARIO:=LN_VALOR_TOTAL_FLAT/365;
+                     LN_VALOR_TOTAL_FLAT:=LN_VAL_FON_INRRE_DIARIO*ln_dias_plazo;
+                  end if;         
+              end if;
+              -- 
+              if rub_cs.CODIGO_OT_RUB_AD = 9 then                                   
+                  ln_dias_plazo:=trunc(ld_fecha_vencimiento)-trunc(Pd_fecha);
+                  if ln_dias_plazo<365 then 
+                     LN_VAL_FON_INRRE_DIARIO:=LN_VALOR_TOTAL_FLAT/365;
+                     LN_VALOR_TOTAL_FLAT:=LN_VAL_FON_INRRE_DIARIO*ln_dias_plazo;
+                  end if;  
+              end if;   
+              
+              --12-01-2023 solicitan no considerar asis. social para las juridicas
+               if rub_cs.CODIGO_OT_RUB_AD = 1 then 
+                 if ln_sing_tipopersona<>1 then 
+                    LN_VALOR_TOTAL_FLAT:=0;
+                 end if;              
+              end if; 
+              --fin
+
+              INSERT INTO CRED_RUBROS_TEMP VALUES (rub_cs.FORMA_APLICA,rub_cs.CODIGO_OT_RUB_AD,rub_cs.DESCRIPCION,NULL,NULL,rub_cs.TABLA,rub_cs.CAMPO,rub_cs.PORC_VALOR,ln_valor_parametro,
+                          LN_VALOR_TOTAL_FLAT,0,0,rub_cs.TIPO_CALCULO,rub_cs.CUE_CODIGO,rub_cs.MODIFICA_VALOR,rub_cs.TIPO_CTA,
+                          Pn_Codigo_Usuario,Pn_Codigo_Empresa,Pn_Codigo_Moneda,null);
+
+          end loop;
+      END IF; -- lv_sin_rubros:='S' mod. el 30/03/2020
+
+    END IF;
+
+    FOR R IN (SELECT CASE WHEN PORC_VALOR='P' THEN
+                       ROUND((Pn_Cantidad_Sol*VALOR)/100,2)
+                     ELSE
+                       VALOR
+                     END VALOR_TOTAL_DIST,PORC_VALOR,VALOR,TIPO_CALCULO,
+                     FORMA_CALCULO,CODIGO_OT_RUB_AD
+              FROM CONF_COLOCA_OTROS_RUB_ADIC
+              WHERE CODIGO_MONEDA=Pn_Codigo_Moneda
+              AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+              AND CODIGO_PRODUCTO=Pn_Codigo_Producto
+              AND CODIGO_ACT_FINANCIERA=2
+              AND trunc(FECHA_INICIAL)<=trunc(Pd_fecha)
+              AND trunc(FECHA_FINAL)>=trunc(Pd_fecha)
+              AND FORMA_APLICA=1
+              order by CODIGO_OT_RUB_AD)
+    LOOP
+          PK_SOLICITUD_CREDITO.P_SACA_AHORRO_OBLIGATORIO(r.CODIGO_OT_RUB_AD,
+                                                         Pn_Cantidad_Sol,
+                                                         LN_VALOR_RUBRO);
+          IF LN_VALOR_RUBRO = 0 OR LN_VALOR_RUBRO IS NULL THEN
+            LN_RUBRO:=r.VALOR;
+            IF r.PORC_VALOR ='P' THEN
+              LN_VALOR_DIST_TABLA := LN_VALOR_DIST_TABLA+(Pn_Cantidad_Sol*R.VALOR/100);
+            END IF;
+            IF r.PORC_VALOR ='V' AND R.FORMA_CALCULO='F' THEN  --VALOR FIJO
+              LN_VALOR_DIST_TABLA := NVL(R.VALOR,0)*Pn_Num_Cuotas;
+            END IF;
+            IF r.PORC_VALOR ='V' AND R.FORMA_CALCULO<>'F' THEN  --VALOR FIJO
+              LN_VALOR_DIST_TABLA := NVL(R.VALOR,0)*Pn_Plazo_Meses;
+            END IF;
+            IF r.PORC_VALOR ='V' AND R.FORMA_CALCULO='D' THEN  --VALOR DIVIDIDO PARA EL # DE CUOTAS
+              LN_VALOR_DIST_TABLA := LN_VALOR_DIST_TABLA+NVL(R.VALOR,0);
+            END IF;
+        ELSE
+          LN_RUBRO:=LN_VALOR_RUBRO;
+          LN_VALOR_DIST_TABLA := LN_VALOR_RUBRO*Pn_Num_Cuotas;
+        END IF;
+    END LOOP;
+
+   if (Pn_valor_distribuye > 0 and Pn_num_cuotas_distrib > 0) then
+          ln_total_cuotas_distrib:=0;
+          for tabla in (select *
+                       from CRED_TABLA_AMORTIZA_TEMP
+                       WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+                       AND CODIGO_MONEDA=Pn_Codigo_Moneda
+                       AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                       ORDER BY ORDEN_CUOTA
+          ) loop
+               --actualiza el interes por pagar.
+                   ln_valor_distrib:=round(Pn_valor_distribuye/Pn_num_cuotas_distrib,2);
+                   if ln_total_cuotas_distrib < Pn_num_cuotas_distrib then
+                       ln_total_cuotas_distrib:=ln_total_cuotas_distrib+1;
+                       update CRED_TABLA_AMORTIZA_TEMP
+                       set interes_1=ln_valor_distrib
+                       WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+                       AND CODIGO_MONEDA=Pn_Codigo_Moneda
+                       AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                       AND ORDEN_CUOTA=TABLA.ORDEN_CUOTA;
+                   end if;
+          end loop;
+   end if;
+   --   
+     
+   if (Pn_valor_distribuye_dif > 0 and Pn_num_cuotas_distrib_dif > 0)  then
+          ln_total_cuotas_distrib:=0;
+          for tabla in (select *
+                       from CRED_TABLA_AMORTIZA_TEMP
+                       WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+                       AND CODIGO_MONEDA=Pn_Codigo_Moneda
+                       AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                       ORDER BY ORDEN_CUOTA
+          ) loop
+               --actualiza el interes por pagar.
+                   ln_valor_distrib:=round(Pn_valor_distribuye_dif/Pn_num_cuotas_distrib_dif,2);
+                   if ln_total_cuotas_distrib < Pn_num_cuotas_distrib_dif then
+                       ln_total_cuotas_distrib:=ln_total_cuotas_distrib+1;
+                       update CRED_TABLA_AMORTIZA_TEMP
+                       set interes_1= nvl(interes_1,0) + ln_valor_distrib
+                       WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+                       AND CODIGO_MONEDA=Pn_Codigo_Moneda
+                       AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+                       AND ORDEN_CUOTA=TABLA.ORDEN_CUOTA;
+                   end if;
+          end loop;
+   end if;
+   
+    select sum(interes_1) into ln_interes_1 from CRED_TABLA_AMORTIZA_TEMP t
+    where t.codigo_usuario = Pn_Codigo_Usuario
+    AND CODIGO_MONEDA = Pn_Codigo_Moneda
+    AND CODIGO_EMPRESA = Pn_Codigo_Empresa;
+                                   
+    if (Pn_valor_distribuye + Pn_valor_distribuye_dif) <> ln_interes_1 then
+     UPDATE CRED_TABLA_AMORTIZA_TEMP t SET T.INTERES_1 = T.INTERES_1 +((Pn_valor_distribuye + Pn_valor_distribuye_dif)-ln_interes_1)
+     WHERE T.CODIGO_USUARIO = Pn_Codigo_Usuario
+     AND CODIGO_MONEDA = Pn_Codigo_Moneda
+     AND CODIGO_EMPRESA = Pn_Codigo_Empresa
+     AND T.ORDEN_CUOTA = 1;
+    end if;  
+   
+    UPDATE CRED_TABLA_AMORTIZA_TEMP 
+    SET TOTAL=CAPITAL+INTERES+RUBROS+interes_1
+    WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+    AND CODIGO_MONEDA=Pn_Codigo_Moneda
+    AND CODIGO_EMPRESA=Pn_Codigo_Empresa;
+    
+    OPEN C_RUBROS FOR
+    SELECT forma_aplica, codigo_ot_rub_ad, descripcion, codigo_producto_capta, cuen_numero_cuenta,
+           tabla, campo, porc_valor, valor, valor_total_flat, valor_total_dist_cansol, valor_total_dist_salcap,
+           tipo_calculo, cue_codigo, modifica_valor, tipo_cta
+    from cred_rubros_temp
+    WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+    AND CODIGO_MONEDA=Pn_Codigo_Moneda
+    AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+    order by codigo_ot_rub_ad;
+
+    OPEN C_TABLA FOR
+    SELECT A.ORDEN_CUOTA,to_char(A.FECHA_VENCE,'dd/mm/yyyy') FECHA_VENCE,
+           ROUND(A.SALDO,2) SALDO,
+           ROUND(A.CAPITAL,2) CAPITAL,
+           ROUND(A.INTERES,2) INTERES,
+           ROUND(NVL(A.INTERES_1,0),2) INTERES_1,
+           ROUND(A.PAGO,2) PAGO,
+           ROUND(A.RUBROS,2) RUBROS,
+           ROUND(A.TOTAL,2)TOTAL 
+    FROM CRED_TABLA_AMORTIZA_TEMP  A
+    WHERE CODIGO_USUARIO=Pn_Codigo_Usuario
+    AND CODIGO_MONEDA=Pn_Codigo_Moneda
+    AND CODIGO_EMPRESA=Pn_Codigo_Empresa
+    order by TO_NUMBER(orden_CUOTA);
+    
+  exception when others then
+    PV_ERROR:='Error al generar tabla .. ' || SQLERRM;
+    
+ 
+  END P_TABLAS;

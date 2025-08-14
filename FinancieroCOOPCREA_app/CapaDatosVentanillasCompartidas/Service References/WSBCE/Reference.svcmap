@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="1d1465ef-8001-4d3b-a78e-504a43ecd119" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="VentanillaCompartidaSRRWS.wsdl" MetadataType="Wsdl" ID="1b398785-b189-4b13-a15a-e49aaa7e5eb6" SourceId="1" SourceUrl="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?wsdl" />
+    <MetadataFile FileName="VentanillaCompartidaSRRWSPort.xsd" MetadataType="Schema" ID="440e59f2-fe7a-4610-aec6-33d59ac64d8b" SourceId="1" SourceUrl="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?WSDL&amp;type=XSD&amp;file=schema:58b9c33d-f157-4344-97e5-0aeacaad63bb" />
+    <MetadataFile FileName="VentanillaCompartidaSRRWSPort1.xsd" MetadataType="Schema" ID="a5aec033-6a29-4f85-89c7-dcf403fd1564" SourceId="1" SourceUrl="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?WSDL&amp;type=XSD&amp;file=schema:474ca434-dbb4-4d5b-93db-3f7768f392b6" />
+    <MetadataFile FileName="VentanillaCompartidaSRRWSPort2.xsd" MetadataType="Schema" ID="eef7aa45-9b79-4106-a644-1052633898cb" SourceId="1" SourceUrl="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?WSDL&amp;type=XSD&amp;file=schema:13ade846-7d99-4337-bd2b-225a2d4dce88" />
+    <MetadataFile FileName="VentanillaCompartidaSRRWSPort3.xsd" MetadataType="Schema" ID="d0428803-feaf-4f04-8bd2-4c2597a7b767" SourceId="1" SourceUrl="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?WSDL&amp;type=XSD&amp;file=schema:b44bfafd-20b7-401f-aa2c-bde4816ad2b4" />
+    <MetadataFile FileName="VentanillaCompartidaSRRWSPort4.xsd" MetadataType="Schema" ID="1fc9bbd6-c141-49af-87da-51c23498e485" SourceId="1" SourceUrl="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?WSDL&amp;type=XSD&amp;file=schema:852416db-9b47-413f-b6f4-f2aebeb1b6b2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

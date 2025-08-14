@@ -1,0 +1,125 @@
+--==NUEVA FUNCION
+create or replace function F_OBTENER_TOTALES_REP_VIN(pv_parametro in varchar2,
+                                                     pd_fecha_ini in date,
+                                                     pd_fecha_fin in date)
+return number
+is
+  ln_valor_pat_tec_cons    number(16,2):=0;
+  ln_resultado             number(16,2):=0;
+  --lv_respuesta             varchar2(200);
+  ln_saldo                 number(16,2):=0;
+  ln_porce_10              number(16,2):=0;
+  ln_total_result          number(16,2):=0;
+begin
+  select valor
+  into ln_valor_pat_tec_cons
+  from CONF_USU_VINCULADOS_CUPOS
+  where codigo_usuario = 3000
+  and estado = 'A';
+
+  if pv_parametro = 'PTC' then
+    --lv_respuesta:= '1. Saldo Patrimonio técnico: ' || ln_valor_pat_tec_cons;
+    ln_total_result:= ln_valor_pat_tec_cons;
+  end if;
+
+  if pv_parametro = 'PTC10' then
+    select (10/100 * ln_valor_pat_tec_cons)
+    into ln_resultado
+    from dual;
+
+    --lv_respuesta:= '2. 10% PTC:' || ln_resultado;
+    ln_total_result:= ln_resultado;
+  end if;
+
+  if pv_parametro = 'PTC1' then
+    select (1/100 * ln_valor_pat_tec_cons)
+    into ln_resultado
+    from dual;
+
+    --lv_respuesta:= '3. 1% PTC:' || ln_resultado;
+    ln_total_result:= ln_resultado;
+  end if;
+
+  if pv_parametro = 'TOA' then--total operaciones activas
+    select sum(saldo)
+    into ln_resultado
+    from(
+    select cc.cant_soli saldo
+    from cred_creditos cc,
+         vimacoop.pers_personas s
+    where cc.causal_vinculacion <> 'NV'
+    and cc.codigo_socio = s.codigo_persona
+    and trunc(cc.fecha_credito) between pd_fecha_ini and pd_fecha_fin
+    union
+    select tc.cupo_solicitado saldo
+    from tc_solicitud_tc tc,
+         vimacoop.pers_personas s
+    where tc.codigo_socio = s.codigo_persona
+    and tc.vinculado <> 'N'
+    and trunc(tc.fecha_solicitud) between pd_fecha_ini and pd_fecha_fin
+    ) tab;
+
+    --lv_respuesta:= '4. Total de operaciones activas y contingentes:' || ln_resultado;
+    ln_total_result:= ln_resultado;
+  end if;
+
+  if pv_parametro = 'PORCE' then--% de cupo utilizado
+    select sum(saldo)
+    into ln_saldo
+    from(
+    select cc.cant_soli saldo
+    from cred_creditos cc,
+         vimacoop.pers_personas s
+    where cc.causal_vinculacion <> 'NV'
+    and cc.codigo_socio = s.codigo_persona
+    and trunc(cc.fecha_credito) between pd_fecha_ini and pd_fecha_fin
+    union
+    select tc.cupo_solicitado saldo
+    from tc_solicitud_tc tc,
+         vimacoop.pers_personas s
+    where tc.codigo_socio = s.codigo_persona
+    and tc.vinculado <> 'N'
+    and trunc(tc.fecha_solicitud) between pd_fecha_ini and pd_fecha_fin
+    ) tab;
+
+    select (10/100 * ln_valor_pat_tec_cons)
+    into ln_porce_10
+    from dual;
+
+    ln_resultado:=ln_saldo/ln_porce_10;
+
+    --lv_respuesta:= '5. % de cupo utilizado: ' || ln_resultado;
+    ln_total_result:= ln_resultado;
+  end if;
+
+  if pv_parametro = 'SD' then--Saldo disponible
+    select sum(saldo)
+    into ln_saldo
+    from(
+    select cc.cant_soli saldo
+    from cred_creditos cc,
+         vimacoop.pers_personas s
+    where cc.causal_vinculacion <> 'NV'
+    and cc.codigo_socio = s.codigo_persona
+    and trunc(cc.fecha_credito) between pd_fecha_ini and pd_fecha_fin
+    union
+    select tc.cupo_solicitado saldo
+    from tc_solicitud_tc tc,
+         vimacoop.pers_personas s
+    where tc.codigo_socio = s.codigo_persona
+    and tc.vinculado <> 'N'
+    and trunc(tc.fecha_solicitud) between pd_fecha_ini and pd_fecha_fin
+    ) tab;
+
+    select (10/100 * ln_valor_pat_tec_cons)
+    into ln_porce_10
+    from dual;
+
+    ln_resultado:=ln_porce_10 - ln_saldo;
+
+    --lv_respuesta:= '6. Saldo disponible: ' || ln_resultado;
+    ln_total_result:= ln_resultado;
+  end if;
+
+  return(ln_total_result);
+end F_OBTENER_TOTALES_REP_VIN;

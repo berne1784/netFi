@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema targetNamespace="http://www.bce.fin.ec/wsdl/srr/VentanillaCompartidaSRRWS" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:import schemaLocation="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?WSDL&amp;type=XSD&amp;file=schema%3A58b9c33d-f157-4344-97e5-0aeacaad63bb" namespace="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.05" />
+  <xsd:import schemaLocation="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?WSDL&amp;type=XSD&amp;file=schema%3A852416db-9b47-413f-b6f4-f2aebeb1b6b2" namespace="http://www.bce.fin.ec/srr/fault" />
+  <xsd:import schemaLocation="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?WSDL&amp;type=XSD&amp;file=schema%3A13ade846-7d99-4337-bd2b-225a2d4dce88" namespace="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.04" />
+  <xsd:import schemaLocation="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?WSDL&amp;type=XSD&amp;file=schema%3A474ca434-dbb4-4d5b-93db-3f7768f392b6" namespace="urn:iso:std:iso:20022:tech:xsd:pacs.003.001.04" />
+</xsd:schema>

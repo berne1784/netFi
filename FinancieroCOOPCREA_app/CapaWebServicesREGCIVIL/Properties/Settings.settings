@@ -1,0 +1,9 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="CapaWebServicesREGCIVIL.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="CapaWebServicesREGCIVIL_WS_REGISTRO_CIVIL_ConsultaCiudadano" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://wsprodu.registrocivil.gob.ec/WsRegistroCivil/ConsultaCiudadano</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

@@ -1,0 +1,27 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="CapaWebService.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="CapaWebService_ConsultaPartidasAbiertas_SI_OpenSummary_Sync_OutService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://172.30.160.12:443/XISOAPAdapter/MessageServlet?senderParty=&amp;senderService=BS_EXTCASH_PRD&amp;receiverParty=&amp;receiverService=&amp;interface=SI_OpenSummary_Sync_Out&amp;interfaceNamespace=urn:cisnergia.gob.ec:cashpoint:sapisu:openitemsummary</Value>
+    </Setting>
+    <Setting Name="CapaWebService_DetalleUltimaFactura_SI_DetailLastInvoice_Sync_OutService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://172.30.160.12:443/XISOAPAdapter/MessageServlet?senderParty=&amp;senderService=BS_EXTCASH_PRD&amp;receiverParty=&amp;receiverService=&amp;interface=SI_DetailLastInvoice_Sync_Out&amp;interfaceNamespace=urn:cisnergia.gob.ec:cashpoint:sapisu:detaillastinvoice</Value>
+    </Setting>
+    <Setting Name="CapaWebService_AnulacionCierreCaja_CashPointClosingDocumentERPCancelNotification_OutService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://172.30.160.12:443/XISOAPAdapter/MessageServlet?senderParty=&amp;senderService=BS_EXTCASH_PRD&amp;receiverParty=&amp;receiverService=&amp;interface=CashPointClosingDocumentERPCancelNotification_Out&amp;interfaceNamespace=urn:cisnergia.gob.ec:cashpoint:sapisu:CashPointClosingDocumentERPCancelNotification</Value>
+    </Setting>
+    <Setting Name="CapaWebService_AnulacionPago_CashPointPaymentReverseNotification_OutService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://172.30.160.12:443/XISOAPAdapter/MessageServlet?senderParty=&amp;senderService=BS_EXTCASH_PRD&amp;receiverParty=&amp;receiverService=&amp;interface=CashPointPaymentReverseNotification_Out&amp;interfaceNamespace=urn:cisnergia.gob.ec:cashpoint:sapisu:CashPointPaymentReverseNotification</Value>
+    </Setting>
+    <Setting Name="CapaWebService_CierreCaja_CashPointClosingDocumentNotification_OutService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://172.30.160.12:443/XISOAPAdapter/MessageServlet?senderParty=&amp;senderService=BS_EXTCASH_PRD&amp;receiverParty=&amp;receiverService=&amp;interface=CashPointClosingDocumentNotification_Out&amp;interfaceNamespace=urn:cisnergia.gob.ec:cashpoint:sapisu:CashPointClsoingDocumentNotification</Value>
+    </Setting>
+    <Setting Name="CapaWebService_Pago_CashPointPaymentCreateNotification_OutService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://172.30.160.12:443/XISOAPAdapter/MessageServlet?senderParty=&amp;senderService=BS_EXTCASH_PRD&amp;receiverParty=&amp;receiverService=&amp;interface=CashPointPaymentCreateNotification_Out&amp;interfaceNamespace=urn:cisnergia.gob.ec:cashpoint:sapisu:CashPointPaymentCreateNotification</Value>
+    </Setting>
+    <Setting Name="CapaWebService_ConsultaMultiple_SI_OpenSummary_Sync_OutService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://172.30.160.12:443/XISOAPAdapter/MessageServlet?senderParty=&amp;senderService=BS_EXTCASH_PRD&amp;receiverParty=&amp;receiverService=&amp;interface=SI_OpenSummary_Sync_Out&amp;interfaceNamespace=urn:cisnergia.gob.ec:cashpoint:sapisu:multipleopenitemsummary</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

@@ -1,0 +1,126 @@
+--==NUEVA FUNCION
+FUNCTION F_MOVIMIENTOS_ENCARGOS (Pn_codigo_empleado in number) return number 
+  is
+    Ld_FechaIniRol date:=null;
+    Ld_FechafinRol date:=null;
+    Result number;
+    Ln_codigo_cargo number:=0;
+    Ln_SueldoCargo number(16,2):=0;
+    Ln_NumeroDiasEncargo number:=0;
+    Ln_ValorEncargo number(16,2):=0;
+    Ln_existe number:=0;
+    Ln_fechaIniEncargo date:=null;
+    Ln_Secuencia number:=0;
+    Ln_sueldo_empleado_real number:=0;
+    Ld_fecha_salida date:=null;
+    Ld_PrimerDiaRolCalcula date:=null;
+    Ln_TotaldiasTrab number:=0;
+  begin
+
+    select (select trunc(add_months(trunc(fecha_ultimo_rol),1),'MM') 
+            from Nom_Tipos_De_Rol where tipo_rol=1),
+           (select trunc(add_months(trunc(fecha_ultimo_rol),1)) 
+            from Nom_Tipos_De_Rol where tipo_rol=1)            
+    into Ld_FechaIniRol,Ld_FechafinRol 
+    from dual;
+
+    select nvl(max(secuencia),0) 
+    into Ln_Secuencia 
+    from nom_empl_mov_personal_encargos 
+    where codigo_empleado=Pn_codigo_empleado 
+    and fecha_ini_encargo between Ld_FechaIniRol and Ld_FechafinRol;    
+    
+    if Ln_Secuencia = 0 then
+      select nvl(max(secuencia),0) 
+      into Ln_Secuencia 
+      from nom_empl_mov_personal_encargos 
+      where codigo_empleado=Pn_codigo_empleado 
+      and trunc(fecha_ini_encargo) < Ld_FechaIniRol
+      and trunc(fecha_fin_encargo) between Ld_FechaIniRol and Ld_FechafinRol;
+    end if;  
+
+    if Ln_Secuencia = 0 then
+      select nvl(max(secuencia),0) 
+      into Ln_Secuencia 
+      from nom_empl_mov_personal_encargos 
+      where codigo_empleado=Pn_codigo_empleado 
+      and trunc(fecha_ini_encargo) < Ld_FechaIniRol
+      and fecha_fin_encargo is null;
+    end if;  
+
+    if Ln_Secuencia = 0 then
+      select nvl(max(secuencia),0)  
+      into Ln_Secuencia 
+      from nom_empl_mov_personal_encargos 
+      where codigo_empleado=Pn_codigo_empleado 
+      and trunc(fecha_ini_encargo) >= Ld_FechaIniRol
+      and fecha_fin_encargo is null;
+    end if;  
+
+    if Ln_Secuencia = 0 then
+      select nvl(max(secuencia),0) 
+      into Ln_Secuencia 
+      from nom_empl_mov_personal_encargos 
+      where codigo_empleado=Pn_codigo_empleado 
+      and trunc(fecha_fin_encargo) between Ld_FechaIniRol and Ld_FechafinRol;
+    end if;  
+
+    if Ln_Secuencia > 0 then
+      begin
+        select (select remuneracion from act_cargos where codigo_cargo=nom_empleados.codigo_cargo),fecha_salida 
+        into Ln_sueldo_empleado_real, Ld_fecha_salida 
+        from nom_empleados 
+        where codigo_empleado=Pn_codigo_empleado
+        and codigo_empresa=1;
+      exception when others then
+        Ln_sueldo_empleado_real:=0;
+      end;
+        
+      for c in (select a.*, nvl((select nvl(remuneracion,0) from act_cargos where codigo_cargo=a.codigo_cargo),0) sueldo_cargo
+                from nom_empl_mov_personal_encargos a
+                where codigo_empleado=Pn_codigo_empleado 
+                and secuencia=Ln_Secuencia)
+      loop
+          if c.fecha_ini_encargo<Ld_FechaIniRol and c.fecha_fin_encargo is null then
+            Ln_NumeroDiasEncargo:=30;
+          end if;
+                   
+          if c.fecha_ini_encargo<Ld_FechaIniRol and c.fecha_fin_encargo<=Ld_FechafinRol then
+            Ln_NumeroDiasEncargo:=(c.fecha_fin_encargo-Ld_FechaIniRol)+1;
+          end if;
+                   
+          if (c.fecha_ini_encargo between Ld_FechaIniRol and Ld_FechafinRol) and (c.fecha_fin_encargo between Ld_FechaIniRol and Ld_FechafinRol) then
+            Ln_NumeroDiasEncargo:=(c.fecha_fin_encargo-c.fecha_ini_encargo)+1;
+          end if;
+                   
+          if (c.fecha_ini_encargo between Ld_FechaIniRol and Ld_FechafinRol) and (c.fecha_fin_encargo > Ld_FechafinRol or c.fecha_fin_encargo is null) then
+            Ln_NumeroDiasEncargo:=(Ld_FechafinRol-c.fecha_ini_encargo)+1;
+          end if;
+          
+          Ln_TotaldiasTrab:=0;
+          --valida la fecha de salida del empleado 
+          if Ld_fecha_salida is not null then
+            select (select trunc(add_months(trunc(fecha_ultimo_rol),1),'MM') from Nom_Tipos_De_Rol where tipo_rol=1)
+            into Ld_PrimerDiaRolCalcula 
+            from dual;
+            --empleados q trabajan desde el primero de cada mes o completo
+            select (Ld_fecha_Salida-Ld_PrimerDiaRolCalcula)+1
+            into Ln_TotaldiasTrab
+            from dual;                              
+
+            Ln_ValorEncargo:=(round(((c.sueldo_cargo-nvl(Ln_sueldo_empleado_real,0))/30)*Ln_TotaldiasTrab,2));
+          else 
+            Ln_ValorEncargo:=(round(((c.sueldo_cargo-nvl(Ln_sueldo_empleado_real,0))/30)*Ln_NumeroDiasEncargo,2));
+          end if;              
+
+      end loop;
+    else
+      Ln_ValorEncargo:=0;
+    end if;
+        
+    Result:=Ln_ValorEncargo;
+    return (Result);
+
+  EXCEPTION WHEN OTHERS THEN
+       RETURN NULL;
+  end F_MOVIMIENTOS_ENCARGOS;

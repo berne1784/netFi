@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsContabilidad" targetNamespace="http://tempuri.org/dsContabilidad.xsd" xmlns:mstns="http://tempuri.org/dsContabilidad.xsd" xmlns="http://tempuri.org/dsContabilidad.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsContabilidad" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="dsContabilidad" msprop:Generator_UserDSName="dsContabilidad">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtComprobateDistribuido" msprop:Generator_TableClassName="dtComprobateDistribuidoDataTable" msprop:Generator_TableVarName="tabledtComprobateDistribuido" msprop:Generator_TablePropName="dtComprobateDistribuido" msprop:Generator_RowDeletingName="dtComprobateDistribuidoRowDeleting" msprop:Generator_RowChangingName="dtComprobateDistribuidoRowChanging" msprop:Generator_RowEvHandlerName="dtComprobateDistribuidoRowChangeEventHandler" msprop:Generator_RowDeletedName="dtComprobateDistribuidoRowDeleted" msprop:Generator_UserTableName="dtComprobateDistribuido" msprop:Generator_RowChangedName="dtComprobateDistribuidoRowChanged" msprop:Generator_RowEvArgName="dtComprobateDistribuidoRowChangeEvent" msprop:Generator_RowClassName="dtComprobateDistribuidoRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NUMERO_LINEA" msprop:Generator_ColumnVarNameInTable="columnNUMERO_LINEA" msprop:Generator_ColumnPropNameInRow="NUMERO_LINEA" msprop:Generator_ColumnPropNameInTable="NUMERO_LINEAColumn" msprop:Generator_UserColumnName="NUMERO_LINEA" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO_SUCURSAL" msprop:Generator_ColumnVarNameInTable="columnCODIGO_SUCURSAL" msprop:Generator_ColumnPropNameInRow="CODIGO_SUCURSAL" msprop:Generator_ColumnPropNameInTable="CODIGO_SUCURSALColumn" msprop:Generator_UserColumnName="CODIGO_SUCURSAL" type="xs:string" minOccurs="0" />
+              <xs:element name="DESCRIPCION" msprop:Generator_ColumnVarNameInTable="columnDESCRIPCION" msprop:Generator_ColumnPropNameInRow="DESCRIPCION" msprop:Generator_ColumnPropNameInTable="DESCRIPCIONColumn" msprop:Generator_UserColumnName="DESCRIPCION" type="xs:string" minOccurs="0" />
+              <xs:element name="CUE_CODIGO" msprop:Generator_ColumnVarNameInTable="columnCUE_CODIGO" msprop:Generator_ColumnPropNameInRow="CUE_CODIGO" msprop:Generator_ColumnPropNameInTable="CUE_CODIGOColumn" msprop:Generator_UserColumnName="CUE_CODIGO" type="xs:string" minOccurs="0" />
+              <xs:element name="CUE_DESCRIPCION" msprop:Generator_ColumnVarNameInTable="columnCUE_DESCRIPCION" msprop:Generator_ColumnPropNameInRow="CUE_DESCRIPCION" msprop:Generator_ColumnPropNameInTable="CUE_DESCRIPCIONColumn" msprop:Generator_UserColumnName="CUE_DESCRIPCION" type="xs:string" minOccurs="0" />
+              <xs:element name="VALOR" msprop:Generator_ColumnVarNameInTable="columnVALOR" msprop:Generator_ColumnPropNameInRow="VALOR" msprop:Generator_ColumnPropNameInTable="VALORColumn" msprop:Generator_UserColumnName="VALOR" type="xs:string" minOccurs="0" />
+              <xs:element name="COM_NUMERO" msprop:Generator_ColumnVarNameInTable="columnCOM_NUMERO" msprop:Generator_ColumnPropNameInRow="COM_NUMERO" msprop:Generator_ColumnPropNameInTable="COM_NUMEROColumn" msprop:Generator_UserColumnName="COM_NUMERO" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtComprobantesOficinas" msprop:Generator_TableClassName="dtComprobantesOficinasDataTable" msprop:Generator_TableVarName="tabledtComprobantesOficinas" msprop:Generator_RowChangedName="dtComprobantesOficinasRowChanged" msprop:Generator_TablePropName="dtComprobantesOficinas" msprop:Generator_RowDeletingName="dtComprobantesOficinasRowDeleting" msprop:Generator_RowChangingName="dtComprobantesOficinasRowChanging" msprop:Generator_RowEvHandlerName="dtComprobantesOficinasRowChangeEventHandler" msprop:Generator_RowDeletedName="dtComprobantesOficinasRowDeleted" msprop:Generator_RowClassName="dtComprobantesOficinasRow" msprop:Generator_UserTableName="dtComprobantesOficinas" msprop:Generator_RowEvArgName="dtComprobantesOficinasRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CODIGO_SUCURSAL" msprop:Generator_ColumnVarNameInTable="columnCODIGO_SUCURSAL" msprop:Generator_ColumnPropNameInRow="CODIGO_SUCURSAL" msprop:Generator_ColumnPropNameInTable="CODIGO_SUCURSALColumn" msprop:Generator_UserColumnName="CODIGO_SUCURSAL" type="xs:string" minOccurs="0" />
+              <xs:element name="DESCRIPCION" msprop:Generator_ColumnVarNameInTable="columnDESCRIPCION" msprop:Generator_ColumnPropNameInRow="DESCRIPCION" msprop:Generator_ColumnPropNameInTable="DESCRIPCIONColumn" msprop:Generator_UserColumnName="DESCRIPCION" type="xs:string" minOccurs="0" />
+              <xs:element name="CUE_CODIGO" msprop:Generator_ColumnVarNameInTable="columnCUE_CODIGO" msprop:Generator_ColumnPropNameInRow="CUE_CODIGO" msprop:Generator_ColumnPropNameInTable="CUE_CODIGOColumn" msprop:Generator_UserColumnName="CUE_CODIGO" type="xs:string" minOccurs="0" />
+              <xs:element name="CUE_DESCRIPCION" msprop:Generator_ColumnVarNameInTable="columnCUE_DESCRIPCION" msprop:Generator_ColumnPropNameInRow="CUE_DESCRIPCION" msprop:Generator_ColumnPropNameInTable="CUE_DESCRIPCIONColumn" msprop:Generator_UserColumnName="CUE_DESCRIPCION" type="xs:string" minOccurs="0" />
+              <xs:element name="COM_CRE_DEB" msprop:Generator_ColumnVarNameInTable="columnCOM_CRE_DEB" msprop:Generator_ColumnPropNameInRow="COM_CRE_DEB" msprop:Generator_ColumnPropNameInTable="COM_CRE_DEBColumn" msprop:Generator_UserColumnName="COM_CRE_DEB" type="xs:string" minOccurs="0" />
+              <xs:element name="COM_VALOR" msprop:Generator_ColumnVarNameInTable="columnCOM_VALOR" msprop:Generator_ColumnPropNameInRow="COM_VALOR" msprop:Generator_ColumnPropNameInTable="COM_VALORColumn" msprop:Generator_UserColumnName="COM_VALOR" type="xs:string" minOccurs="0" />
+              <xs:element name="COM_CONCEPTO" msprop:Generator_ColumnVarNameInTable="columnCOM_CONCEPTO" msprop:Generator_ColumnPropNameInRow="COM_CONCEPTO" msprop:Generator_ColumnPropNameInTable="COM_CONCEPTOColumn" msprop:Generator_UserColumnName="COM_CONCEPTO" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

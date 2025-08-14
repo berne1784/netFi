@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.04" xmlns:ns2="urn:iso:std:iso:20022:tech:xsd:pacs.003.001.04" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.bce.fin.ec/wsdl/srr/VentanillaCompartidaSRRWS" xmlns:plnk="http://docs.oasis-open.org/wsbpel/2.0/plnktype" xmlns:ns0="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.05" xmlns:ns1="http://www.bce.fin.ec/srr/fault" xmlns="http://schemas.xmlsoap.org/wsdl/" name="VentanillaCompartidaSRRWS" targetNamespace="http://www.bce.fin.ec/wsdl/srr/VentanillaCompartidaSRRWS" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <plnk:partnerLinkType name="VentanillaCompartidaSRRWS">
+    <!-- A partner link type is automatically generated when a new port type is added. Partner link types are used by BPEL processes.
+In a BPEL process, a partner link represents the interaction between the BPEL process and a partner service. Each partner link is associated with a partner link type.
+A partner link type characterizes the conversational relationship between two services. The partner link type can have one or two roles.-->
+    <plnk:role name="VentanillaCompartidaSRRWSPortTypeRole" portType="tns:VentanillaCompartidaSRRWSPortType" />
+  </plnk:partnerLinkType>
+  <wsdl:types>
+    <xsd:schema>
+      <xsd:import schemaLocation="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort?WSDL&amp;type=XSD&amp;file=schema%3Ab44bfafd-20b7-401f-aa2c-bde4816ad2b4" namespace="http://www.bce.fin.ec/wsdl/srr/VentanillaCompartidaSRRWS" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="retirarDineroVCFault">
+    <wsdl:part name="SRRFaultException" element="ns1:Error" />
+  </wsdl:message>
+  <wsdl:message name="depositarDineroVCResponse">
+    <wsdl:part name="documentoRespuestaSolicitudDeposito" type="ns0:Document" />
+  </wsdl:message>
+  <wsdl:message name="retirarDineroVCRequest">
+    <wsdl:part name="documentoRetiro" type="ns2:Document" />
+    <wsdl:part name="ip" type="xsd:string" />
+    <wsdl:part name="usuario" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="depositarDineroVCFault">
+    <wsdl:part name="SRRFaultException" element="ns1:Error" />
+  </wsdl:message>
+  <wsdl:message name="retirarDineroVCResponse">
+    <wsdl:part name="documentoRespuestaSolicitudRetiro" type="ns0:Document" />
+  </wsdl:message>
+  <wsdl:message name="depositarDineroVCRequest">
+    <wsdl:part name="documentoDeposito" type="ns:Document" />
+    <wsdl:part name="ip" type="xsd:string" />
+    <wsdl:part name="usuario" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:portType name="VentanillaCompartidaSRRWSPortType">
+    <wsdl:operation name="depositarDineroVC">
+      <wsdl:input name="inputDeposito" message="tns:depositarDineroVCRequest" />
+      <wsdl:output name="outputDeposito" message="tns:depositarDineroVCResponse" />
+      <wsdl:fault name="faultDeposito" message="tns:depositarDineroVCFault" />
+    </wsdl:operation>
+    <wsdl:operation name="retirarDineroVC">
+      <wsdl:input name="inputRetiro" message="tns:retirarDineroVCRequest" />
+      <wsdl:output name="outputRetiro" message="tns:retirarDineroVCResponse" />
+      <wsdl:fault name="faultRetiro" message="tns:retirarDineroVCFault" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="VentanillaCompartidaSRRWSBinding" type="tns:VentanillaCompartidaSRRWSPortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="rpc" />
+    <wsdl:operation name="depositarDineroVC">
+      <soap:operation soapAction="" />
+      <wsdl:input name="inputDeposito">
+        <soap:body use="literal" namespace="http://www.bce.fin.ec/wsdl/srr/VentanillaCompartidaSRRWS" />
+      </wsdl:input>
+      <wsdl:output name="outputDeposito">
+        <soap:body use="literal" namespace="http://www.bce.fin.ec/wsdl/srr/VentanillaCompartidaSRRWS" />
+      </wsdl:output>
+      <wsdl:fault name="faultDeposito">
+        <soap:fault use="literal" name="faultDeposito" namespace="http://www.bce.fin.ec/srr/fault" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="retirarDineroVC">
+      <soap:operation soapAction="" />
+      <wsdl:input name="inputRetiro">
+        <soap:body use="literal" namespace="http://www.bce.fin.ec/wsdl/srr/VentanillaCompartidaSRRWS" />
+      </wsdl:input>
+      <wsdl:output name="outputRetiro">
+        <soap:body use="literal" namespace="http://www.bce.fin.ec/wsdl/srr/VentanillaCompartidaSRRWS" />
+      </wsdl:output>
+      <wsdl:fault name="faultRetiro">
+        <soap:fault use="literal" name="faultRetiro" namespace="http://www.bce.fin.ec/srr/fault" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="VentanillaCompartidaSRRWS">
+    <wsdl:port name="VentanillaCompartidaSRRWSPort" binding="tns:VentanillaCompartidaSRRWSBinding">
+      <soap:address location="https://pagorapidowscert.bce.fin.ec/VentanillaCompartidaSRRWS/VentanillaCompartidaSRRWSPort" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

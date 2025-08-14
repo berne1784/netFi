@@ -1,0 +1,30 @@
+--==NUEVA FUNCION
+create or replace function F_OBTIENE_FECHA_VINCULADO(pn_codigo_socio    in number)
+return date
+is
+  ld_fecha_vinculado    date:=null;
+
+begin
+  begin
+    select fecha_sistema
+    into ld_fecha_vinculado
+    from CONF_USUARIOS_VINCULA_RIESGOS
+    where codigo_socio = pn_codigo_socio;
+  exception when others then
+    ld_fecha_vinculado:=null;
+  end;
+
+  if ld_fecha_vinculado is null then
+    select fecha_sistema
+    into ld_fecha_vinculado
+    from CONF_USU_VINCULA_RIESGOS_AUDI
+    where dato = 'VINCULADO'
+    and codigo_socio = pn_codigo_socio
+    and fecha_sistema = (select max(fecha_sistema)
+                         from CONF_USU_VINCULA_RIESGOS_AUDI
+                         where dato = 'VINCULADO'
+                         and codigo_socio = pn_codigo_socio);
+  end if;
+
+  return(ld_fecha_vinculado);
+end F_OBTIENE_FECHA_VINCULADO;

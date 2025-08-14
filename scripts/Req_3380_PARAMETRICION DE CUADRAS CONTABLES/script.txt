@@ -1,0 +1,128 @@
+-- Create table
+create table CON_CABECERA_CONTA_MASIVA
+(
+  codigo_conta_masiva NUMBER not null,
+  tip_doc_codigo      NUMBER(10),
+  com_fecha           DATE,
+  com_concepto        VARCHAR2(1000),
+  estado              VARCHAR2(1),
+  codigo_empresa      NUMBER(4),
+  codigo_agencia      NUMBER(4),
+  codigo_sucursal     NUMBER(4),
+  codigo_usuario      NUMBER(5),
+  nombre_maquina      VARCHAR2(200),
+  fecha_registra      DATE,
+  codigo_age_act      NUMBER(4),
+  codigo_suc_act      NUMBER(4),
+  codigo_usu_act      NUMBER(5),
+  nombre_maquina_act  VARCHAR2(200),
+  fecha_actualiza     DATE
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 10
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CON_CABECERA_CONTA_MASIVA
+  add constraint PK_COD_CAB_CONTA_MASIVA primary key (CODIGO_CONTA_MASIVA)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 20
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+  
+  
+  -- Create table
+create table CON_DETALLE_CONTA_MASIVA
+(
+  codigo_conta_masiva NUMBER not null,
+  codigo_sucursal     NUMBER(4),
+  cue_codigo          VARCHAR2(30),
+  com_cred_deb        VARCHAR2(1),
+  com_valor           NUMBER(16,2),
+  com_numero          VARCHAR2(15),
+  num_registro        NUMBER
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 10
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table CON_DETALLE_CONTA_MASIVA
+  add constraint PK_COD_CONTA_MASIVA_DET primary key (CODIGO_CONTA_MASIVA, CODIGO_SUCURSAL, CUE_CODIGO)
+  disable
+  novalidate;
+alter table CON_DETALLE_CONTA_MASIVA
+  add constraint FK_COD_CAB_DET_CONTA_DET_MASIVA foreign key (CODIGO_CONTA_MASIVA)
+  references CON_CABECERA_CONTA_MASIVA (CODIGO_CONTA_MASIVA);
+
+
+
+-- Create table
+create table TEM_CAB_CONTA_MASIVA
+(
+  codigo_conta_masiva NUMBER not null,
+  codigo_sucursal     NUMBER(4),
+  com_concepto        VARCHAR2(1000),
+  tip_doc_codigo      NUMBER(10),
+  com_fecha           DATE
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 10
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+
+
+-- Create table
+create table TEMP_CON_DETALLE_CONTA_MASIVO
+(
+  codigo_conta_masiva NUMBER not null,
+  codigo_sucursal     NUMBER(4),
+  cue_codigo          VARCHAR2(30),
+  com_cred_deb        VARCHAR2(1),
+  com_valor           NUMBER(16,2),
+  num_registro        NUMBER
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 10
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+  
+  --select * from sifv_opciones_del_sistema;
+  insert into sifv_opciones_del_sistema values ('Q_GENERA_MASIVA_COMPROB',	'Generacion Masiva de Comprobantes',	'Q',	'1109',	'Contabilidad/ContaGeneracionMasivaComprobantes.aspx',null, null, null, 0);
+  commit;

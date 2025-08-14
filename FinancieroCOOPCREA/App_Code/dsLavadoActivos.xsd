@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsLavadoActivos" targetNamespace="http://tempuri.org/dsLavadoActivos.xsd" xmlns:mstns="http://tempuri.org/dsLavadoActivos.xsd" xmlns="http://tempuri.org/dsLavadoActivos.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsLavadoActivos" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="dsLavadoActivos" msprop:Generator_UserDSName="dsLavadoActivos">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtCriterioCarater" msprop:Generator_TableClassName="dtCriterioCaraterDataTable" msprop:Generator_TableVarName="tabledtCriterioCarater" msprop:Generator_TablePropName="dtCriterioCarater" msprop:Generator_RowDeletingName="dtCriterioCaraterRowDeleting" msprop:Generator_RowChangingName="dtCriterioCaraterRowChanging" msprop:Generator_RowEvHandlerName="dtCriterioCaraterRowChangeEventHandler" msprop:Generator_RowDeletedName="dtCriterioCaraterRowDeleted" msprop:Generator_UserTableName="dtCriterioCarater" msprop:Generator_RowChangedName="dtCriterioCaraterRowChanged" msprop:Generator_RowEvArgName="dtCriterioCaraterRowChangeEvent" msprop:Generator_RowClassName="dtCriterioCaraterRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CODIGO_CRITERIO" msprop:Generator_ColumnVarNameInTable="columnCODIGO_CRITERIO" msprop:Generator_ColumnPropNameInRow="CODIGO_CRITERIO" msprop:Generator_ColumnPropNameInTable="CODIGO_CRITERIOColumn" msprop:Generator_UserColumnName="CODIGO_CRITERIO" type="xs:string" minOccurs="0" />
+              <xs:element name="NOMBRE_CRITERIO" msprop:Generator_ColumnVarNameInTable="columnNOMBRE_CRITERIO" msprop:Generator_ColumnPropNameInRow="NOMBRE_CRITERIO" msprop:Generator_ColumnPropNameInTable="NOMBRE_CRITERIOColumn" msprop:Generator_UserColumnName="NOMBRE_CRITERIO" type="xs:string" minOccurs="0" />
+              <xs:element name="CARACTERISTICA" msprop:Generator_ColumnVarNameInTable="columnCARACTERISTICA" msprop:Generator_ColumnPropNameInRow="CARACTERISTICA" msprop:Generator_ColumnPropNameInTable="CARACTERISTICAColumn" msprop:Generator_UserColumnName="CARACTERISTICA" type="xs:string" minOccurs="0" />
+              <xs:element name="NIVEL_RIESGO" msprop:Generator_ColumnVarNameInTable="columnNIVEL_RIESGO" msprop:Generator_ColumnPropNameInRow="NIVEL_RIESGO" msprop:Generator_ColumnPropNameInTable="NIVEL_RIESGOColumn" msprop:Generator_UserColumnName="NIVEL_RIESGO" type="xs:string" minOccurs="0" />
+              <xs:element name="CODIGO" msprop:Generator_ColumnVarNameInTable="columnCODIGO" msprop:Generator_ColumnPropNameInRow="CODIGO" msprop:Generator_ColumnPropNameInTable="CODIGOColumn" msprop:Generator_UserColumnName="CODIGO" type="xs:string" minOccurs="0" />
+              <xs:element name="RANGO_INI" msprop:Generator_ColumnVarNameInTable="columnRANGO_INI" msprop:Generator_ColumnPropNameInRow="RANGO_INI" msprop:Generator_ColumnPropNameInTable="RANGO_INIColumn" msprop:Generator_UserColumnName="RANGO_INI" type="xs:string" minOccurs="0" />
+              <xs:element name="RANGO_FIN" msprop:Generator_ColumnVarNameInTable="columnRANGO_FIN" msprop:Generator_ColumnPropNameInRow="RANGO_FIN" msprop:Generator_ColumnPropNameInTable="RANGO_FINColumn" msprop:Generator_UserColumnName="RANGO_FIN" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

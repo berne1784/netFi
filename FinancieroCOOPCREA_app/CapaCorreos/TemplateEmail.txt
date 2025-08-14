@@ -1,0 +1,15 @@
+﻿<center><b><big>COOPERATIVA DE AHORRO Y CR&#201;DITO CREA Ldta.</big></b></center> 
+<br> 
+<center><b>RUC:  {{RUC}}   </b></center> 
+<center><b>COMPROBANTE DE RECAUDACI&#211;N:   {{PRODUCTO}}  </b></center> 
+<center><b>COMPROBANTE NRO:   {{NRO_COMPROBANTE}}  </b></center> 
+<br> 
+<b><br>REFERENCIA: </b>  {{REF_PRODUCTO}} 
+<b><br>NOMBRE: </b>  {{NOMBRE_SOCIO}} 
+<b><br>C&#201;DULA: </b>  {{DNI_SOCIO}} 
+<br> 
+<b><br>VALOR RECAUDADO: </b>  {{SUBTOTAL}} 
+<b><br>COMISI&#211;N: </b>  {{COMISION}} 
+<b><br>TOTAL: </b>  {{TOTAL}} 
+<br> 
+<b><br>FECHA HORA: </b>  {{FECHA_ACTUAL}}

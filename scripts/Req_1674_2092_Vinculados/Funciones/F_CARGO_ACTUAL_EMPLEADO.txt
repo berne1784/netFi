@@ -1,0 +1,70 @@
+--==NUEVA FUNCION
+create or replace function F_CARGO_ACTUAL_EMPLEADO(PN_CODIGO_SOCIO   in number)
+return varchar2
+is
+    ln_codigo_empleado         number:=0;
+    ld_fecha_ini_encargo       date:=null;
+    ld_fecha_fin_encargo       date:=null;
+    ln_codigo_cargo            number:=0;
+    lv_descripcion_cargo       varchar2(50):=null;
+begin
+  begin
+    select codigo_empleado
+    into ln_codigo_empleado
+    from nom_empleados
+    where codigo_socio = PN_CODIGO_SOCIO;
+  exception when others then
+    ln_codigo_empleado:=0;
+  end;
+
+  begin
+    select fecha_ini_encargo, fecha_fin_encargo, codigo_cargo
+    into ld_fecha_ini_encargo, ld_fecha_fin_encargo, ln_codigo_cargo
+    from nom_empl_mov_personal_encargos
+    where codigo_empleado = ln_codigo_empleado
+    and fecha_hora_sis = (select max(fecha_hora_sis)
+                         from nom_empl_mov_personal_encargos
+                         where codigo_empleado = ln_codigo_empleado);
+  exception when others then
+    ld_fecha_ini_encargo:=null;
+    ld_fecha_fin_encargo:=null;
+    ln_codigo_cargo:=0;
+  end;
+
+  if ln_codigo_cargo <> 0 then
+    if ld_fecha_ini_encargo is not null and ld_fecha_fin_encargo is not null then
+      if trunc(ld_fecha_fin_encargo) >= trunc(sysdate) then
+       select descripcion
+       into lv_descripcion_cargo
+       from act_cargos
+       where codigo_cargo = ln_codigo_cargo;
+      end if;
+    end if;
+
+    if ld_fecha_ini_encargo is not null and ld_fecha_fin_encargo is null then
+      select descripcion
+      into lv_descripcion_cargo
+      from act_cargos
+      where codigo_cargo = ln_codigo_cargo;
+    end if;
+  end if;
+
+  if lv_descripcion_cargo is null then
+    begin--Verificamos si el cargo de empledo es VINCULADO
+      select codigo_cargo
+      into ln_codigo_cargo
+      from nom_empleados
+      where codigo_socio=pn_codigo_socio;
+
+      select descripcion
+      into lv_descripcion_cargo
+      from act_cargos
+      where codigo_cargo = ln_codigo_cargo;
+
+    EXCEPTION WHEN OTHERS THEN
+      null;
+    end;
+  end if;
+
+  return(lv_descripcion_cargo);
+end F_CARGO_ACTUAL_EMPLEADO;

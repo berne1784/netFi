@@ -1,0 +1,176 @@
+--==NUEVO PROCEDIMIENTO
+create or replace procedure P_VALIDA_SOCIO_VINCULADO(pn_codigo_socio     in number,
+                                                     pv_vinculado        out varchar2,
+                                                     pv_tipo_vinculado   out varchar2,
+                                                     pv_error            out varchar2)
+is
+  Ln_Existe                    number:=0;
+  ln_codigo_empleado           number:=0;
+  ld_fecha_ini_encargo         date:=null;
+  ld_fecha_fin_encargo         date:=null;
+  ln_codigo_cargo              number:=0;
+  Lv_Es_Vinculado              varchar2(10):=null;
+  lv_encargo_vigente           varchar2(1):='N';
+  lv_mcli_numero_id            varchar2(20):=null;
+  lv_tipo_vinculado            varchar2(5):=null;
+  ln_codigo_persona            number:=0;
+
+begin
+  --==Verificamos si el empleado tiene un encargo vinculado.
+  --if Ln_Existe = 0 then
+  /*begin
+      select codigo_empleado
+      into ln_codigo_empleado
+      from nom_empleados
+      where codigo_socio = PN_CODIGO_SOCIO;
+    exception when others then
+      ln_codigo_empleado:=0;
+    end;
+
+  begin
+      select fecha_ini_encargo, fecha_fin_encargo, codigo_cargo
+      into ld_fecha_ini_encargo, ld_fecha_fin_encargo, ln_codigo_cargo
+      from nom_empl_mov_personal_encargos
+      where codigo_empleado = ln_codigo_empleado
+      and fecha_hora_sis = (select max(fecha_hora_sis)
+                           from nom_empl_mov_personal_encargos
+                           where codigo_empleado = ln_codigo_empleado);
+    exception when others then
+      ld_fecha_ini_encargo:=null;
+      ld_fecha_fin_encargo:=null;
+      ln_codigo_cargo:=0;
+    end;
+
+  if ln_codigo_cargo <> 0 then
+      begin
+        select cargo_vinculado
+        into Lv_Es_Vinculado
+        from act_cargos
+        where codigo_cargo=ln_codigo_cargo;
+      exception when no_data_found then
+        pv_error:='PROCEDIMIENTO : VERIFICA VINCULADO ENCARGO: <br>' || sqlerrm;
+        return;
+      end;
+
+      if ld_fecha_ini_encargo is not null and ld_fecha_fin_encargo is not null then
+        if trunc(ld_fecha_fin_encargo) >= trunc(sysdate) then
+          lv_encargo_vigente:='S';
+          if Lv_Es_Vinculado = 'S' then
+            lv_tipo_vinculado:='EN';
+            Ln_Existe:=1;
+          else
+            Ln_Existe:=0;
+          end if;
+        end if;
+      end if;
+
+      if ld_fecha_ini_encargo is not null and ld_fecha_fin_encargo is null then
+        lv_encargo_vigente:='S';
+        if Lv_Es_Vinculado = 'S' then
+          lv_tipo_vinculado:='EN';
+          Ln_Existe:=1;
+        else
+          Ln_Existe:=0;
+        end if;
+      end if;
+    else
+      Ln_Existe:=0;
+      Lv_Es_Vinculado:='N';
+
+      begin
+        select count(*)
+        into Ln_Existe
+        from Conf_Usuarios_Vincula_Riesgos
+        where codigo_socio = pn_codigo_socio;
+
+        lv_tipo_vinculado:='EM';
+        Lv_Es_Vinculado:='S';
+      exception when no_data_found then
+        Ln_Existe:=0;
+      end;
+    end if;
+
+  if lv_encargo_vigente = 'N' and Ln_Existe = 0 then
+    begin--Verificamos si el cargo de empledo es VINCULADO
+      select nvl((select cargo_vinculado
+              from act_cargos
+              where codigo_cargo=nom_empleados.codigo_cargo),'N'), codigo_empleado
+      into Lv_Es_Vinculado, ln_codigo_empleado
+      from nom_empleados
+      where codigo_socio=pn_codigo_socio;
+
+      if Lv_Es_Vinculado = 'S' then
+        lv_tipo_vinculado:='EM';
+        Ln_Existe:=1;
+      end if;
+    EXCEPTION WHEN OTHERS THEN
+      Ln_Existe:=0;
+    end;
+  end if;*/
+
+  P_VERIFICA_EMP_VINCULADO(pn_codigo_socio,--     in number,
+                           Lv_Es_Vinculado,--pv_vinculado,--        out varchar2,
+                           lv_tipo_vinculado,--pv_tipo_vinculado,--   out varchar2,
+                           ln_existe,
+                           pv_error --            out varchar2
+                           );
+  if pv_error is not null then
+    pv_error:= 'VERIFICA EMPLEADO VINCULADO: ' || pv_error;
+    return;
+  end if;
+
+  --==VERIFICAMOS SI ES UN FAMILIAR==--
+  if Ln_Existe = 0 then
+    begin
+      select numero_identificacion
+      into lv_mcli_numero_id
+      from vimacoop.pers_personas
+      where codigo_persona = pn_codigo_socio;
+    exception when others then
+      lv_mcli_numero_id:=null;
+    end;
+
+    if lv_mcli_numero_id is not null then
+      select count(*)
+      into Ln_Existe
+      from cred_familia_empleados
+      where ced_familiar_empl = lv_mcli_numero_id
+      and estado = 'N';
+    end if;
+
+    if Ln_Existe > 0 then
+      begin
+      select codigo_persona
+      into ln_codigo_persona
+      from vimacoop.pers_personas
+      where numero_identificacion = (select cedula_empleado
+                                     from cred_familia_empleados
+                                     where ced_familiar_empl = lv_mcli_numero_id);
+      exception when others then
+        ln_codigo_persona:=0;
+      end;
+
+      P_VERIFICA_EMP_VINCULADO(ln_codigo_persona,--pn_codigo_socio,--     in number,
+                               Lv_Es_Vinculado,--pv_vinculado,--        out varchar2,
+                               lv_tipo_vinculado,--pv_tipo_vinculado,--   out varchar2,
+                               ln_existe,
+                               pv_error --            out varchar2
+                               );
+      if pv_error is not null then
+        pv_error:= 'VERIFICA EMPLEADO VINCULADO FAM: ' || pv_error;
+        return;
+      end if;
+
+      --Lv_Es_Vinculado:='S';
+      lv_tipo_vinculado:='FA';
+    end if;
+  else
+    Lv_Es_Vinculado:='S';
+  end if;
+
+  pv_vinculado:=Lv_Es_Vinculado;
+  pv_tipo_vinculado:=lv_tipo_vinculado;
+
+EXCEPTION WHEN OTHERS THEN
+  pv_error:='Exception BD : VALIDA SOCIO VINCULADO: ' || sqlerrm;
+end P_VALIDA_SOCIO_VINCULADO;

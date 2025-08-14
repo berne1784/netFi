@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="a85dfad5-40eb-4e24-979b-08534b6712c0" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://190.216.208.196:2681/Implement_Service_SBD.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Service1.wsdl" MetadataType="Wsdl" ID="a86674bd-cbb9-4fb3-ac34-15b79fd37d8f" SourceId="1" SourceUrl="http://190.216.208.196:2681/Implement_Service_SBD.svc?wsdl" />
+    <MetadataFile FileName="Implement_Service_SBD.disco" MetadataType="Disco" ID="8b6e8aab-eef7-4b90-93d0-a810017e13a5" SourceId="1" SourceUrl="http://190.216.208.196:2681/Implement_Service_SBD.svc?disco" />
+    <MetadataFile FileName="Implement_Service_SBD.xsd" MetadataType="Schema" ID="10ed02bf-142c-44c7-b91b-36b9f046d67b" SourceId="1" SourceUrl="http://190.216.208.196:2681/Implement_Service_SBD.svc?xsd=xsd0" />
+    <MetadataFile FileName="Implement_Service_SBD1.xsd" MetadataType="Schema" ID="db718f65-5fa8-43b3-8884-0c3cdd338d5a" SourceId="1" SourceUrl="http://190.216.208.196:2681/Implement_Service_SBD.svc?xsd=xsd2" />
+    <MetadataFile FileName="Implement_Service_SBD2.xsd" MetadataType="Schema" ID="c84329e5-0058-411f-856f-b24c909c71d0" SourceId="1" SourceUrl="http://190.216.208.196:2681/Implement_Service_SBD.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

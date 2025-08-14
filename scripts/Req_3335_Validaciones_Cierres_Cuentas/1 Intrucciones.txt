@@ -1,0 +1,5 @@
+FINANCIERO
+Copiar las formas mencionadas en check list.
+
+BASE DE DATOS
+Copiar solo los procedimientos mencionados en el check list.

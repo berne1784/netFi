@@ -1,0 +1,111 @@
+select * from(
+select s.numero_identificacion identificacion,
+       (f_nombre_socio(s.codigo_persona)) nombre_beneficiario,
+       (F_OBTIENE_FECHA_VINCULADO(s.codigo_persona)) fecha_vinculacion,
+        
+        cc.causal_vinculacion,
+        --==
+        (select  nombre_empleado 
+        from CRED_FAMILIA_EMPLEADOS fe
+        where ced_familiar_empl = s.numero_identificacion
+        and rownum = 1) Nombre_empleado_directivo_vinculado,
+        (select sp.nombre
+        from vimacoop.sifv_parentescos sp,
+             CRED_FAMILIA_EMPLEADOS fe
+        where ced_familiar_empl = s.numero_identificacion
+        and sp.codigo_parentesco = fe.codigo_parentesco
+        and rownum=1) Parentezco,
+        --==
+        cc.numero_credito numero_operacion,
+        (select descripcion_grupo 
+        from CRED_GRUPO_SEGMENTOS_CREDITO
+        where codigo_grupo = cc.codigo_grupo
+        and rownum=1) segmento_credito,
+        cc.fecha_credito fecha_concesion,
+        (select max(fecfincal) 
+        from cred_tabla_amortiza_variable
+        where numero_credito = cc.numero_credito)fecha_vencimiento,
+        --==
+        --cc.cant_soli Saldo_operaciones_activas,
+        
+        (SELECT nvl(SUM(V.CAPITALCAL),0) 
+         FROM CRED_TABLA_AMORTIZA_VARIABLE V
+          WHERE NUMERO_CREDITO =cc.numero_credito
+          AND ESTADOCAL ='P'
+          AND V.FECFINCAL<=TRUNC(sysdate)) Saldo_operaciones_activas,
+        
+        0 Cupo_asignado,
+        
+        round((SELECT nvl(SUM(V.CAPITALCAL),0) 
+         FROM CRED_TABLA_AMORTIZA_VARIABLE V
+          WHERE NUMERO_CREDITO =cc.numero_credito
+          AND ESTADOCAL ='P'
+          AND V.FECFINCAL<=TRUNC(sysdate))/(select vc.valor
+        from CONF_USU_VINCULADOS_CUPOS vc
+        where vc.codigo_usuario = 3000
+        and vc.estado = 'A'),6) Porce_pat_tecnico_cons,
+        --==
+        nvl((select tiga_descripcion 
+         from CRED_GARANTIAS_CREDITOS gc,
+             cred_tipo_garantias tg
+         where numero_credito = cc.numero_credito
+         and gc.tiga_codigo = tg.tiga_codigo
+         and rownum= 1),'SIN GARANTIA') tipo_garantia,
+         
+         nvl((select gara_avaluo 
+          from CRED_GARANTIAS_REALES
+          where numero_credito = cc.numero_credito
+          and rownum = 1),0) valor_garantia,
+          
+          round((nvl((select gara_avaluo 
+          from CRED_GARANTIAS_REALES
+          where numero_credito = cc.numero_credito
+          and rownum=1),0)/cc.cant_soli),2) Porcentaje_riesgo,
+          
+          'CREDITO' tipo_operacion
+from cred_creditos cc,
+     vimacoop.pers_personas s
+where cc.causal_vinculacion <> 'NV'
+and cc.codigo_socio = s.codigo_persona
+union
+select s.numero_identificacion identificacion,
+       (f_nombre_socio(s.codigo_persona)) nombre_beneficiario,
+       
+       (F_OBTIENE_FECHA_VINCULADO(s.codigo_persona)) fecha_vinculacion,
+        
+        'A03' causal_vinculacion,
+        --==
+        (select  nombre_empleado 
+        from CRED_FAMILIA_EMPLEADOS fe
+        where ced_familiar_empl = s.numero_identificacion
+        and rownum = 1) Nombre_empleado_directivo_vinculado,
+        (select sp.descripcion
+        from socios_parentesco sp,
+             CRED_FAMILIA_EMPLEADOS fe
+        where ced_familiar_empl = s.numero_identificacion
+        and sp.codigo_parentesco = fe.codigo_parentesco
+        and rownum=1) Parentezco,
+        --==
+        tc.numero_solicitud numero_operacion,
+        'TARJETA DE CREDITO' segmento_credito,
+        tc.fecha_solicitud fecha_concesion,
+        null fecha_vencimiento,
+        --==
+        0 Saldo_operaciones_activas,
+        tc.cupo_solicitado Cupo_asignado,
+        
+        round(tc.cupo_solicitado/(select vc.valor
+        from CONF_USU_VINCULADOS_CUPOS vc
+        where vc.codigo_usuario = 3000
+        and vc.estado = 'A'),6) Porcentaje_patrimonio_tecnico_constituido,
+        --==
+        (case when tc.tiene_garante = 'S' then 'GARANTIAS'
+             else 'SIN GARANTIA' end) tipo_garantia,
+        0 valor_garantia,
+        0 Porcentaje_riesgo,
+        'TARJETA CREDITO' tipo_operacion
+from tc_solicitud_tc tc,
+     vimacoop.pers_personas s
+where tc.codigo_socio = s.codigo_persona
+and tc.vinculado <> 'N'
+) tab order by tab.tipo_operacion, tab.fecha_concesion

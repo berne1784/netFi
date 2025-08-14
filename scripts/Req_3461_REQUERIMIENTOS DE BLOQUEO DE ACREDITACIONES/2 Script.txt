@@ -1,0 +1,216 @@
+-- Create table
+create table RI_SOCIOS_RESTRICCION_ACREDITACIONES
+(
+  codigo_restric_acred NUMBER not null,
+  codigo_persona       NUMBER(13),
+  acta_numero          VARCHAR2(20) not null,
+  fecha_acta           DATE,
+  resolucion           VARCHAR2(300),
+  monto                NUMBER(16,2),
+  tipo_cupo            VARCHAR2(2),
+  estado               VARCHAR2(1),
+  fecha_registro       DATE,
+  codigo_empresa       NUMBER(4),
+  codigo_agencia       NUMBER(4),
+  codigo_sucursal      NUMBER(4),
+  codigo_usuario       NUMBER(5),
+  nombre_maquina       VARCHAR2(200)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255;
+-- Add comments to the columns 
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.codigo_restric_acred
+  is 'Codigo del registro de la tabla se genera automaticamente';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.codigo_persona
+  is 'Codigo del socio.';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.acta_numero
+  is 'Numero de acta, campo alfanumérico, ingreso obligatorio';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.fecha_acta
+  is 'Fecha del acta';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.resolucion
+  is 'Descripion del ingreso';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.monto
+  is 'Monto que el socio tiene para transaccionar puede ser anual o mensual';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.tipo_cupo
+  is 'ME = MENSUAL, AN = ANUAL';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.estado
+  is 'N = NORMAL, E = ELIMINADO';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.fecha_registro
+  is 'Fecha de registro.';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.codigo_empresa
+  is 'Codigo de empresa';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.codigo_agencia
+  is 'Codigo de agencia donde se realiza el registro';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.codigo_sucursal
+  is 'Codigo de sucursal donde se realiza el registro';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.codigo_usuario
+  is 'Codigo de usuario que realiza el registro.';
+comment on column RI_SOCIOS_RESTRICCION_ACREDITACIONES.nombre_maquina
+  is 'Nombre de la maquina donde se realiza el registro.';
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table RI_SOCIOS_RESTRICCION_ACREDITACIONES
+  add constraint PK_RI_COD_RESTIC_ACRED primary key (CODIGO_RESTRIC_ACRED)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255;
+alter table RI_SOCIOS_RESTRICCION_ACREDITACIONES
+  add constraint UN_RI_COD_SOCIO_RESTRIC_ACRED unique (CODIGO_PERSONA)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255;
+
+  
+  
+  -- Create table
+create table RI_AUDI_SOCIOS_RESTRICCION_ACREDITACIONES
+(
+  codigo_restric_acred NUMBER not null,
+  codigo_persona       NUMBER(13),
+  acta_numero          VARCHAR2(20) not null,
+  fecha_acta           DATE,
+  resolucion           VARCHAR2(300),
+  monto                NUMBER(16,2),
+  tipo_cupo            VARCHAR2(2),
+  estado               VARCHAR2(1),
+  fecha_registro       DATE,
+  codigo_empresa       NUMBER(4),
+  codigo_agencia       NUMBER(4),
+  codigo_sucursal      NUMBER(4),
+  codigo_usuario       NUMBER(5),
+  nombre_maquina       VARCHAR2(200),
+  fecha_auditoria      DATE,
+  user_oracle          VARCHAR2(50),
+  nombre_equipo        VARCHAR2(50),
+  terminal             VARCHAR2(50),
+  proceso              VARCHAR2(5)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255;
+-- Add comments to the columns 
+comment on column RI_AUDI_SOCIOS_RESTRICCION_ACREDITACIONES.user_oracle
+  is 'Usuario de base de datos';
+comment on column RI_AUDI_SOCIOS_RESTRICCION_ACREDITACIONES.nombre_equipo
+  is 'Nombre del equipo de donde se realiza el cambio';
+comment on column RI_AUDI_SOCIOS_RESTRICCION_ACREDITACIONES.terminal
+  is 'Terminal donde se realiza el cambio';
+comment on column RI_AUDI_SOCIOS_RESTRICCION_ACREDITACIONES.proceso
+  is 'I = INSERT, A = UPDATE, E = DELETE';
+
+-- Create table
+create table RI_CONF_TRANSA_RESTRICCION_SOCIOS
+(
+  codigo_trx_restric NUMBER not null,
+  codigo_producto    NUMBER,
+  codigo_transaccion NUMBER,
+  codigo_concepto    NUMBER,
+  estado             VARCHAR2(1)
+)
+tablespace TS_CREA
+  pctfree 10
+  initrans 1
+  maxtrans 255;
+-- Add comments to the columns 
+comment on column RI_CONF_TRANSA_RESTRICCION_SOCIOS.codigo_trx_restric
+  is 'Codigo de configuracion, se genera automaticamente.';
+comment on column RI_CONF_TRANSA_RESTRICCION_SOCIOS.codigo_producto
+  is 'Codigo de producto';
+comment on column RI_CONF_TRANSA_RESTRICCION_SOCIOS.codigo_transaccion
+  is 'Codigo de transaccion';
+comment on column RI_CONF_TRANSA_RESTRICCION_SOCIOS.codigo_concepto
+  is 'Codigo de concepto';
+comment on column RI_CONF_TRANSA_RESTRICCION_SOCIOS.estado
+  is 'A = ACTIVO, I = INACTIVO';
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table RI_CONF_TRANSA_RESTRICCION_SOCIOS
+  add constraint PK_RI_CONF_TRX_RESTRIC primary key (CODIGO_TRX_RESTRIC)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255;
+alter table RI_CONF_TRANSA_RESTRICCION_SOCIOS
+  add constraint UN_RI_CONF_TRX_RESTRIC unique (CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+  using index 
+  tablespace TS_CREA
+  pctfree 10
+  initrans 2
+  maxtrans 255;
+
+
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (1, 1, 1, 1, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (2, 1, 1, 2, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (3, 1, 1, 3, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (4, 1, 1, 7, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (5, 1, 1, 8, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (6, 1, 1, 11, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (7, 12, 1, 1, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (8, 12, 1, 2, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (9, 12, 1, 7, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (10, 1, 3, 135, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (11, 12, 3, 2, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (12, 1, 3, 1, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (13, 1, 3, 5, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (14, 1, 3, 128, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (15, 1, 3, 12, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (16, 1, 3, 26, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (17, 1, 3, 29, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (18, 1, 3, 114, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (19, 1, 3, 27, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (20, 1, 3, 147, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (21, 1, 3, 87, 'A');
+
+insert into RI_CONF_TRANSA_RESTRICCION_SOCIOS (CODIGO_TRX_RESTRIC, CODIGO_PRODUCTO, CODIGO_TRANSACCION, CODIGO_CONCEPTO, ESTADO)
+values (22, 1, 3, 100, 'A');
+
+insert into sifv_opciones_del_sistema values ('LA_RESTRIC_ACRED_SOCIOS', 'Restricción de Acreditaciones', '2', '28', 'LavadoActivos/LARestriccionAcredSocios.aspx', null, null, null, 0);
+commit;

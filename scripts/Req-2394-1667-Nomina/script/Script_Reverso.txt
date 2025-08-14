@@ -1,0 +1,12 @@
+-=============
+alter table NOM_HORAS_EXTRAOR_SUPLE drop column NUMERO_HORAS_NOCTURNAS;
+alter table nom_empl_amonestaciones drop column PORCENTAJE_AMONESTACION;
+
+DROP SEQUENCE SEC_HORAS_EXTRA_SUPLE; 
+
+
+-- delete
+
+delete from nom_tipo_empleados where tipo_empleado = 2;
+delete from conf_plantillas_envio_correos where codigo_mail = 19;
+commit;

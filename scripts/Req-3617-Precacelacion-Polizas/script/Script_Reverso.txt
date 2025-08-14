@@ -1,0 +1,7 @@
+
+delete from conf_plantillas_envio_correos 
+where codigo_mail = 21;
+
+commit
+
+drop table CAPTA_CERTDEP_BANDEJA;

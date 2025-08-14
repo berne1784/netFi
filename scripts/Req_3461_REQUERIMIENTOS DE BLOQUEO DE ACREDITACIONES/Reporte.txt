@@ -1,0 +1,18 @@
+select ri.fecha_registro,
+       ri.codigo_usuario,
+       (us.usu_apellidos || ' ' || us.usu_nombres) nombre_usuario,
+       ri.codigo_persona codigo_socio,
+       (f_nombre_socio(ri.codigo_persona)) nombre_socio,
+       ri.codigo_sucursal,
+       ss.descripcion sucursal,
+       ri.acta_numero,
+       ri.fecha_acta,
+       ri.resolucion,
+       ri.monto,
+       (case when ri.tipo_cupo = 'ME' then 'MENSUAL'
+            when ri.tipo_cupo = 'AN' then 'ANUAL'
+              else 'NO DEFINIDO' end) tipo_cupo
+from RI_AUDI_SOCIOS_RESTRICCION_ACREDITACIONES ri
+inner join sifv_usuarios_sistema us on us.codigo_usuario = ri.codigo_usuario
+inner join sifv_sucursales ss on ss.codigo_sucursal = ri.codigo_sucursal
+where trunc(ri.fecha_registro) between &fecha_ini& and &fecha_fin&

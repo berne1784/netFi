@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{39D9F5C4-630E-4F05-B292-AF8DE7ACE7BF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CapaDeDatosCredito</RootNamespace>
+    <AssemblyName>CapaDeDatosCredito</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CapaDatosObjetos">
+      <HintPath>..\..\FinancieroCOOPCREA\Bin\CapaDatosObjetos.dll</HintPath>
+    </Reference>
+    <Reference Include="CapaDeDatos">
+      <HintPath>..\..\FinancieroCOOPCREA\Bin\CapaDeDatos.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\FinancieroCOOPCREA\Bin\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.DataAccess, Version=2.121.1.0, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\FinancieroCOOPCREA\Dependencias\Oracle.DataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="clsAbogados.cs" />
+    <Compile Include="clsActasCredito.cs" />
+    <Compile Include="clsBandejasCreditos.cs" />
+    <Compile Include="clsConsultas.cs" />
+    <Compile Include="clsControlPagares.cs" />
+    <Compile Include="clsEncuestaCredito.cs" />
+    <Compile Include="clsGarantias.cs" />
+    <Compile Include="clsInformacionInSitu.cs" />
+    <Compile Include="clsInstitucion.cs" />
+    <Compile Include="clsJsonSaras.cs" />
+    <Compile Include="clsPagosCredito.cs" />
+    <Compile Include="clsParCostoJudicial.cs" />
+    <Compile Include="clsSolicitudCredito.cs" />
+    <Compile Include="clsTramitesJudiciales.cs" />
+    <Compile Include="clsMedidasCautelares.cs" />
+    <Compile Include="clsVinculados.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CapaDeDatosScoringCrediticio\CapaDeDatosScoringCrediticio.csproj">
+      <Project>{df224444-84b1-44d1-aa63-6a84ce2abc14}</Project>
+      <Name>CapaDeDatosScoringCrediticio</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

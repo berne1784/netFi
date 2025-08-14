@@ -1,0 +1,24 @@
+create table CONF_INVERSION_RANGO_CALC_INT_AUDI
+(
+  rango_inicial          NUMBER(10),
+  rango_final            NUMBER(10),
+  tipo                   VARCHAR2(1),
+  periodicidad           VARCHAR2(1),
+  fecha_vigencia_inicial DATE,
+  base_calculo1          NUMBER(3),
+  base_calculo2          NUMBER(3),
+  codigo_empresa         NUMBER(4),
+  codigo_producto        NUMBER(4),
+  codigo_capta_vista     NUMBER(4),
+  codigo_rango           NUMBER(4),
+  codigo_act_financiera  NUMBER(2),
+  codigo_moneda          NUMBER(2),
+  fecha_vigencia_final   DATE,
+  dias_int_ini           NUMBER(5),
+  dias_int_fin           NUMBER(5),
+  tasa                   NUMBER(6,2),
+  sing_tipo_persona      NUMBER(1),
+  clase_poliza           VARCHAR2(1),
+  usuario_modifica       NUMBER,
+  fecha_modifica         DATE
+)

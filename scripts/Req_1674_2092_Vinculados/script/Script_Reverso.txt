@@ -1,0 +1,66 @@
+
+alter table CRED_FAMILIA_EMPLEADOS drop column tipo_identificacion;
+alter table CRED_FAMILIA_EMPLEADOS drop column tipo_accionista;
+alter table CRED_FAMILIA_EMPLEADOS drop column porcentaje_acciones;
+alter table CRED_FAMILIA_EMPLEADOS drop column codigo_direccion;
+alter table CRED_FAMILIA_EMPLEADOS drop column domicilio;
+alter table CRED_FAMILIA_EMPLEADOS drop column email;
+alter table CRED_FAMILIA_EMPLEADOS drop column telefono;
+alter table CRED_FAMILIA_EMPLEADOS drop column nivel_instruccion;
+alter table CRED_FAMILIA_EMPLEADOS drop column institucion;
+alter table CRED_FAMILIA_EMPLEADOS drop column especialiada;
+alter table CRED_FAMILIA_EMPLEADOS drop column titulo;
+
+
+alter table CONF_USU_VINCULADOS_CUPOS drop column codigo_usu_sesion;
+
+alter table CONF_USU_VINCULADOS_CUPOS drop column codigo_usu_act;
+alter table CONF_USU_VINCULADOS_CUPOS drop column fecha_actualiza;
+
+
+-- Enable/Disable primary, unique and foreign key constraints 
+alter table CONF_USU_VINCULADOS_CUPOS
+  enable constraint FK_USU_VINCULADOS_SIFV_USU;
+
+
+--=============
+-- Add/modify columns 
+alter table CONF_USUARIOS_VINCULA_RIESGOS drop column tiene_cupo_credito_individual;
+alter table CONF_USUARIOS_VINCULA_RIESGOS drop column valor_cupo_credito_individual;
+--=============
+
+--=============
+-- Add/modify columns 
+alter table CONF_USU_VINCULA_RIESGOS_AUDI drop column tiene_cupo_credito_individual;
+alter table CONF_USU_VINCULA_RIESGOS_AUDI drop column valor_cupo_credito_individual;
+--=============
+
+--=============
+-- Add/modify columns 
+alter table NOM_EMPLEADOS drop column aplica_bonificacion_formacion;
+alter table NOM_EMPLEADOS drop column tipo_contrato_empleado;
+alter table NOM_EMPLEADOS drop column codigo_actividad_sectorial_iess;
+alter table NOM_EMPLEADOS drop column bonificacion_educacion_valor;
+alter table NOM_EMPLEADOS drop column bonificacion_responsabilidad_valor;
+--=============
+
+-- Add/modify columns 
+alter table ACT_CARGOS drop column tipo_cargo;
+
+-- Add/modify columns 
+alter table NOM_EMPL_MOV_PERSONAL_CARGOS drop column codigo_sucursal_nuevo;
+alter table NOM_EMPL_MOV_PERSONAL_CARGOS drop column grupo_trabajo;
+alter table NOM_EMPL_MOV_PERSONAL_CARGOS drop column nivel_jerarquico;
+--=============
+
+--=============
+-- Add/modify columns 
+alter table NOM_EMPL_MOV_PERSONAL_ENCARGOS drop column codigo_sucursal_nue;
+--=============
+
+
+-- Enable/Disable primary, unique and foreign key constraints 
+alter table CONF_USU_VINCULA_RIESGOS_AUDI
+  enable constraint PK_USU_VINCULA_RIESGOS_AUDI;
+alter table CONF_USU_VINCULA_RIESGOS_AUDI
+  enable constraint FK_USU_VINCULA_RI_AUDITORIA;

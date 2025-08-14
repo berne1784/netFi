@@ -1,0 +1,8 @@
+1 Ejecutar el script (Script Creacion de tablas y campos), revisar las anotaciones en ese txt.
+2 Crear la function F_DESCRIPCION_TRANSACCION_TN
+3 Copiar los pocedimientos en los respectivos paquetes.
+
+
+REVERSO
+
+1 Ejecutar el script de reverso.

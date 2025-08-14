@@ -1,0 +1,10 @@
+1.- Ejecutar el script (Script_Creacion_Campos_Tablas) de la carpeta script
+2.- Copiar los pocedimientos en los respectivos paquetes.
+3.- Copiar las dll de la carpeta bin
+4.- Copiar las formas en las respectivas carpetas.
+5.- Crear un Job con el siguiente procedimiento P_ELIMINA_SOCIO_VINCUALADO tiene que ejecutarse todos los dias a las 5:30 a.m
+6.- Crear el grupo para los reportes, puede ser el numero (994 REPORTES VINCULADOS) en el caso de existir ingresar un codigo de grupo que no exista.
+7.- Una vez creado el grupo guardar los reportes
+    Nombre del reporte 1 REPORTE OPERACIONES VINCULADAS
+    Nombre del reporte 2 REPORTE OPERACIONES VINCULADAS (TOTALES)
+La creacion de los reportes se los puede realizar desde el sistema fianciero desde el modulo Generador de Reportes.

@@ -1,0 +1,1 @@
+﻿CREA informa que se ha registrado un pago de servicio: {{PRODUCTO}} Cliente: {{SOCIO}} Valor: ${{TOTAL}} gracias por su pago.

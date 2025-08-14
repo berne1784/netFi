@@ -1,0 +1,8 @@
+drop table CRED_CREDITOS_ALIVIO;
+drop table CRED_AUD_HIST_TABLA_CUOTAS;
+
+delete from sifv_opciones_del_sistema
+WHERE PERTENECE_A = 'D' 
+and orden = 251
+
+commit;

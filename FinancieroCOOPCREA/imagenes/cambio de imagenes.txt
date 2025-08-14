@@ -1,0 +1,29 @@
+  <div>
+                       
+                        <div class="Image">
+                             <asp:Image ID="img1" runat="server"
+                             Height="200px" Width="613px"
+                             ImageUrl="~/imagenes/vima.jpg" />
+                             <asp:SlideShowExtender ID="img1_SlideShowExtender" runat="server" 
+                                 TargetControlID="img1"
+                                   SlideShowServiceMethod="GetSlides"
+                                    AutoPlay="true"
+                                    ImageDescriptionLabelID="lblDesc"
+                                    NextButtonID="btnNext"
+                                    PreviousButtonID="btnPrev"
+                                    PlayButtonID="btnPlay"
+                                    PlayButtonText="Play"
+                                    StopButtonText="Stop"
+                                    Loop="true" PlayInterval="2000">
+                                    
+
+                             </asp:SlideShowExtender>
+                        </div>       
+                      
+                        <div>
+                            <asp:Label ID="lblDesc" runat="server" Text="" ></asp:Label><br />
+                            <asp:Button ID="btnPrev" runat="server" Text="Previous" />
+                            <asp:Button ID="btnPlay" runat="server" Text="" />
+                            <asp:Button ID="btnNext" runat="server" Text="Next" />
+                        </div>
+                    </div>

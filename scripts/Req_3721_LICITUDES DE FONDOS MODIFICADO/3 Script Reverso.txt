@@ -1,0 +1,35 @@
+--===ELIMINACION DE NUEVOS CAPOS.
+-- Add/modify columns 
+alter table CAPTA_LICITUD_DATOS_ORIGEN drop column actividad_eco_nego;
+alter table CAPTA_LICITUD_DATOS_ORIGEN drop column lugar_negocio;
+alter table CAPTA_LICITUD_DATOS_ORIGEN drop column periodo_venta;
+alter table CAPTA_LICITUD_DATOS_ORIGEN drop column ins_mant_inversion;
+alter table CAPTA_LICITUD_DATOS_ORIGEN drop column nombre_prestamista;
+--===
+--===
+-- Add/modify columns 
+alter table CAPTA_LICITUD_DATOS_ORIGEN_AUDI drop column actividad_eco_nego;
+alter table CAPTA_LICITUD_DATOS_ORIGEN_AUDI drop column lugar_negocio;
+alter table CAPTA_LICITUD_DATOS_ORIGEN_AUDI drop column periodo_venta;
+alter table CAPTA_LICITUD_DATOS_ORIGEN_AUDI drop column ins_mant_inversion;
+alter table CAPTA_LICITUD_DATOS_ORIGEN_AUDI drop column nombre_prestamista;
+--====
+--====
+
+-- Add/modify columns 
+alter table CAPTA_LICITUD_DATOS drop column mismo_ingreso;
+alter table CAPTA_LICITUD_DATOS drop column descripcion_nuevo_ingreso;
+--===FIN ELIMINACION DE NUEVOS CAPOS.
+
+
+--==ELIMINACION DE NUEVOS REGISTROS
+delete CONF_TIPOS_FONDOS
+where codigo in (19, 20, 21)
+and TIPO = 1
+AND ESTADO ='A';
+
+delete CONF_TIPOS_FONDOS
+where codigo in (31, 32, 33, 34)
+and TIPO = 2
+AND ESTADO ='A';
+--==FIN ELIMINACION DE NUEVOS REGISTROS

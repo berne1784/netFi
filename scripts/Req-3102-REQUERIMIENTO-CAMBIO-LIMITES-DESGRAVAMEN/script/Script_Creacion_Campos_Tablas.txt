@@ -1,0 +1,17 @@
+-- Create table
+create table CRED_MENSAJE_INFORMATIVO_SEGURO
+(
+  codigo_socio       NUMBER,
+  numero_credito     NUMBER,
+  saldo_capital      NUMBER,
+  numero_credito_liq NUMBER
+);
+-- Add comments to the columns 
+comment on column CRED_MENSAJE_INFORMATIVO_SEGURO.codigo_socio
+  is 'CODIGO SOCIO TITULAR O CONYUGE';
+comment on column CRED_MENSAJE_INFORMATIVO_SEGURO.numero_credito
+  is 'NUMERO CREDITO TITULAR O CONYUGE';
+comment on column CRED_MENSAJE_INFORMATIVO_SEGURO.numero_credito_liq
+  is 'NUMERO CREDITO LIQUIDACION';
+-- Create/Recreate indexes 
+create index IDX_CRED_MENSA_INF on CRED_MENSAJE_INFORMATIVO_SEGURO (NUMERO_CREDITO_LIQ);

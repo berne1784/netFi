@@ -1,0 +1,96 @@
+--==NUEVA FUNCION
+FUNCTION F_BONIFICACION_ANTIGUEDAD (Pn_codigo_empleado in number) return number 
+  is
+    Result number;
+    Ln_anio_cumplido NUMBER; -- A o en el que se cumplen los 3 a os
+    Ld_fecha_pago DATE; -- Fecha de inicio del pago de la bonificacion
+    Ln_valor_base NUMBER := 30; -- Valor base de la bonificacion en d lares
+    Ln_valor_adicional NUMBER := 10; -- Valor adicional por cada a o cumplido
+    Ln_ValorAntiguedad NUMBER; -- Valor total del bonificacion a pagar
+    Ld_fechaIng date:=null; -- Fecha de inicio para calcular los 3 a os
+    Ld_fechaRolActual date:=null;
+    Ln_anios number:=0;
+    Ld_fechaSalida date:=null;
+    Ld_PrimerDiaRolCalcula date:=null;
+    Ln_TotaldiasTrab number:=0;
+  begin
+    select (select trunc(add_months(trunc(fecha_ultimo_rol),1)) 
+    from Nom_Tipos_De_Rol where tipo_rol=1)
+    into Ld_fechaRolActual 
+    from dual;
+
+    begin
+      select fecha_ingreso,fecha_salida
+      into Ld_fechaIng,Ld_fechaSalida
+      from Nom_Empleados
+      where codigo_empleado=Pn_codigo_empleado
+      and codigo_empresa=1;
+    exception when no_data_found then
+      Ld_fechaIng:=null;  
+    end;
+
+    --Ld_fechaIng:=TO_DATE('20-01-2018', 'DD-MM-YYYY');
+
+    -- Calcular el a o en el que se cumplen los 3 a os
+    Ln_anio_cumplido := EXTRACT(YEAR FROM ADD_MONTHS(Ld_fechaIng, 36));
+    
+    -- Calcular la fecha de inicio del pago del bono
+    Ld_fecha_pago := TO_DATE('01-01-' || (Ln_anio_cumplido + 1), 'DD-MM-YYYY');
+    
+    -- Verificar si la fecha actual es igual o posterior a la fecha de inicio del pago del bono
+    IF Ld_fechaRolActual >= Ld_fecha_pago THEN
+      Ln_anios := ROUND(MONTHS_BETWEEN(Ld_fechaRolActual, Ld_fechaIng) / 12);
+      IF (Ln_anios-1)>=4 THEN
+        --a partir del cuarto anio se suma $10 adicionales por cada anio
+        -- Calcular el valor total del bono a pagar
+        Ln_ValorAntiguedad := Ln_valor_base + (Ln_valor_adicional * (EXTRACT(YEAR FROM Ld_fechaRolActual) - (Ln_anio_cumplido+1)));
+      else
+        --cumple 3 anios se paga la base de $30          
+        Ln_ValorAntiguedad := Ln_valor_base;
+      end if;  
+      --pv_mensaje:=('A partir de ' || TO_CHAR(Ld_fecha_pago, 'DD-MM-YYYY') || ', se pagar  el bono de $' || Ln_ValorAntiguedad || ' a las personas que cumplieron 3 a os desde noviembre ' || TO_CHAR(Ld_fechaIng, 'YYYY') || ' a noviembre ' || TO_CHAR(Ld_fechaIng + INTERVAL '3' YEAR, 'YYYY') || '.');
+    ELSE
+      Ln_ValorAntiguedad:=0;
+    END IF;
+    
+    --fecha de salida
+    select (select trunc(add_months(trunc(fecha_ultimo_rol),1),'MM') from Nom_Tipos_De_Rol where tipo_rol=1)
+    into Ld_PrimerDiaRolCalcula 
+    from dual;
+
+    if Ld_fechaSalida is not null then
+      --solo cuando tienen fecha de salida
+      if Ld_fechaIng > Ld_PrimerDiaRolCalcula then
+        -- para los empleados que trabajan menos del mes y empiezan despues del primero y salen antes de terminar el mes
+        select Ld_fechaSalida-Ld_fechaIng
+        into Ln_TotaldiasTrab
+        from dual;
+      else
+        --empleados q trabajan desde el primero de cada mes o completo
+        select Ld_fechaSalida-Ld_PrimerDiaRolCalcula
+        into Ln_TotaldiasTrab
+        from dual;
+      end if;
+                        
+      --para q considere todos los dias laborados
+      Ln_TotaldiasTrab:=Ln_TotaldiasTrab+1;
+    else
+      select Ld_fechaIng-Ld_PrimerDiaRolCalcula
+      into Ln_TotaldiasTrab
+      from dual;
+      --para q considere todos los dias laborados
+      Ln_TotaldiasTrab:=30-Ln_TotaldiasTrab;
+    end if;
+       
+    if Ln_TotaldiasTrab < 31 then
+      Ln_ValorAntiguedad:=round(((Ln_ValorAntiguedad/30)*Ln_TotaldiasTrab),2);
+    end if;
+
+
+    Result:=Ln_ValorAntiguedad;
+    return (Result);
+
+  EXCEPTION WHEN OTHERS THEN
+       RETURN NULL;
+  end F_BONIFICACION_ANTIGUEDAD;
+  

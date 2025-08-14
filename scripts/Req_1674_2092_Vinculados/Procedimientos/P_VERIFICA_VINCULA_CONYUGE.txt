@@ -1,0 +1,121 @@
+--==REEMPLAZAR
+create or replace procedure P_VERIFICA_VINCULA_CONYUGE(PN_CODIGO_SOCIO         IN NUMBER,
+                                                       PV_TIPO                 IN VARCHAR2, --S=SOCIO, G=GARANTE
+                                                       LV_MENSAJE              OUT VARCHAR2,
+                                                       PV_CODIGO_ERROR         OUT VARCHAR2)
+IS
+  lv_cedula_conyuge          VARCHAR2(20):=NULL;
+  lv_cedula_socio            varchar2(13):=null;
+  ln_codigo_estado_civil     number:=0;
+  Ln_ValorCupo               number(16,2):=0;
+  Ln_ValorCupoDisponible     number(16,2):=0;
+  Ln_ValorUtilizado          number(16,2):=0;
+  lv_nombre_conyuge          varchar2(200):=null;
+  lv_apellido_conyuge        varchar2(200):=null;
+  Ln_Existe                  number:=0;
+  pn_ValorCupoCred_ind       number(16,2):=0;
+  ln_codigo_socio_vin        number:=0;
+  ln_codigo_tipo_persona     number:=0;
+  ln_valor_cupo_vin_global   number(16,2):=null;
+BEGIN
+  --Verifica si el socio tiene conyuge.
+  if PN_CODIGO_SOCIO<>0 then
+    begin
+      select codigo_tipo_persona
+      into ln_codigo_tipo_persona
+      from vimacoop.pers_personas
+      where codigo_persona = PN_CODIGO_SOCIO;
+    exception when others then
+      PV_CODIGO_ERROR:='Exception BD: obtener tipo de persona: ' || sqlerrm;
+      return;
+    end;
+
+    begin
+      select pn.codigo_estado_civil, pp.numero_identificacion, pn.codigo_conyuge
+      into ln_codigo_estado_civil, lv_cedula_socio, ln_codigo_socio_vin
+      from vimacoop.pers_personas_naturales pn
+      inner join vimacoop.pers_personas pp on pn.codigo_persona = pp.codigo_persona
+      where pn.codigo_persona = PN_CODIGO_SOCIO;
+    exception when others then
+      PV_CODIGO_ERROR:='Error al tratar de obtener el estado civil del socio..' || sqlerrm;
+      return;
+    end;
+
+    if ln_codigo_estado_civil=1 or ln_codigo_estado_civil=5 then --1=casado  5=Union Libre
+        select  pp.numero_identificacion, pn.apellido_paterno || ' ' || pn.apellido_materno, pn.nombres
+        into lv_cedula_conyuge, lv_apellido_conyuge, lv_nombre_conyuge
+        from vimacoop.pers_personas_naturales pn
+        inner join vimacoop.pers_personas pp on pn.codigo_persona = pp.codigo_persona
+        where pn.codigo_persona = ln_codigo_socio_vin;
+        begin
+          begin
+            SELECT COUNT(*) into Ln_Existe
+            FROM  CRED_FAMILIA_EMPLEADOS a,SOCIOS_PARENTESCO b, Conf_Usuarios_Vincula_Riesgos c--, socios d
+            where a.codigo_parentesco=b.codigo_parentesco
+            and c.mcli_numero_id = a.cedula_empleado
+            and a.ced_familiar_empl = LV_CEDULA_SOCIO;
+          --  and c.tiene_cupo_credito_individual in ('S');
+          exception when no_data_found then
+            Ln_Existe:='N';
+          end;
+
+          begin
+            P_VERIFICA_CUPO_VINCULADO(pn_codigo_socio,--    in number,
+                                      0,
+                                      '',
+                                      0,--pn_valor_credito   in number,
+                                      'C',
+                                      '',
+                                      Ln_ValorCupoDisponible,
+                                      ln_valor_cupo_vin_global,
+                                      PV_CODIGO_ERROR --           out varchar2
+                                      );
+            if PV_CODIGO_ERROR is not null then
+              PV_CODIGO_ERROR:= 'Error verifica cupo vinculado conyuge: ' || PV_CODIGO_ERROR;
+              RETURN;
+            end if;
+          exception when others then
+            PV_CODIGO_ERROR:= 'Exception BD: VERIFICA VINCULADO CONYUGE: ' || sqlerrm;
+          end;
+
+          if Ln_ValorCupoDisponible = -11 and ln_valor_cupo_vin_global = -11 then
+            lv_mensaje:=null;
+            return;
+          end if;
+
+          FOR M IN (SELECT b.descripcion DESCRIPCION,(SELECT descripcion_campo FROM NOM_TABLAS_COMUNES  where codigo_tabla=13 and codigo_campo = c.tipo_cargo) cargo,nombre_empleado
+                      FROM  CRED_FAMILIA_EMPLEADOS a, SOCIOS_PARENTESCO b, Conf_Usuarios_Vincula_Riesgos c
+                      where a.codigo_parentesco=b.codigo_parentesco
+                      and a.estado = 'N'
+                      and a.ced_familiar_empl = lv_cedula_conyuge
+                       and c.mcli_numero_id = a.cedula_empleado)
+          LOOP
+            lv_mensaje:= 'FAMILIAR: ' || 'El Sr(a): ' || lv_nombre_conyuge || ' ' ||  lv_apellido_conyuge || ' es  ' || M.descripcion || ' de ' || M.nombre_empleado || ', quien es  ' || M.cargo || ', el cupo disponible para operaciones vinculadas es de $'|| Ln_ValorCupoDisponible ||'.<br>';
+          END LOOP;
+
+          --toma si es vinculado
+          FOR M IN (SELECT
+                           ( select descripcion_campo from nom_tablas_comunes
+                             where codigo_tabla=13 and codigo_campo = c.tipo_cargo
+                           ) as cargo,
+                             case when p.codigo_tipo_persona = 1 then pn.apellido_paterno || ' ' || pn.apellido_materno || ' ' || pn.nombres
+                             else pnn.razon_social end nombre_empleado
+                    FROM Conf_Usuarios_Vincula_Riesgos c
+                          inner join VIMACOOP.pers_personas p on p.codigo_persona = c.codigo_socio
+                          left join VIMACOOP.pers_personas_naturales pn on pn.codigo_persona = p.codigo_persona
+                          left  join VIMACOOP.pers_personas_no_naturales pnn on pnn.codigo_persona = p.codigo_persona
+                    WHERE c.Mcli_Numero_Id =  lv_cedula_socio
+            )
+          LOOP
+            lv_mensaje:= 'CONYUGE VINCULADO: ' || 'El Sr(a): ' || lv_nombre_conyuge || ' ' ||  lv_apellido_conyuge || ' es conyuge del Socio, quien tiene el cargo de  ' || M.cargo || ', el cupo disponible para operaciones vinculadas es de $'|| Ln_ValorCupoDisponible || ' Cupo Global Disponible: $' || ln_valor_cupo_vin_global ||'.<br>';
+          END LOOP;
+     exception when others then
+         LV_MENSAJE:=NULL;
+     end;
+    end if;
+  else
+    ln_codigo_estado_civil:=1;
+  end if;
+EXCEPTION WHEN OTHERS THEN
+     PV_CODIGO_ERROR:='Ha ocurrido un error '||sqlerrm;
+end P_VERIFICA_VINCULA_CONYUGE;

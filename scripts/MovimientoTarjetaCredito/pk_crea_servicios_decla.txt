@@ -1,0 +1,14 @@
+--===================================================
+  --===================================================
+    PROCEDURE P_DESENCRIPTA_WEB_TC(Pn_Codigo_Socio    in number,
+                                  Pn_Cedula        in varchar2,                                  
+                                  C_DATOS          out ref_cursor,
+                                  Pn_resultado     out varchar2,
+                                  pv_error         out varchar2
+                                  );  
+                                  
+    --===================================================================
+    --===================================================================                                        
+    PROCEDURE P_OBTENER_TOKEN_WEB(  pn_codigo_socio          in number,
+                                    C_DATOS            out ref_cursor,
+                                    pv_error           out varchar2);

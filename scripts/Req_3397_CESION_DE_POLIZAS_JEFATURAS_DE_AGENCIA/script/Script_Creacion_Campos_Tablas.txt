@@ -1,0 +1,12 @@
+create table CAPTA_ROL_CESION
+(
+  codigo_rol VARCHAR2(60)
+);
+
+insert into CAPTA_ROL_CESION 
+values 
+(
+'JEF_AGEN' 
+);
+
+commit;

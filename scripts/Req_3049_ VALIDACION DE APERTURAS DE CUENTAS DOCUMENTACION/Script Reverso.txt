@@ -1,0 +1,1 @@
+alter table CAPTA_CUENTAS_SOCIOS drop column codigo_sucursal;

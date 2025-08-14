@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="e30fe12a-1c54-4b07-a321-9d123addb108" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://190.216.208.196:2693/ConfirmaTransacion/ConfirmaTransaccion.svc?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ConfirmaTransaccion.xsd" MetadataType="Schema" ID="d937e354-637f-4117-b725-f5f227e0594d" SourceId="1" SourceUrl="http://190.216.208.196:2693/ConfirmaTransacion/ConfirmaTransaccion.svc?xsd=xsd2" />
+    <MetadataFile FileName="ConfirmaTransaccion1.xsd" MetadataType="Schema" ID="50c410b4-c20f-41f5-9430-546706e3dda5" SourceId="1" SourceUrl="http://190.216.208.196:2693/ConfirmaTransacion/ConfirmaTransaccion.svc?xsd=xsd3" />
+    <MetadataFile FileName="ConfirmaTransaccion2.xsd" MetadataType="Schema" ID="bb2c3e19-9763-4416-be18-581fc2fd9517" SourceId="1" SourceUrl="http://190.216.208.196:2693/ConfirmaTransacion/ConfirmaTransaccion.svc?xsd=xsd0" />
+    <MetadataFile FileName="ConfirmaTransaccion3.xsd" MetadataType="Schema" ID="04b44153-6304-4301-a049-cbd2bc5b2c14" SourceId="1" SourceUrl="http://190.216.208.196:2693/ConfirmaTransacion/ConfirmaTransaccion.svc?xsd=xsd1" />
+    <MetadataFile FileName="ConfirmaTransaccion.wsdl" MetadataType="Wsdl" ID="dc084d62-24bc-42a2-9513-f78ca3b4d843" SourceId="1" SourceUrl="http://190.216.208.196:2693/ConfirmaTransacion/ConfirmaTransaccion.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

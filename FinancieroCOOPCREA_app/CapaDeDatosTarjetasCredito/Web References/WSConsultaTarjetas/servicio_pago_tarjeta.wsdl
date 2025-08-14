@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="urn:WEBservice" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns="http://schemas.xmlsoap.org/wsdl/" targetNamespace="urn:WEBservice" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="urn:WEBservice">
+      <xsd:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <xsd:import namespace="http://schemas.xmlsoap.org/wsdl/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ConsultaTarjetasRequest">
+    <wsdl:part name="cedula" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaTarjetasResponse">
+    <wsdl:part name="return" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaSaldoRequest">
+    <wsdl:part name="tarjeta" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaSaldoResponse">
+    <wsdl:part name="return" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="RegistraPagoRequest">
+    <wsdl:part name="pago" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="RegistraPagoResponse">
+    <wsdl:part name="return" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:portType name="Pago Tarjeta CreditoPortType">
+    <wsdl:operation name="ConsultaTarjetas">
+      <documentation>Retorna las tarjetas asociadas a la cedula del socio</documentation>
+      <wsdl:input message="tns:ConsultaTarjetasRequest" />
+      <wsdl:output message="tns:ConsultaTarjetasResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaSaldo">
+      <documentation>Retorna el SALDO de la tarjeta ingresada del socio</documentation>
+      <wsdl:input message="tns:ConsultaSaldoRequest" />
+      <wsdl:output message="tns:ConsultaSaldoResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="RegistraPago">
+      <documentation>Registra pago y retorna mensaje de proceso --REGISTRADO--</documentation>
+      <wsdl:input message="tns:RegistraPagoRequest" />
+      <wsdl:output message="tns:RegistraPagoResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Pago Tarjeta CreditoBinding" type="tns:Pago Tarjeta CreditoPortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="rpc" />
+    <wsdl:operation name="ConsultaTarjetas">
+      <soap:operation soapAction="urn:WEBservice#ConsultaTarjetas" style="rpc" />
+      <wsdl:input>
+        <soap:body use="encoded" namespace="urn:WEBservice" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="encoded" namespace="urn:WEBservice" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaSaldo">
+      <soap:operation soapAction="urn:WEBservice#ConsultaSaldo" style="rpc" />
+      <wsdl:input>
+        <soap:body use="encoded" namespace="urn:WEBservice" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="encoded" namespace="urn:WEBservice" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegistraPago">
+      <soap:operation soapAction="urn:WEBservice#RegistraPago" style="rpc" />
+      <wsdl:input>
+        <soap:body use="encoded" namespace="urn:WEBservice" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="encoded" namespace="urn:WEBservice" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Pago Tarjeta Credito">
+    <wsdl:port name="Pago Tarjeta CreditoPort" binding="tns:Pago Tarjeta CreditoBinding">
+      <soap:address location="http://172.16.41.227:14100/ws_credito/servicio_pago_tarjeta.php" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

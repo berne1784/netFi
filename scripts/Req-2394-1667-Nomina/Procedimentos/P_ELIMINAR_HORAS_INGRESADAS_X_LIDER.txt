@@ -1,0 +1,18 @@
+PROCEDURE  P_ELIMINAR_HORAS_INGRESADAS_X_LIDER(pn_numero_solicitud number,
+                                                   pn_codigo_usuario number,
+                                                   pn_codigo_empresa number,
+                                                   pn_codigo_empleado_lider number,
+                                                   pn_codigo_empleado number, 
+                                                   pv_error out varchar)
+    IS 
+    BEGIN 
+      update NOM_HORAS_EXTRAOR_SUPLE set estado = 'E' 
+      where numero_solicitud = pn_numero_solicitud
+      and   codigo_usuario = pn_codigo_usuario
+      and   codigo_empresa = pn_codigo_empresa 
+      and   codigo_empleado_lider = pn_codigo_empleado_lider 
+      and   codigo_empleado = pn_codigo_empleado;
+    Exception when others then
+        pv_error:= 'ERROR EN PROCEDIMIENTO: P_ELIMINAR_HORAS_INGRESADAS_X_LIDER<br>' || sqlerrm;
+END P_ELIMINAR_HORAS_INGRESADAS_X_LIDER;
+  

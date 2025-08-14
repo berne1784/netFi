@@ -1,0 +1,26 @@
+Procedure P_HORAS_EX_SU_APROBACION( Pn_Codigo_Empresa        in number,
+                                          pn_Codigo_empleado_lider in number,
+                                          c_horas                  out ref_cursor,
+                                          pv_error                 out varchar)
+      is
+      begin
+        OPEN c_horas FOR
+          /*select * 
+          from NOM_HORAS_EXTRAOR_SUPLE
+          where codigo_empleado_lider  = pn_Codigo_empleado_lider
+          and estado='P'
+          and codigo_empresa=Pn_Codigo_Empresa
+          and trunc(FECHA_ROL) between (SELECT TRUNC(SYSDATE,'MM') FROM DUAL) and (SELECT LAST_DAY(TRUNC(SYSDATE))FROM DUAL);*/
+          
+          select nhes.*, ne.mcli_nombres||' '||ne.mcli_apellido_pat||' '||ne.mcli_apellido_mat nombre
+          from NOM_HORAS_EXTRAOR_SUPLE nhes
+          inner join nom_empleados ne on 
+          ne.codigo_empleado = nhes.codigo_empleado
+          where nhes.codigo_empleado_lider  = pn_Codigo_empleado_lider
+          and nhes.estado='P'
+          and nhes.codigo_empresa=Pn_Codigo_Empresa
+          and trunc(FECHA_ROL) between (SELECT TRUNC(SYSDATE,'MM') FROM DUAL) and (SELECT LAST_DAY(TRUNC(SYSDATE))FROM DUAL);
+
+      Exception when others then
+        PV_ERROR:= 'PROCEDIMIENTO: P_EMPLEADOS_VACACIONES<br>' || sqlerrm;
+      end P_HORAS_EX_SU_APROBACION;

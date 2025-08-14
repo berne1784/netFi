@@ -1,0 +1,2 @@
+-- Create/Recreate indexes 
+create index IND_CL_IDENTIFICA_TARJETA on TC_MAESTRO_TARJETAS_CREDITO (cl_identifica, secuencia_carga);
